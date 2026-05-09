@@ -250,7 +250,7 @@ export function MessagesEmptyContent() {
   actionTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 4,
   },
   actionDesc: {
@@ -307,7 +307,7 @@ export function MessagesEmptyContent() {
   benefitTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 4,
   },
   benefitDesc: {

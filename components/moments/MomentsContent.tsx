@@ -519,7 +519,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   emptyTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 6,
   },
   emptyDesc: {
@@ -557,7 +557,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   postUser: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   postTime: {
     fontSize: 12,
@@ -567,7 +567,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   postContent: {
     fontSize: 14,
     lineHeight: 20,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 14,
   },
   mediaWrap: {
@@ -596,7 +596,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   linkTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 2,
   },
   linkUrl: {
@@ -657,7 +657,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   commentUser: {
     fontSize: 13,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   commentTime: {
     fontSize: 11,
@@ -667,7 +667,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   commentContent: {
     fontSize: 13,
     lineHeight: 18,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginTop: 4,
   },
   commentInputWrap: {
@@ -683,7 +683,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 14,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     textAlignVertical: 'top',
   },
   postCommentButton: {
@@ -723,7 +723,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   closeButton: {
     width: 36,
@@ -757,7 +757,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   typeChipText: {
     fontSize: 13,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   typeChipTextActive: {
     color: theme.colors.white,
@@ -771,7 +771,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 14,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     textAlignVertical: 'top',
     marginBottom: 14,
   },
@@ -792,7 +792,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   photoPickerText: {
     fontSize: 13,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   previewImage: {
     width: '100%',
@@ -822,7 +822,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 14,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   modalActions: {
     flexDirection: 'row',
@@ -839,7 +839,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     alignItems: 'center',
   },
   cancelButtonText: {
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     fontSize: 14,
     fontWeight: '700',
   },

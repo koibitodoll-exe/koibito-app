@@ -1,14 +1,55 @@
 import { useTheme } from '@/theme/ThemeContext';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import React, { useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 
 export function MyKoibitoEmptyContent() {
   const { theme } = useTheme();
   
   const styles = useMemo(() => createStyles(theme), [theme]);
+
+  const floatAnim = useRef(new Animated.Value(0)).current;
+  const pulseAnim = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(floatAnim, {
+          toValue: 1,
+          duration: 2600,
+          useNativeDriver: true,
+        }),
+        Animated.timing(floatAnim, {
+          toValue: 0,
+          duration: 2600,
+          useNativeDriver: true,
+        }),
+      ])
+    ).start();
+
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulseAnim, {
+          toValue: 1.06,
+          duration: 1400,
+          useNativeDriver: true,
+        }),
+        Animated.timing(pulseAnim, {
+          toValue: 1,
+          duration: 1400,
+          useNativeDriver: true,
+        }),
+      ])
+    ).start();
+  }, [floatAnim, pulseAnim]);
+
+  const heartFloat = floatAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -8],
+  });
+
   return (
     <ScrollView
   style={styles.screen}
@@ -31,18 +72,33 @@ export function MyKoibitoEmptyContent() {
       <View style={styles.contentWrap}>
         <View style={styles.mainCard}>
           <View style={styles.illustrationWrap}>
-            <View style={styles.floatingHeartLeft}>
-              <Ionicons name="heart" size={24} color={theme.colors.secondary} />
-            </View>
-            <View style={styles.floatingSparkleRight}>
-              <Ionicons name="sparkles" size={18} color={theme.colors.accent} />
-            </View>
+            <Animated.View
+              style={[
+                styles.floatingHeartLeft,
+                { transform: [{ translateY: heartFloat }, { scale: pulseAnim }] },
+              ]}
+            >
+              <Ionicons name="heart" size={20} color={theme.colors.secondary} />
+            </Animated.View>
+            <Animated.View
+              style={[
+                styles.floatingSparkleRight,
+                { transform: [{ translateY: heartFloat }] },
+              ]}
+            >
+              <Ionicons name="sparkles" size={16} color={theme.colors.accent} />
+            </Animated.View>
             <View style={styles.mainIconCircle}>
               <Ionicons name="heart-outline" size={64} color={theme.colors.primary} />
             </View>
-            <View style={styles.floatingHeartBottom}>
-              <Ionicons name="heart" size={30} color={theme.colors.primary} />
-            </View>
+            <Animated.View
+              style={[
+                styles.floatingHeartBottom,
+                { transform: [{ translateY: heartFloat }, { scale: pulseAnim }] },
+              ]}
+            >
+              <Ionicons name="heart" size={22} color={theme.colors.primary} />
+            </Animated.View>
           </View>
 
           <View style={styles.textBlock}>
@@ -134,81 +190,304 @@ export function MyKoibitoEmptyContent() {
 
 const createStyles = (theme: any) => StyleSheet.create({
   screen: {
-  flex: 1,
-  backgroundColor: theme.colors.background || '#F3EDF8',
-},
-  
-  container: { flexGrow: 1, paddingBottom: 120, backgroundColor: theme.colors.background },
+    flex: 1,
+    backgroundColor: theme.colors.background,
+  },
+
+  container: {
+    flexGrow: 1,
+    paddingBottom: 170,
+    backgroundColor: theme.colors.background,
+  },
+
   bgCircleTop: {
-    position: 'absolute', top: 80, left: 24, width: 220, height: 220,
-    borderRadius: 999, backgroundColor: theme.colors.backgroundCircle1,
+    position: 'absolute',
+    top: 70,
+    left: 10,
+    width: 210,
+    height: 210,
+    borderRadius: 999,
+    backgroundColor: theme.colors.glowOne,
+    opacity: 0.36,
   },
+
   bgCircleBottom: {
-    position: 'absolute', bottom: 180, right: 20, width: 260, height: 260,
-    borderRadius: 999, backgroundColor: theme.colors.backgroundCircle2,
+    position: 'absolute',
+    bottom: 120,
+    right: -28,
+    width: 260,
+    height: 260,
+    borderRadius: 999,
+    backgroundColor: theme.colors.glowTwo,
+    opacity: 0.30,
   },
-  heroSection: { paddingTop: 32, paddingBottom: 28, paddingHorizontal: 16 },
-  heroContent: { alignItems: 'center' },
+
+  heroSection: {
+    paddingTop: 24,
+    paddingBottom: 18,
+    paddingHorizontal: 16,
+  },
+
+  heroContent: {
+    alignItems: 'center',
+  },
+
   heroIconWrap: {
-    width: 80, height: 80, borderRadius: 999, backgroundColor: theme.colors.primary,
-    justifyContent: 'center', alignItems: 'center', marginBottom: 18,
+    width: 62,
+    height: 62,
+    borderRadius: 22,
+    backgroundColor: theme.colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 12,
+    shadowColor: theme.colors.primary,
+    shadowOpacity: 0.14,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 3,
   },
-  heroTitle: { fontSize: 36, fontWeight: '800', color: theme.colors.primary, marginBottom: 8 },
-  heroDesc: { fontSize: 16, color: theme.colors.mutedForeground },
-  contentWrap: { paddingHorizontal: 16 },
+
+  heroTitle: {
+    fontSize: 30,
+    fontWeight: '800',
+    color: theme.colors.primary,
+    marginBottom: 5,
+    textAlign: 'center',
+    letterSpacing: -0.3,
+  },
+
+  heroDesc: {
+    fontSize: 13,
+    color: theme.colors.mutedForeground,
+    fontWeight: '600',
+  },
+
+  contentWrap: {
+    paddingHorizontal: 18,
+  },
+
   mainCard: {
-    backgroundColor: theme.colors.card, borderRadius: 28, padding: 24,
-    borderWidth: 1, borderColor: theme.colors.border, marginBottom: 20,
+    backgroundColor: theme.colors.card,
+    borderRadius: 24,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: theme.colors.borderGlass || theme.colors.border,
+    marginBottom: 16,
+    shadowColor: theme.colors.shadowColor || theme.colors.primary,
+    shadowOpacity: 0.08,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 3,
   },
+
   illustrationWrap: {
-    alignItems: 'center', justifyContent: 'center', minHeight: 170, marginBottom: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 132,
+    marginBottom: 14,
   },
-  floatingHeartLeft: { position: 'absolute', top: 10, left: 28 },
-  floatingSparkleRight: { position: 'absolute', top: 20, right: 30 },
-  floatingHeartBottom: { position: 'absolute', bottom: 8, right: 44 },
+
+  floatingHeartLeft: {
+    position: 'absolute',
+    top: 8,
+    left: 52,
+    opacity: 0.84,
+  },
+
+  floatingSparkleRight: {
+    position: 'absolute',
+    top: 16,
+    right: 60,
+    opacity: 0.72,
+  },
+
+  floatingHeartBottom: {
+    position: 'absolute',
+    bottom: 6,
+    right: 70,
+    opacity: 0.82,
+  },
+
   mainIconCircle: {
-    width: 128, height: 128, borderRadius: 999, backgroundColor: theme.colors.softBg,
-    borderWidth: 4, borderColor: theme.colors.white, justifyContent: 'center', alignItems: 'center',
+    width: 96,
+    height: 96,
+    borderRadius: 999,
+    backgroundColor: theme.colors.softBg,
+    borderWidth: 1,
+    borderColor: theme.colors.borderGlass || theme.colors.border,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: theme.colors.primary,
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 2,
   },
-  textBlock: { alignItems: 'center', marginBottom: 24 },
+
+  textBlock: {
+    alignItems: 'center',
+    marginBottom: 18,
+  },
+
   mainTitle: {
-    fontSize: 28, fontWeight: '800', color: theme.colors.primary, marginBottom: 12, textAlign: 'center',
+    fontSize: 22,
+    fontWeight: '800',
+    color: theme.colors.primary,
+    marginBottom: 9,
+    textAlign: 'center',
+    letterSpacing: -0.2,
   },
-  mainDescription: { fontSize: 14, lineHeight: 22, color: theme.colors.mutedForeground, textAlign: 'center' },
+
+  mainDescription: {
+    fontSize: 13,
+    lineHeight: 20,
+    color: theme.colors.mutedForeground,
+    textAlign: 'center',
+    fontWeight: '500',
+  },
+
   primaryButton: {
-    minHeight: 54, borderRadius: 18, backgroundColor: theme.colors.primary,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 18,
+    minHeight: 48,
+    borderRadius: 16,
+    backgroundColor: theme.colors.primary,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+    shadowColor: theme.colors.primary,
+    shadowOpacity: 0.14,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 3,
   },
-  primaryButtonText: { fontSize: 15, fontWeight: '700', color: theme.colors.white },
-  featureGrid: { gap: 14, marginBottom: 20 },
+
+  primaryButtonText: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: theme.colors.white,
+  },
+
+  featureGrid: {
+    gap: 14,
+    marginBottom: 18,
+  },
+
   featureCard: {
-    backgroundColor: theme.colors.card, borderRadius: 22, padding: 18,
-    borderWidth: 1, borderColor: theme.colors.border,
+    backgroundColor: theme.colors.card,
+    borderRadius: 22,
+    padding: 17,
+    minHeight: 132,
+    borderWidth: 1,
+    borderColor: theme.colors.borderGlass || theme.colors.border,
+    shadowColor: theme.colors.shadowColor || theme.colors.primary,
+    shadowOpacity: 0.06,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 7 },
+    elevation: 2,
   },
+
   featureIconWrap: {
-    width: 48, height: 48, borderRadius: 14, backgroundColor: theme.colors.softBg,
-    justifyContent: 'center', alignItems: 'center', marginBottom: 14,
+    width: 38,
+    height: 38,
+    borderRadius: 14,
+    backgroundColor: theme.colors.softBg,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 13,
   },
-  featureIconAlt: { backgroundColor: theme.colors.softPurple },
-  featureIconAccent: { backgroundColor: theme.colors.selectedBg },
-  featureTitle: { fontSize: 17, fontWeight: '700', color: theme.colors.foreground, marginBottom: 8 },
-  featureDesc: { fontSize: 13, lineHeight: 20, color: theme.colors.mutedForeground },
+
+  featureIconAlt: {
+    backgroundColor: theme.colors.softPurple,
+  },
+
+  featureIconAccent: {
+    backgroundColor: theme.colors.selectedBg,
+  },
+
+  featureTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: theme.colors.foreground,
+    marginBottom: 7,
+    letterSpacing: -0.1,
+  },
+
+  featureDesc: {
+    fontSize: 12,
+    lineHeight: 19,
+    color: theme.colors.mutedForeground,
+    fontWeight: '500',
+  },
+
   helpCard: {
-    backgroundColor: theme.colors.muted, borderRadius: 22, padding: 18,
-    borderWidth: 1, borderColor: theme.colors.softBg,
+    backgroundColor: theme.colors.card,
+    borderRadius: 22,
+    padding: 17,
+    borderWidth: 1,
+    borderColor: theme.colors.borderGlass || theme.colors.border,
+    shadowColor: theme.colors.shadowColor || theme.colors.primary,
+    shadowOpacity: 0.06,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 7 },
+    elevation: 2,
   },
-  helpRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+
+  helpRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 11,
+  },
+
   helpIconBubble: {
-    width: 24, height: 24, borderRadius: 999, backgroundColor: theme.colors.softBg,
-    justifyContent: 'center', alignItems: 'center', marginTop: 2,
+    width: 24,
+    height: 24,
+    borderRadius: 999,
+    backgroundColor: theme.colors.softBg,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 1,
   },
-  helpTextWrap: { flex: 1 },
-  helpTitle: { fontSize: 15, fontWeight: '700', color: theme.colors.primary, marginBottom: 8 },
-  helpDesc: { fontSize: 13, lineHeight: 20, color: theme.colors.mutedForeground, marginBottom: 12 },
-  helpButtonsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+
+  helpTextWrap: {
+    flex: 1,
+  },
+
+  helpTitle: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: theme.colors.primary,
+    marginBottom: 7,
+  },
+
+  helpDesc: {
+    fontSize: 12,
+    lineHeight: 19,
+    color: theme.colors.mutedForeground,
+    marginBottom: 12,
+    fontWeight: '500',
+  },
+
+  helpButtonsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+
   secondaryButton: {
-    minHeight: 40, borderRadius: 14, backgroundColor: theme.colors.white,
-    borderWidth: 1, borderColor: theme.colors.border, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 14,
+    minHeight: 38,
+    borderRadius: 14,
+    backgroundColor: theme.colors.inputBackground || theme.colors.card,
+    borderWidth: 1,
+    borderColor: theme.colors.borderGlass || theme.colors.border,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 14,
   },
-  secondaryButtonText: { fontSize: 13, fontWeight: '600', color: theme.colors.foreground },
+
+  secondaryButtonText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: theme.colors.foreground,
+  },
 });

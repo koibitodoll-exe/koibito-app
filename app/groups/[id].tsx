@@ -7,16 +7,16 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    KeyboardAvoidingView,
+    Modal,
+    Platform,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from 'react-native';
 
 
@@ -1058,7 +1058,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     lineHeight: 20,
   },
   otherMessageText: {
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     fontSize: 14,
     lineHeight: 20,
   },
@@ -1123,7 +1123,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   dropdownTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   dropdownSubtitle: {
     marginTop: 2,
@@ -1220,7 +1220,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 14,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   plusButtonActive: {
     backgroundColor: 'transparent',
@@ -1262,7 +1262,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   menuItemText: {
     fontSize: 14,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     fontWeight: '600',
   },
   menuDangerText: {

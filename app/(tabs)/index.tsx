@@ -77,12 +77,12 @@ export default function HomeScreen() {
 
   const features: FeatureItem[] = useMemo(
     () => [
-      { title: 'My Koibito', emoji: '💜', colors: [theme.colors.primary, theme.colors.secondary, theme.colors.primary] },
-      { title: 'My Profile', emoji: '👤', colors: [theme.colors.primary, theme.colors.secondary, theme.colors.primary] },
-      { title: 'Reminder', emoji: '⏰', colors: [theme.colors.primary, theme.colors.secondary, theme.colors.primary] },
-      { title: 'Diary', emoji: '📖', colors: [theme.colors.primary, theme.colors.secondary, theme.colors.primary] },
-      { title: 'Games', emoji: '🎮', colors: [theme.colors.primary, theme.colors.secondary, theme.colors.primary] },
-      { title: 'Shop', emoji: '🛍️', colors: [theme.colors.primary, theme.colors.secondary, theme.colors.primary] },
+      { title: 'My Koibito', emoji: '💜', colors: [theme.colors.card, theme.colors.card, theme.colors.card] },
+      { title: 'My Profile', emoji: '👤', colors: [theme.colors.card, theme.colors.card, theme.colors.card] },
+      { title: 'Reminder', emoji: '⏰', colors: [theme.colors.card, theme.colors.card, theme.colors.card] },
+      { title: 'Diary', emoji: '📖', colors: [theme.colors.card, theme.colors.card, theme.colors.card] },
+      { title: 'Games', emoji: '🎮', colors: [theme.colors.card, theme.colors.card, theme.colors.card] },
+      { title: 'Shop', emoji: '🛍️', colors: [theme.colors.card, theme.colors.card, theme.colors.card] },
     ],
     [theme]
   );
@@ -317,7 +317,7 @@ export default function HomeScreen() {
 
   const translateY = floatAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, -6],
+    outputRange: [0, 0],
   });
 
   const shimmerTranslate = shimmerAnim.interpolate({
@@ -460,23 +460,23 @@ const createStyles = (theme: any) =>
     content: {
       paddingHorizontal: 16,
       paddingTop: 24,
-      paddingBottom: 88,
+      paddingBottom: 170,
     },
     hero: {
       alignItems: 'center',
-      marginTop: 24,
-      marginBottom: 6,
+      marginTop: 18,
+      marginBottom: 8,
       position: 'relative',
     },
     glowOrb: {
       position: 'absolute',
       top: -18,
-      width: 210,
-      height: 96,
+      width: 230,
+      height: 92,
       borderRadius: 999,
       backgroundColor: theme.colors.heroGlowBackground || theme.colors.primary,
       shadowColor: theme.colors.heroGlowShadow || theme.colors.primary,
-      shadowOpacity: 0.35,
+      shadowOpacity: 0.20,
       shadowRadius: 24,
       shadowOffset: { width: 0, height: 8 },
       elevation: 8,
@@ -509,7 +509,7 @@ const createStyles = (theme: any) =>
     bigName: {
       fontSize: 25,
       fontWeight: '800',
-      color: theme.colors.nameText || '#FFFFFF',
+      color: theme.colors.white,
       lineHeight: 26,
     },
     heart: {
@@ -609,7 +609,7 @@ const createStyles = (theme: any) =>
       opacity: 0.75,
     },
     saveMoodButtonText: {
-      color: theme.colors.saveMoodButtonText || '#FFFFFF',
+      color: theme.colors.white,
       fontSize: 13,
       fontWeight: '700',
     },
@@ -634,29 +634,38 @@ const createStyles = (theme: any) =>
       alignItems: 'center',
       paddingVertical: 12,
       borderWidth: 1,
-      borderColor: theme.colors.featureCardBorder || theme.colors.border,
-      shadowColor: theme.colors.featureCardShadow || theme.colors.primary,
-      shadowOpacity: 0.25,
-      shadowRadius: 16,
-      shadowOffset: { width: 0, height: 8 },
-      elevation: 6,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
+      backgroundColor: theme.colors.card,
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
+      shadowOpacity: 0.12,
+      shadowRadius: 14,
+      shadowOffset: { width: 0, height: 7 },
+      elevation: 4,
       overflow: 'hidden',
     },
     shimmer: {
       position: 'absolute',
-      width: 80,
-      height: '140%',
+      width: 70,
+      height: '135%',
       backgroundColor: theme.colors.featureShimmer || 'rgba(255,255,255,0.35)',
-      opacity: 0.4,
+      opacity: 0.08,
     },
     featureEmoji: {
+      width: 42,
+      height: 42,
+      borderRadius: 21,
+      backgroundColor: theme.colors.softBg,
+      textAlign: 'center',
+      textAlignVertical: 'center',
       fontSize: 20,
-      marginBottom: 4,
+      lineHeight: 42,
+      marginBottom: 8,
+      overflow: 'hidden',
     },
     featureTitle: {
       fontSize: 14,
-      fontWeight: '600',
-      color: theme.colors.featureTitleText || '#FFFFFF',
+      fontWeight: '700',
+      color: theme.colors.foreground,
     },
     pressedScale: {
       transform: [{ scale: 0.97 }],

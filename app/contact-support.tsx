@@ -147,7 +147,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   title: {
     fontSize: 26,
     fontWeight: "800",
-    color: theme.colors.foreground || theme.colors.text,
+    color: theme.colors.foreground || theme.colors.foreground,
   },
   subtitle: {
     color: theme.colors.mutedForeground || theme.colors.muted,
@@ -162,14 +162,14 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   label: {
     marginTop: 10,
-    color: theme.colors.foreground || theme.colors.text,
+    color: theme.colors.foreground || theme.colors.foreground,
   },
   input: {
     backgroundColor: theme.colors.inputBackground || theme.colors.card,
     padding: 12,
     borderRadius: 10,
     marginTop: 5,
-    color: theme.colors.foreground || theme.colors.text,
+    color: theme.colors.foreground || theme.colors.foreground,
   },
   inputRow: {
     flexDirection: "row",
@@ -181,7 +181,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   inputFlex: {
     flex: 1,
-    color: theme.colors.foreground || theme.colors.text,
+    color: theme.colors.foreground || theme.colors.foreground,
   },
   button: {
     marginTop: 15,

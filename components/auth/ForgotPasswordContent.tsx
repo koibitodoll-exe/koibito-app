@@ -4,14 +4,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
+    KeyboardAvoidingView,
+    Platform,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
 } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeContext';
@@ -264,7 +264,7 @@ export default function ForgotPasswordContent() {
       elevation: 8,
     },
     label: {
-      color: theme.colors.foreground || theme.colors.text,
+      color: theme.colors.foreground || theme.colors.foreground,
       fontSize: 14,
       marginBottom: 8,
       fontWeight: '600',
@@ -287,7 +287,7 @@ export default function ForgotPasswordContent() {
       borderColor: theme.colors.border,
       paddingLeft: 48,
       paddingRight: 16,
-      color: theme.colors.foreground || theme.colors.text,
+      color: theme.colors.foreground || theme.colors.foreground,
       fontSize: 15,
     },
     primaryButton: {
@@ -336,7 +336,7 @@ export default function ForgotPasswordContent() {
       marginBottom: 24,
     },
     emailText: {
-      color: theme.colors.foreground || theme.colors.text,
+      color: theme.colors.foreground || theme.colors.foreground,
       fontWeight: '700',
       textAlign: 'center',
       fontSize: 15,

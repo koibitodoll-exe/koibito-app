@@ -342,7 +342,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   emptyTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 6,
   },
   emptyDesc: {
@@ -405,7 +405,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     flex: 1,
     fontSize: 15,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   titleUnread: {
     color: theme.colors.primary,
@@ -434,7 +434,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   content: {
     fontSize: 13,
     lineHeight: 18,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 10,
   },
   actionsRow: {

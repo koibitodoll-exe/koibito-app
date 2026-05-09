@@ -445,7 +445,10 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
 
         <View style={styles.content}>
           <View style={styles.header}>
-            <Text style={styles.title}>Welcome to Koibito</Text>
+            <Text style={styles.title}>
+              <Text style={styles.titlePrimary}>Welcome to </Text>
+              <Text style={styles.titleSecondary}>Koibito</Text>
+            </Text>
             <Text style={styles.subtitle}>
               Let&apos;s get you set up in just a few steps
             </Text>
@@ -462,7 +465,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                   ]}
                 >
                   {currentStep > step ? (
-                    <Ionicons name="checkmark" size={18} color="#FFFFFF" />
+                    <Ionicons name="checkmark" size={18} color={theme.colors.white} />
                   ) : (
                     <Text
                       style={[
@@ -491,7 +494,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
               <View style={styles.section}>
                 <View style={styles.sectionHeader}>
                   <View style={styles.sectionIconWrap}>
-                    <Ionicons name="wifi-outline" size={24} color="#8B5CF6" />
+                    <Ionicons name="wifi-outline" size={24} color={theme.colors.primary} />
                   </View>
                   <View>
                     <Text style={styles.sectionTitle}>Connect to WiFi</Text>
@@ -509,7 +512,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                       </Text>
                       <Pressable onPress={loadWifiNetworks} style={styles.secondaryButton}>
                         {isLoadingWifi ? (
-                          <ActivityIndicator color="#2D1E3E" />
+                          <ActivityIndicator color={theme.colors.foreground} />
                         ) : (
                           <Text style={styles.secondaryButtonText}>Refresh</Text>
                         )}
@@ -520,7 +523,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
 
                     {isLoadingWifi ? (
                       <View style={styles.searchingCard}>
-                        <ActivityIndicator size="large" color="#8B5CF6" />
+                        <ActivityIndicator size="large" color={theme.colors.primary} />
                         <Text style={styles.searchingText}>Scanning nearby WiFi networks...</Text>
                       </View>
                     ) : (
@@ -535,7 +538,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                             ]}
                           >
                             <View style={styles.networkLeft}>
-                              <Ionicons name="wifi-outline" size={18} color="#8B5CF6" />
+                              <Ionicons name="wifi-outline" size={18} color={theme.colors.primary} />
                               <View>
                                 <Text style={styles.networkName}>{network.ssid}</Text>
                                 {network.secured && (
@@ -543,7 +546,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                                     <Ionicons
                                       name="lock-closed-outline"
                                       size={12}
-                                      color="#8A8294"
+                                      color={theme.colors.iconMuted || theme.colors.mutedForeground}
                                     />
                                     <Text style={styles.securedText}>Secured</Text>
                                   </View>
@@ -561,12 +564,12 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                       <View>
                         <Text style={styles.label}>Password</Text>
                         <View style={styles.inputWrap}>
-                          <Ionicons name="lock-closed-outline" size={18} color="#8A8294" />
+                          <Ionicons name="lock-closed-outline" size={18} color={theme.colors.iconMuted || theme.colors.mutedForeground} />
                           <TextInput
                             value={wifiPassword}
                             onChangeText={setWifiPassword}
                             placeholder="Enter WiFi password"
-                            placeholderTextColor="#8A8294"
+                            placeholderTextColor={theme.colors.placeholder || theme.colors.mutedForeground}
                             secureTextEntry={!showWifiPassword}
                             style={styles.input}
                           />
@@ -574,7 +577,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                             <Ionicons
                               name={showWifiPassword ? 'eye-off-outline' : 'eye-outline'}
                               size={18}
-                              color="#8A8294"
+                              color={theme.colors.iconMuted || theme.colors.mutedForeground}
                             />
                           </Pressable>
                         </View>
@@ -585,7 +588,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                       onPress={() => setIsManualEntry(true)}
                       style={styles.manualButton}
                     >
-                      <Ionicons name="add-outline" size={18} color="#8A8294" />
+                      <Ionicons name="add-outline" size={18} color={theme.colors.iconMuted || theme.colors.mutedForeground} />
                       <Text style={styles.manualButtonText}>Add network manually</Text>
                     </Pressable>
                   </>
@@ -594,12 +597,12 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                     <View style={styles.fieldWrap}>
                       <Text style={styles.label}>Network Name (SSID)</Text>
                       <View style={styles.inputWrap}>
-                        <Ionicons name="wifi-outline" size={18} color="#8A8294" />
+                        <Ionicons name="wifi-outline" size={18} color={theme.colors.iconMuted || theme.colors.mutedForeground} />
                         <TextInput
                           value={manualSSID}
                           onChangeText={setManualSSID}
                           placeholder="Enter network name"
-                          placeholderTextColor="#8A8294"
+                          placeholderTextColor={theme.colors.placeholder || theme.colors.mutedForeground}
                           style={styles.input}
                         />
                       </View>
@@ -608,12 +611,12 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                     <View style={styles.fieldWrap}>
                       <Text style={styles.label}>Password</Text>
                       <View style={styles.inputWrap}>
-                        <Ionicons name="lock-closed-outline" size={18} color="#8A8294" />
+                        <Ionicons name="lock-closed-outline" size={18} color={theme.colors.iconMuted || theme.colors.mutedForeground} />
                         <TextInput
                           value={manualPassword}
                           onChangeText={setManualPassword}
                           placeholder="Enter password"
-                          placeholderTextColor="#8A8294"
+                          placeholderTextColor={theme.colors.placeholder || theme.colors.mutedForeground}
                           secureTextEntry={!showWifiPassword}
                           style={styles.input}
                         />
@@ -621,7 +624,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                           <Ionicons
                             name={showWifiPassword ? 'eye-off-outline' : 'eye-outline'}
                             size={18}
-                            color="#8A8294"
+                            color={theme.colors.iconMuted || theme.colors.mutedForeground}
                           />
                         </Pressable>
                       </View>
@@ -648,11 +651,11 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                   ]}
                 >
                   {isSavingWifi ? (
-                    <ActivityIndicator color="#FFFFFF" />
+                    <ActivityIndicator color={theme.colors.white} />
                   ) : (
                     <>
                       <Text style={styles.primaryButtonText}>Continue</Text>
-                      <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
+                      <Ionicons name="chevron-forward" size={18} color={theme.colors.white} />
                     </>
                   )}
                 </Pressable>
@@ -663,7 +666,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
               <View style={styles.section}>
                 <View style={styles.sectionHeader}>
                   <View style={styles.sectionIconWrapSecondary}>
-                    <Ionicons name="key-outline" size={24} color="#A855F7" />
+                    <Ionicons name="key-outline" size={24} color={theme.colors.secondary} />
                   </View>
                   <View>
                     <Text style={styles.sectionTitle}>API Key Setup</Text>
@@ -683,7 +686,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                       style={styles.infoPrimaryLink}
                     >
                       <Text style={styles.infoPrimaryLinkText}>Get your API key</Text>
-                      <Ionicons name="open-outline" size={14} color="#FFFFFF" />
+                      <Ionicons name="open-outline" size={14} color={theme.colors.white} />
                     </Pressable>
 
                     <Pressable
@@ -699,12 +702,12 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                 <View style={styles.fieldWrap}>
                   <Text style={styles.label}>OpenAI API Key</Text>
                   <View style={styles.inputWrap}>
-                    <Ionicons name="key-outline" size={18} color="#8A8294" />
+                    <Ionicons name="key-outline" size={18} color={theme.colors.iconMuted || theme.colors.mutedForeground} />
                     <TextInput
                       value={apiKey}
                       onChangeText={setApiKey}
                       placeholder="Paste your API key here"
-                      placeholderTextColor="#8A8294"
+                      placeholderTextColor={theme.colors.placeholder || theme.colors.mutedForeground}
                       secureTextEntry={!showApiKey}
                       autoCapitalize="none"
                       style={styles.input}
@@ -713,7 +716,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                       <Ionicons
                         name={showApiKey ? 'eye-off-outline' : 'eye-outline'}
                         size={18}
-                        color="#8A8294"
+                        color={theme.colors.iconMuted || theme.colors.mutedForeground}
                       />
                     </Pressable>
                   </View>
@@ -739,11 +742,11 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                     ]}
                   >
                     {isSavingApiKey ? (
-                      <ActivityIndicator color="#FFFFFF" />
+                      <ActivityIndicator color={theme.colors.white} />
                     ) : (
                       <>
                         <Text style={styles.primaryButtonText}>Continue</Text>
-                        <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
+                        <Ionicons name="chevron-forward" size={18} color={theme.colors.white} />
                       </>
                     )}
                   </Pressable>
@@ -755,7 +758,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
               <View style={styles.section}>
                 <View style={styles.sectionHeader}>
                   <View style={styles.sectionIconWrapAccent}>
-                    <Ionicons name="bluetooth-outline" size={24} color="#06B6D4" />
+                    <Ionicons name="bluetooth-outline" size={24} color={theme.colors.accent} />
                   </View>
                   <View>
                     <Text style={styles.sectionTitle}>Device Pairing</Text>
@@ -779,12 +782,12 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                     >
                       {isSearching ? (
                         <>
-                          <ActivityIndicator color="#FFFFFF" />
+                          <ActivityIndicator color={theme.colors.white} />
                           <Text style={styles.primaryButtonText}>Searching...</Text>
                         </>
                       ) : (
                         <>
-                          <Ionicons name="bluetooth-outline" size={18} color="#FFFFFF" />
+                          <Ionicons name="bluetooth-outline" size={18} color={theme.colors.white} />
                           <Text style={styles.primaryButtonText}>Find My Koibito</Text>
                         </>
                       )}
@@ -792,7 +795,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
 
                     {isSearching && (
                       <View style={styles.searchingCard}>
-                        <ActivityIndicator size="large" color="#8B5CF6" />
+                        <ActivityIndicator size="large" color={theme.colors.primary} />
                         <Text style={styles.searchingText}>
                           Searching for Koibito devices...
                         </Text>
@@ -814,7 +817,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                                   <Ionicons
                                     name="bluetooth-outline"
                                     size={18}
-                                    color="#06B6D4"
+                                    color={theme.colors.accent}
                                   />
                                 </View>
                                 <View>
@@ -828,7 +831,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                                 <Ionicons
                                   name="chevron-forward"
                                   size={18}
-                                  color="#8A8294"
+                                  color={theme.colors.iconMuted || theme.colors.mutedForeground}
                                 />
                               </View>
                             </Pressable>
@@ -842,7 +845,7 @@ const handlePairDevice = async (device: DiscoveredDevice) => {
                 ) : (
                   <View style={styles.successWrap}>
                     <View style={styles.successIcon}>
-                      <Ionicons name="checkmark" size={28} color="#16A34A" />
+                      <Ionicons name="checkmark" size={28} color={theme.colors.success} />
                     </View>
                     <Text style={styles.successTitle}>Device Paired Successfully!</Text>
                     <Text style={styles.successSub}>{selectedDevice?.name}</Text>
@@ -876,164 +879,186 @@ const createStyles = (theme: any) => StyleSheet.create({
     container: {
       flexGrow: 1,
       justifyContent: 'center',
-      padding: 16,
-      backgroundColor: theme.colors.bg,
+      paddingHorizontal: 18,
+      paddingVertical: 28,
+      backgroundColor: theme.colors.background,
     },
     bgGradient: {
       ...StyleSheet.absoluteFillObject,
-      backgroundColor: theme.colors.bg,
+      backgroundColor: theme.colors.background,
     },
     orbTopLeft: {
       position: 'absolute',
-      top: 80,
-      left: 10,
-      width: 220,
-      height: 220,
+      top: 72,
+      left: -28,
+      width: 210,
+      height: 210,
       borderRadius: 999,
-      backgroundColor: theme.colors.soft1,
+      backgroundColor: theme.colors.glowOne,
+      opacity: 0.38,
     },
     orbBottomRight: {
       position: 'absolute',
-      bottom: 40,
-      right: 0,
-      width: 280,
-      height: 280,
+      bottom: 28,
+      right: -36,
+      width: 260,
+      height: 260,
       borderRadius: 999,
-      backgroundColor: theme.colors.soft2,
+      backgroundColor: theme.colors.glowTwo,
+      opacity: 0.30,
     },
     content: {
       width: '100%',
-      maxWidth: 700,
+      maxWidth: 430,
       alignSelf: 'center',
       zIndex: 1,
     },
     header: {
       alignItems: 'center',
-      marginBottom: 22,
+      marginBottom: 18,
     },
     title: {
-      fontSize: 34,
+      fontSize: 30,
       fontWeight: '800',
-      color: theme.colors.primary,
       textAlign: 'center',
-      marginBottom: 6,
+      marginBottom: 5,
+      letterSpacing: -0.4,
+    },
+    titlePrimary: {
+      color: theme.colors.primary,
+    },
+    titleSecondary: {
+      color: theme.colors.secondary,
     },
     subtitle: {
-      fontSize: 14,
-      color: theme.colors.muted,
+      fontSize: 13,
+      color: theme.colors.mutedForeground,
       textAlign: 'center',
+      fontWeight: '500',
     },
     stepsRow: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      marginBottom: 22,
+      marginBottom: 18,
     },
     stepCircle: {
-      width: 40,
-      height: 40,
+      width: 34,
+      height: 34,
       borderRadius: 999,
-      backgroundColor: theme.colors.stepInactive,
+      backgroundColor: theme.colors.card,
+      borderWidth: 1,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
       justifyContent: 'center',
       alignItems: 'center',
     },
     stepCircleActive: {
       backgroundColor: theme.colors.primary,
-      transform: [{ scale: 1.08 }],
+      borderColor: theme.colors.primary,
+      transform: [{ scale: 1.04 }],
     },
     stepCircleDone: {
       backgroundColor: theme.colors.primary,
+      borderColor: theme.colors.primary,
     },
     stepCircleText: {
-      fontSize: 14,
-      fontWeight: '700',
-      color: theme.colors.muted,
+      fontSize: 13,
+      fontWeight: '800',
+      color: theme.colors.mutedForeground,
     },
     stepCircleTextActive: {
       color: theme.colors.white,
     },
     stepLine: {
-      width: 46,
-      height: 4,
+      width: 42,
+      height: 3,
       borderRadius: 999,
-      backgroundColor: theme.colors.stepInactive,
-      marginHorizontal: 8,
+      backgroundColor: theme.colors.borderGlass || theme.colors.border,
+      marginHorizontal: 7,
     },
     stepLineActive: {
       backgroundColor: theme.colors.primary,
     },
     card: {
       backgroundColor: theme.colors.card,
-      borderRadius: 28,
-      padding: 22,
+      borderRadius: 24,
+      padding: 18,
       borderWidth: 1,
-      borderColor: theme.colors.border,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
+      shadowOpacity: 0.08,
+      shadowRadius: 18,
+      shadowOffset: { width: 0, height: 10 },
+      elevation: 3,
     },
     section: {
-      gap: 16,
+      gap: 13,
     },
     sectionHeader: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 12,
-      marginBottom: 4,
+      gap: 11,
+      marginBottom: 2,
     },
     sectionIconWrap: {
-      width: 48,
-      height: 48,
-      borderRadius: 16,
-      backgroundColor: theme.colors.soft1,
+      width: 44,
+      height: 44,
+      borderRadius: 15,
+      backgroundColor: theme.colors.softBg,
       justifyContent: 'center',
       alignItems: 'center',
     },
     sectionIconWrapSecondary: {
-      width: 48,
-      height: 48,
-      borderRadius: 16,
-      backgroundColor: theme.colors.soft2,
+      width: 44,
+      height: 44,
+      borderRadius: 15,
+      backgroundColor: theme.colors.softPurple,
       justifyContent: 'center',
       alignItems: 'center',
     },
     sectionIconWrapAccent: {
-      width: 48,
-      height: 48,
-      borderRadius: 16,
-      backgroundColor: theme.colors.cardAccentBorder,
+      width: 44,
+      height: 44,
+      borderRadius: 15,
+      backgroundColor: theme.colors.selectedBg,
       justifyContent: 'center',
       alignItems: 'center',
     },
     sectionTitle: {
-      fontSize: 24,
-      fontWeight: '700',
-      color: theme.colors.text,
+      fontSize: 20,
+      fontWeight: '800',
+      color: theme.colors.foreground,
+      letterSpacing: -0.2,
     },
     sectionSub: {
       fontSize: 12,
-      color: theme.colors.muted,
-      marginTop: 2,
+      color: theme.colors.mutedForeground,
+      marginTop: 1,
+      fontWeight: '500',
     },
     label: {
-      fontSize: 13,
-      color: theme.colors.text,
-      fontWeight: '600',
-      marginBottom: 8,
+      fontSize: 12,
+      color: theme.colors.foreground,
+      fontWeight: '700',
+      marginBottom: 7,
     },
     listWrap: {
-      gap: 10,
+      gap: 9,
     },
     networkCard: {
-      borderRadius: 16,
-      borderWidth: 1.5,
-      borderColor: theme.colors.border,
-      backgroundColor: theme.colors.white,
-      padding: 14,
+      borderRadius: 15,
+      borderWidth: 1,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
+      backgroundColor: theme.colors.inputBackground || theme.colors.card,
+      paddingHorizontal: 13,
+      paddingVertical: 12,
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
     },
     networkCardActive: {
       borderColor: theme.colors.primary,
-      backgroundColor: theme.colors.cardSoft,
+      backgroundColor: theme.colors.selectedBg,
     },
     networkLeft: {
       flexDirection: 'row',
@@ -1042,9 +1067,9 @@ const createStyles = (theme: any) => StyleSheet.create({
       flex: 1,
     },
     networkName: {
-      fontSize: 14,
-      fontWeight: '700',
-      color: theme.colors.text,
+      fontSize: 13,
+      fontWeight: '800',
+      color: theme.colors.foreground,
     },
     securedRow: {
       flexDirection: 'row',
@@ -1054,15 +1079,16 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
     securedText: {
       fontSize: 11,
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground,
+      fontWeight: '500',
     },
     inputWrap: {
-      minHeight: 52,
-      borderRadius: 16,
-      backgroundColor: theme.colors.white,
+      minHeight: 50,
+      borderRadius: 15,
+      backgroundColor: theme.colors.inputBackground || theme.colors.card,
       borderWidth: 1,
-      borderColor: theme.colors.border,
-      paddingHorizontal: 14,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
+      paddingHorizontal: 13,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 10,
@@ -1070,15 +1096,16 @@ const createStyles = (theme: any) => StyleSheet.create({
     input: {
       flex: 1,
       fontSize: 14,
-      color: theme.colors.text,
+      color: theme.colors.foreground,
+      paddingVertical: 0,
     },
     manualButton: {
-      minHeight: 48,
-      borderRadius: 16,
-      borderWidth: 1.5,
+      minHeight: 44,
+      borderRadius: 15,
+      borderWidth: 1,
       borderStyle: 'dashed',
-      borderColor: theme.colors.stepInactive,
-      backgroundColor: theme.colors.white,
+      borderColor: theme.colors.border,
+      backgroundColor: theme.colors.inputBackground || theme.colors.card,
       justifyContent: 'center',
       alignItems: 'center',
       flexDirection: 'row',
@@ -1086,28 +1113,33 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
     manualButtonText: {
       fontSize: 13,
-      color: theme.colors.muted,
-      fontWeight: '600',
+      color: theme.colors.mutedForeground,
+      fontWeight: '700',
     },
     backInline: {
       fontSize: 13,
       color: theme.colors.primary,
-      fontWeight: '600',
+      fontWeight: '700',
     },
     primaryButton: {
-      minHeight: 50,
-      borderRadius: 16,
+      minHeight: 48,
+      borderRadius: 15,
       backgroundColor: theme.colors.primary,
       justifyContent: 'center',
       alignItems: 'center',
       flexDirection: 'row',
       gap: 8,
-      marginTop: 4,
+      marginTop: 2,
+      shadowColor: theme.colors.primary,
+      shadowOpacity: 0.14,
+      shadowRadius: 10,
+      shadowOffset: { width: 0, height: 6 },
+      elevation: 3,
     },
     primaryButtonFlex: {
       flex: 1,
-      minHeight: 50,
-      borderRadius: 16,
+      minHeight: 48,
+      borderRadius: 15,
       backgroundColor: theme.colors.primary,
       justifyContent: 'center',
       alignItems: 'center',
@@ -1116,37 +1148,38 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
     primaryButtonText: {
       fontSize: 14,
-      fontWeight: '700',
+      fontWeight: '800',
       color: theme.colors.white,
     },
     disabledButton: {
-      opacity: 0.5,
+      opacity: 0.55,
     },
     fieldWrap: {
-      gap: 8,
+      gap: 7,
     },
     infoCard: {
-      borderRadius: 18,
-      padding: 14,
-      backgroundColor: theme.colors.cardSoft,
+      borderRadius: 17,
+      padding: 13,
+      backgroundColor: theme.colors.softBg,
       borderWidth: 1,
-      borderColor: theme.colors.soft1,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
     },
     infoCardAccent: {
-      borderRadius: 18,
-      padding: 14,
-      backgroundColor: theme.colors.cardAccent,
+      borderRadius: 17,
+      padding: 13,
+      backgroundColor: theme.colors.softBg,
       borderWidth: 1,
-      borderColor: theme.colors.cardAccentBorder,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
     },
     infoText: {
-      fontSize: 13,
-      lineHeight: 20,
-      color: theme.colors.text,
+      fontSize: 12,
+      lineHeight: 19,
+      color: theme.colors.foreground,
+      fontWeight: '500',
     },
     infoActions: {
-      marginTop: 12,
-      gap: 10,
+      marginTop: 11,
+      gap: 9,
     },
     infoPrimaryLink: {
       minHeight: 42,
@@ -1160,72 +1193,78 @@ const createStyles = (theme: any) => StyleSheet.create({
     infoPrimaryLinkText: {
       color: theme.colors.white,
       fontSize: 13,
-      fontWeight: '700',
+      fontWeight: '800',
     },
     infoSecondaryLink: {
       fontSize: 13,
       color: theme.colors.primary,
-      fontWeight: '600',
+      fontWeight: '700',
       textAlign: 'center',
     },
     helperText: {
       fontSize: 11,
-      color: theme.colors.muted,
-      marginTop: 6,
+      color: theme.colors.mutedForeground,
+      marginTop: 5,
+      lineHeight: 16,
     },
     rowButtons: {
       flexDirection: 'row',
       gap: 10,
     },
     secondaryButton: {
-      minWidth: 90,
-      minHeight: 50,
-      borderRadius: 16,
+      minWidth: 86,
+      minHeight: 48,
+      borderRadius: 15,
       borderWidth: 1,
-      borderColor: theme.colors.border,
-      backgroundColor: theme.colors.white,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
+      backgroundColor: theme.colors.inputBackground || theme.colors.card,
       justifyContent: 'center',
       alignItems: 'center',
-      paddingHorizontal: 18,
+      paddingHorizontal: 16,
     },
     secondaryButtonText: {
       fontSize: 14,
-      fontWeight: '700',
-      color: theme.colors.text,
+      fontWeight: '800',
+      color: theme.colors.foreground,
     },
     searchingCard: {
-      borderRadius: 18,
-      padding: 22,
-      backgroundColor: theme.colors.cardSoft,
+      borderRadius: 17,
+      padding: 18,
+      backgroundColor: theme.colors.softBg,
       alignItems: 'center',
-      gap: 12,
+      gap: 10,
+      borderWidth: 1,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
     },
     searchingText: {
       fontSize: 13,
-      color: theme.colors.text,
+      color: theme.colors.foreground,
+      fontWeight: '500',
     },
     deviceCard: {
-      borderRadius: 16,
-      borderWidth: 1.5,
-      borderColor: theme.colors.border,
-      backgroundColor: theme.colors.white,
-      padding: 14,
+      borderRadius: 15,
+      borderWidth: 1,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
+      backgroundColor: theme.colors.inputBackground || theme.colors.card,
+      paddingHorizontal: 13,
+      paddingVertical: 12,
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
     },
     deviceIconWrap: {
-      width: 40,
-      height: 40,
+      width: 38,
+      height: 38,
       borderRadius: 12,
-      backgroundColor: theme.colors.cardAccent,
+      backgroundColor: theme.colors.selectedBg,
       justifyContent: 'center',
       alignItems: 'center',
     },
     deviceId: {
       fontSize: 11,
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground,
       marginTop: 2,
+      fontWeight: '500',
     },
     deviceRight: {
       flexDirection: 'row',
@@ -1235,47 +1274,51 @@ const createStyles = (theme: any) => StyleSheet.create({
     helperCenter: {
       textAlign: 'center',
       fontSize: 12,
-      color: theme.colors.muted,
-      marginTop: 10,
+      color: theme.colors.mutedForeground,
+      marginTop: 9,
+      fontWeight: '600',
     },
     successWrap: {
       alignItems: 'center',
-      paddingVertical: 16,
+      paddingVertical: 14,
     },
     successIcon: {
-      width: 64,
-      height: 64,
+      width: 60,
+      height: 60,
       borderRadius: 999,
-      backgroundColor: '#DCFCE7',
+      backgroundColor: theme.colors.softBg,
       justifyContent: 'center',
       alignItems: 'center',
-      marginBottom: 14,
+      marginBottom: 13,
+      borderWidth: 1,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
     },
     successTitle: {
-      fontSize: 20,
+      fontSize: 19,
       fontWeight: '800',
-      color: theme.colors.text,
+      color: theme.colors.foreground,
       marginBottom: 6,
       textAlign: 'center',
     },
     successSub: {
       fontSize: 14,
-      color: theme.colors.text,
+      color: theme.colors.foreground,
       marginBottom: 4,
+      fontWeight: '600',
     },
     successId: {
       fontSize: 11,
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground,
       marginBottom: 8,
     },
     skipWrap: {
-      marginTop: 18,
+      marginTop: 15,
       alignItems: 'center',
     },
     skipText: {
       fontSize: 13,
-      color: theme.colors.muted,
-      fontWeight: '600',
+      color: theme.colors.mutedForeground,
+      fontWeight: '800',
     },
     signalBars: {
       flexDirection: 'row',
@@ -1291,7 +1334,6 @@ const createStyles = (theme: any) => StyleSheet.create({
       backgroundColor: theme.colors.success,
     },
     signalBarInactive: {
-      backgroundColor: theme.colors.inactiveBar,
+      backgroundColor: theme.colors.border,
     },
   });
-

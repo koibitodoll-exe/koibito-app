@@ -480,12 +480,12 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   dateText: {
     fontSize: 14,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     textAlign: 'center',
   },
   dateSubText: {
     fontSize: 12,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     textAlign: 'center',
     marginTop: 2,
   },
@@ -494,7 +494,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 28,
     padding: 22,
     borderWidth: 1,
-    borderColor: theme.colors.text,
+    borderColor: theme.colors.foreground,
   },
   section: {
     marginBottom: 22,
@@ -508,7 +508,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   bodyText: {
     fontSize: 14,
     lineHeight: 22,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 10,
   },
   bulletList: {
@@ -530,19 +530,19 @@ const createStyles = (theme: any) => StyleSheet.create({
     flex: 1,
     fontSize: 14,
     lineHeight: 22,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   infoBox: {
     backgroundColor: theme.colors.bg,
     borderRadius: 16,
     padding: 14,
     borderWidth: 1,
-    borderColor: theme.colors.text,
+    borderColor: theme.colors.foreground,
     marginTop: 6,
   },
   infoText: {
     fontSize: 13,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 4,
   },
 });

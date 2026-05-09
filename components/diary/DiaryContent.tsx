@@ -991,7 +991,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   menuItemTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   menuItemSub: {
     fontSize: 11,
@@ -1051,7 +1051,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   dateFull: {
     fontSize: 18,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     textAlign: 'center',
   },
   todayText: {
@@ -1104,7 +1104,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   sectionHeaderText: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   textarea: {
     marginTop: 14,
@@ -1116,7 +1116,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 14,
     fontSize: 14,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   actionRow: {
     flexDirection: 'row',
@@ -1170,7 +1170,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   secondaryButtonText: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   secondarySmallButton: {
     minHeight: 36,
@@ -1185,7 +1185,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   secondarySmallButtonText: {
     fontSize: 12,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   disabledButton: {
     opacity: 0.5,
@@ -1219,7 +1219,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   entryText: {
     fontSize: 14,
     lineHeight: 22,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   noEntryText: {
     marginTop: 12,
@@ -1292,7 +1292,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   koibitoEntryText: {
     fontSize: 13,
     lineHeight: 20,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     fontStyle: 'italic',
   },
   koibitoMetaFooter: {
@@ -1344,7 +1344,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 12,
     fontSize: 13,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   sendButton: {
     marginTop: 10,
@@ -1390,7 +1390,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   commentBody: {
     fontSize: 13,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 6,
   },
   commentTime: {
@@ -1434,7 +1434,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   historyTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 14,
   },
   historyList: {
@@ -1454,7 +1454,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   historyItemDay: {
     fontSize: 13,
     fontWeight: '700',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   historyItemDate: {
     fontSize: 12,
@@ -1499,7 +1499,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 14,
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 14,
   },
   modalActions: {
@@ -1509,7 +1509,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   label: {
     fontSize: 13,
     fontWeight: '600',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
     marginBottom: 10,
   },
   retentionWrap: {
@@ -1532,7 +1532,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   retentionButtonText: {
     fontSize: 13,
     fontWeight: '600',
-    color: theme.colors.text,
+    color: theme.colors.foreground,
   },
   retentionButtonTextActive: {
     color: theme.colors.primary,

@@ -176,7 +176,7 @@ const createStyles = (theme: any) =>
 
     coinText: {
       fontWeight: '700',
-      color: theme.colors.text,
+      color: theme.colors.foreground,
     },
 
     successBox: {
@@ -209,7 +209,7 @@ const createStyles = (theme: any) =>
     },
 
     chipText: {
-      color: theme.colors.text,
+      color: theme.colors.foreground,
       fontSize: 12,
     },
 
@@ -241,7 +241,7 @@ const createStyles = (theme: any) =>
 
     name: {
       fontWeight: '700',
-      color: theme.colors.text,
+      color: theme.colors.foreground,
       marginBottom: 4,
     },
 

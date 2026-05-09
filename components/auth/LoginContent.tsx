@@ -9,7 +9,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   TextInput,
   View,
@@ -138,7 +137,7 @@ export function LoginContent() {
       <View style={styles.content}>
         <View style={styles.header}>
           <View style={styles.logoWrap}>
-            <Ionicons name="sparkles" size={30} color={theme.colors.mutedForeground || theme.colors.muted} />
+            <Ionicons name="sparkles" size={28} color={theme.colors.primary} />
           </View>
 
           <Text style={styles.title}>Welcome Back</Text>
@@ -149,12 +148,12 @@ export function LoginContent() {
           <View style={styles.fieldWrap}>
             <Text style={styles.label}>Email Address</Text>
             <View style={styles.inputWrap}>
-              <Ionicons name="mail-outline" size={18} color={theme.colors.muted} />
+              <Ionicons name="mail-outline" size={18} color={theme.colors.iconMuted || theme.colors.mutedForeground} />
               <TextInput
                 value={email}
                 onChangeText={setEmail}
                 placeholder="you@example.com"
-                placeholderTextColor={theme.colors.muted}
+                placeholderTextColor={theme.colors.placeholder || theme.colors.mutedForeground}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 style={styles.input}
@@ -165,12 +164,12 @@ export function LoginContent() {
           <View style={styles.fieldWrap}>
             <Text style={styles.label}>Password</Text>
             <View style={styles.inputWrap}>
-              <Ionicons name="lock-closed-outline" size={18} color={theme.colors.muted} />
+              <Ionicons name="lock-closed-outline" size={18} color={theme.colors.iconMuted || theme.colors.mutedForeground} />
               <TextInput
                 value={password}
                 onChangeText={setPassword}
                 placeholder="••••••••"
-                placeholderTextColor={theme.colors.muted}
+                placeholderTextColor={theme.colors.placeholder || theme.colors.mutedForeground}
                 secureTextEntry={!showPassword}
                 style={styles.input}
               />
@@ -178,21 +177,24 @@ export function LoginContent() {
                 <Ionicons
                   name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                   size={18}
-                  color={theme.colors.muted}
+                  color={theme.colors.iconMuted || theme.colors.mutedForeground}
                 />
               </Pressable>
             </View>
           </View>
 
           <View style={styles.rowBetween}>
-            <View style={styles.rememberRow}>
-              <Switch
-                value={rememberMe}
-                onValueChange={setRememberMe}
-                trackColor={{ false: theme.colors.mutedForeground || theme.colors.muted, true: theme.colors.primary }}
-              />
+            <Pressable
+              onPress={() => setRememberMe((prev) => !prev)}
+              style={styles.rememberRow}
+            >
+              <View style={[styles.softCheckbox, rememberMe && styles.softCheckboxActive]}>
+                {rememberMe ? (
+                  <Ionicons name="checkmark" size={13} color={theme.colors.white} />
+                ) : null}
+              </View>
               <Text style={styles.rememberText}>Remember me</Text>
-            </View>
+            </Pressable>
 
             <Pressable onPress={() => router.push('/forgot-password' as any)}>
               <Text style={styles.linkText}>Forgot password?</Text>
@@ -205,11 +207,11 @@ export function LoginContent() {
             style={[styles.signInButton, (loading || googleLoading) && styles.signInButtonDisabled]}
           >
             {loading ? (
-              <ActivityIndicator color={theme.colors.mutedForeground || theme.colors.muted} />
+              <ActivityIndicator color={theme.colors.white} />
             ) : (
               <>
                 <Text style={styles.signInText}>Sign In</Text>
-                <Ionicons name="heart" size={14} color={theme.colors.mutedForeground || theme.colors.muted} />
+                <Ionicons name="heart" size={14} color={theme.colors.white} />
               </>
             )}
           </Pressable>
@@ -231,14 +233,9 @@ export function LoginContent() {
               ) : (
                 <>
                   <Text style={styles.socialIcon}>G</Text>
-                  <Text style={styles.socialText}>Google</Text>
+                  <Text style={styles.socialText}>Continue with Google</Text>
                 </>
               )}
-            </Pressable>
-
-            <Pressable style={styles.socialButton}>
-              <Text style={styles.socialIcon}>f</Text>
-              <Text style={styles.socialText}>Facebook</Text>
             </Pressable>
           </View>
 
@@ -270,93 +267,112 @@ export function LoginContent() {
     container: {
       flexGrow: 1,
       justifyContent: 'center',
-      padding: 16,
-      backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
+      paddingHorizontal: 18,
+      paddingVertical: 28,
+      backgroundColor: theme.colors.background,
     },
     bgGradient: {
       ...StyleSheet.absoluteFillObject,
-      backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
+      backgroundColor: theme.colors.background,
     },
     orbTopLeft: {
       position: 'absolute',
-      top: 80,
-      left: 20,
-      width: 220,
-      height: 220,
+      top: 64,
+      left: -18,
+      width: 210,
+      height: 210,
       borderRadius: 999,
-      backgroundColor: theme.colors.glowOne || theme.colors.primary,
+      backgroundColor: theme.colors.glowOne || theme.colors.softBg,
+      opacity: 0.42,
     },
     orbBottomRight: {
       position: 'absolute',
-      bottom: 80,
-      right: 20,
-      width: 260,
-      height: 260,
+      bottom: 58,
+      right: -24,
+      width: 250,
+      height: 250,
       borderRadius: 999,
-      backgroundColor: theme.colors.glowTwo || theme.colors.secondary,
+      backgroundColor: theme.colors.glowTwo || theme.colors.softPurple,
+      opacity: 0.34,
     },
     orbCenter: {
       position: 'absolute',
-      top: '42%',
+      top: '38%',
       alignSelf: 'center',
-      width: 180,
-      height: 180,
+      width: 170,
+      height: 170,
       borderRadius: 999,
-      backgroundColor: theme.colors.glowThree || theme.colors.primary,
+      backgroundColor: theme.colors.glowThree || theme.colors.muted,
+      opacity: 0.22,
     },
     content: {
       zIndex: 1,
       width: '100%',
-      maxWidth: 460,
+      maxWidth: 430,
       alignSelf: 'center',
     },
     header: {
       alignItems: 'center',
-      marginBottom: 24,
+      marginBottom: 18,
     },
     logoWrap: {
-      width: 68,
-      height: 68,
+      width: 66,
+      height: 66,
       borderRadius: 24,
-      backgroundColor: theme.colors.primary,
+      backgroundColor: theme.colors.card,
+      borderWidth: 1,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
       justifyContent: 'center',
       alignItems: 'center',
       marginBottom: 14,
+      shadowColor: theme.colors.primary,
+      shadowOpacity: 0.10,
+      shadowRadius: 16,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: 3,
     },
     title: {
-      fontSize: 34,
+      fontSize: 32,
       fontWeight: '800',
-      color: theme.colors.primary,
-      marginBottom: 6,
+      color: theme.colors.foreground,
+      marginBottom: 5,
       textAlign: 'center',
+      letterSpacing: -0.4,
     },
     subtitle: {
       fontSize: 14,
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground,
       textAlign: 'center',
+      fontWeight: '500',
     },
     card: {
       backgroundColor: theme.colors.card,
-      borderRadius: 28,
-      padding: 22,
+      borderRadius: 24,
+      padding: 20,
       borderWidth: 1,
-      borderColor: theme.colors.border,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
+      shadowOpacity: 0.08,
+      shadowRadius: 18,
+      shadowOffset: { width: 0, height: 10 },
+      elevation: 3,
     },
     fieldWrap: {
-      marginBottom: 16,
+      marginBottom: 14,
     },
     label: {
-      fontSize: 13,
-      color: theme.colors.foreground || theme.colors.text,
-      marginBottom: 8,
-      fontWeight: '600',
+      fontSize: 12,
+      color: theme.colors.foreground,
+      marginBottom: 7,
+      fontWeight: '700',
+      letterSpacing: 0.1,
     },
     inputWrap: {
-      minHeight: 52,
-      borderRadius: 16,
-      backgroundColor: theme.colors.inputBackground || theme.colors.card,
+      minHeight: 50,
+      borderRadius: 15,
+      backgroundColor: theme.colors.inputBackground || theme.colors.softBg,
       borderWidth: 1,
-      borderColor: theme.colors.border,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
       paddingHorizontal: 14,
       flexDirection: 'row',
       alignItems: 'center',
@@ -365,10 +381,11 @@ export function LoginContent() {
     input: {
       flex: 1,
       fontSize: 14,
-      color: theme.colors.foreground || theme.colors.text,
+      color: theme.colors.foreground,
+      paddingVertical: 0,
     },
     rowBetween: {
-      marginTop: 4,
+      marginTop: 2,
       marginBottom: 18,
       flexDirection: 'row',
       justifyContent: 'space-between',
@@ -380,14 +397,29 @@ export function LoginContent() {
       alignItems: 'center',
       gap: 8,
     },
+    softCheckbox: {
+      width: 22,
+      height: 22,
+      borderRadius: 8,
+      borderWidth: 1,
+      borderColor: theme.colors.border,
+      backgroundColor: theme.colors.inputBackground || theme.colors.card,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    softCheckboxActive: {
+      backgroundColor: theme.colors.primary,
+      borderColor: theme.colors.primary,
+    },
     rememberText: {
       fontSize: 13,
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground,
+      fontWeight: '600',
     },
     linkText: {
       fontSize: 13,
       color: theme.colors.primary,
-      fontWeight: '600',
+      fontWeight: '700',
     },
     signInButton: {
       minHeight: 50,
@@ -397,81 +429,97 @@ export function LoginContent() {
       alignItems: 'center',
       flexDirection: 'row',
       gap: 8,
+      shadowColor: theme.colors.primary,
+      shadowOpacity: 0.16,
+      shadowRadius: 12,
+      shadowOffset: { width: 0, height: 7 },
+      elevation: 4,
     },
     signInButtonDisabled: {
-      opacity: 0.7,
+      opacity: 0.68,
     },
     signInText: {
       fontSize: 14,
-      fontWeight: '700',
+      fontWeight: '800',
       color: theme.colors.white,
     },
     dividerWrap: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 10,
-      marginVertical: 18,
+      marginVertical: 16,
     },
     dividerLine: {
       flex: 1,
       height: 1,
-      backgroundColor: theme.colors.border,
+      backgroundColor: theme.colors.borderGlass || theme.colors.border,
     },
     dividerText: {
       fontSize: 12,
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground,
+      fontWeight: '600',
     },
     socialRow: {
-      flexDirection: 'row',
-      gap: 12,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     socialButton: {
-      flex: 1,
-      minHeight: 48,
+      width: '100%',
+      minHeight: 50,
       borderRadius: 16,
       backgroundColor: theme.colors.inputBackground || theme.colors.card,
       borderWidth: 1,
-      borderColor: theme.colors.border,
+      borderColor: theme.colors.borderGlass || theme.colors.border,
       justifyContent: 'center',
       alignItems: 'center',
       flexDirection: 'row',
-      gap: 8,
+      gap: 9,
     },
     socialIcon: {
-      fontSize: 18,
-      fontWeight: '800',
-      color: theme.colors.foreground || theme.colors.text,
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      textAlign: 'center',
+      textAlignVertical: 'center',
+      fontSize: 14,
+      fontWeight: '900',
+      color: theme.colors.primary,
+      backgroundColor: theme.colors.softBg,
+      overflow: 'hidden',
     },
     socialText: {
       fontSize: 13,
-      color: theme.colors.foreground || theme.colors.text,
-      fontWeight: '600',
+      color: theme.colors.foreground,
+      fontWeight: '700',
     },
     signupWrap: {
-      marginTop: 18,
+      marginTop: 16,
       flexDirection: 'row',
       justifyContent: 'center',
       flexWrap: 'wrap',
     },
     signupText: {
       fontSize: 13,
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground,
     },
     linkTextBold: {
       fontSize: 13,
       color: theme.colors.primary,
-      fontWeight: '700',
+      fontWeight: '800',
     },
     footerText: {
-      marginTop: 20,
+      marginTop: 16,
       textAlign: 'center',
+      alignSelf: 'center',
       fontSize: 12,
       lineHeight: 18,
-      color: theme.colors.muted,
-      paddingHorizontal: 10,
+      color: theme.colors.mutedForeground,
+      paddingHorizontal: 24,
+      maxWidth: 380,
     },
     inlineLink: {
       color: theme.colors.primary,
+      fontWeight: '700',
       textDecorationLine: 'underline',
     },
   });
