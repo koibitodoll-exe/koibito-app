@@ -162,7 +162,7 @@ export default function ChatThreadScreen() {
               <Ionicons
                 name="chatbubble-ellipses-outline"
                 size={28}
-                color={theme.colors.accentForeground}
+                color={theme.colors.primary}
               />
             </View>
             <Text style={styles.emptyTitle}>No messages yet</Text>
@@ -236,7 +236,7 @@ export default function ChatThreadScreen() {
         />
 
         <Pressable style={styles.sendButton} onPress={handleSendMessage}>
-          <Ionicons name="send" size={18} color={theme.colors.primaryForeground} />
+          <Ionicons name="send" size={18} color={theme.colors.white || theme.colors.primaryForeground} />
         </Pressable>
       </View>
     </KeyboardAvoidingView>
@@ -247,7 +247,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   
     screen: {
       flex: 1,
-      backgroundColor: theme.colors.backgroundSolid,
+      backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
     },
 
     header: {
@@ -289,7 +289,7 @@ const createStyles = (theme: any) => StyleSheet.create({
       borderRadius: 999,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: theme.colors.avatarBg,
+      backgroundColor: theme.colors.softBg || theme.colors.card,
     },
 
     avatarText: {
@@ -315,7 +315,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     messagesContent: {
       paddingHorizontal: 16,
       paddingTop: 18,
-      paddingBottom: 120,
+      paddingBottom: 230,
     },
 
     messagesContentEmpty: {
@@ -335,9 +335,9 @@ const createStyles = (theme: any) => StyleSheet.create({
       borderRadius: 20,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: theme.colors.actionBg,
+      backgroundColor: theme.colors.softBg || theme.colors.card,
       borderWidth: 1,
-      borderColor: theme.colors.actionBorder,
+      borderColor: theme.colors.border,
       marginBottom: 14,
     },
 
@@ -394,7 +394,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
 
     messageTextMe: {
-      color: theme.colors.primaryForeground,
+      color: theme.colors.white || theme.colors.primaryForeground,
     },
 
     messageTime: {
@@ -404,7 +404,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     },
 
     messageTimeMe: {
-      color: theme.colors.mutedForeground,
+      color: theme.colors.white || theme.colors.primaryForeground,
     },
 
     actionRow: {
@@ -416,14 +416,14 @@ const createStyles = (theme: any) => StyleSheet.create({
       paddingHorizontal: 12,
       paddingVertical: 8,
       borderRadius: 999,
-      backgroundColor: theme.colors.actionBg,
+      backgroundColor: theme.colors.softBg || theme.colors.card,
       borderWidth: 1,
-      borderColor: theme.colors.actionBorder,
+      borderColor: theme.colors.border,
     },
 
     actionText: {
       fontSize: 12,
-      color: theme.colors.accentText,
+      color: theme.colors.foreground,
       fontWeight: '600',
     },
 
@@ -431,7 +431,7 @@ const createStyles = (theme: any) => StyleSheet.create({
       position: 'absolute',
       left: 0,
       right: 0,
-      bottom: 0,
+      bottom: 86,
       paddingHorizontal: 16,
       paddingTop: 10,
       paddingBottom: 18,
@@ -449,7 +449,7 @@ const createStyles = (theme: any) => StyleSheet.create({
       borderRadius: 14,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: theme.colors.sideButtonBg,
+      backgroundColor: theme.colors.softBg || theme.colors.card,
     },
 
     input: {

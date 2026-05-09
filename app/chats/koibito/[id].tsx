@@ -901,8 +901,8 @@ function ActionIconButton({
 }
 
 const createStyles = (theme: any) => StyleSheet.create({
-  screen: { flex: 1, backgroundColor: theme.colors.backgroundSolid },
-  loadingWrap: { flex: 1, backgroundColor: theme.colors.backgroundSolid, alignItems: 'center', justifyContent: 'center' },
+  screen: { flex: 1, backgroundColor: theme.colors.backgroundSolid || theme.colors.background },
+  loadingWrap: { flex: 1, backgroundColor: theme.colors.backgroundSolid || theme.colors.background, alignItems: 'center', justifyContent: 'center' },
   loadingText: { fontSize: 18, fontWeight: '700', color: theme.colors.foreground },
 
   header: { backgroundColor: theme.colors.card, borderBottomWidth: 1, borderBottomColor: theme.colors.border, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 12 },
@@ -915,7 +915,7 @@ const createStyles = (theme: any) => StyleSheet.create({
 
   contactWrap: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
   contactAvatar: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
-  contactAvatarDefault: { backgroundColor: theme.colors.muted },
+  contactAvatarDefault: { backgroundColor: theme.colors.softBg || theme.colors.card },
   contactAvatarPrimary: { backgroundColor: theme.colors.accent, borderWidth: 3, borderColor: theme.colors.primary },
   contactAvatarText: { fontSize: 20 },
   contactNameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
@@ -944,10 +944,10 @@ const createStyles = (theme: any) => StyleSheet.create({
   streakText: { marginTop: 8, fontSize: 12, color: theme.colors.mutedForeground, textAlign: 'center', fontWeight: '600' },
 
   messagesArea: { flex: 1 },
-  messagesContent: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 170, gap: 12 },
+  messagesContent: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 230, gap: 12 },
   actionRow: { alignItems: 'center' },
-  actionBubble: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: theme.colors.muted, borderWidth: 1, borderColor: theme.colors.border },
-  actionText: { fontSize: 12, color: theme.colors.primary, fontWeight: '600' },
+  actionBubble: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: theme.colors.softBg || theme.colors.card, borderWidth: 1, borderColor: theme.colors.border },
+  actionText: { fontSize: 12, color: theme.colors.foreground, fontWeight: '600' },
 
   messageRow: { flexDirection: 'row' },
   messageRowMe: { justifyContent: 'flex-end' },
@@ -962,7 +962,7 @@ const createStyles = (theme: any) => StyleSheet.create({
 
   requestCard: { backgroundColor: theme.colors.card, borderRadius: 20, borderWidth: 1, borderColor: theme.colors.border, padding: 16 },
   requestHeader: { marginBottom: 10 },
-  requestTitle: { fontSize: 14, fontWeight: '800', color: theme.colors.primary },
+  requestTitle: { fontSize: 14, fontWeight: '800', color: theme.colors.foreground },
   requestProfile: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   requestAvatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: theme.colors.muted, alignItems: 'center', justifyContent: 'center' },
   requestAvatarText: { fontSize: 22 },
@@ -984,7 +984,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   gameTitle: { fontSize: 18, fontWeight: '800', color: theme.colors.foreground, textAlign: 'center' },
   gameSubtitle: { marginTop: 4, fontSize: 13, color: theme.colors.mutedForeground, textAlign: 'center' },
   gameBoard: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
-  gameSquare: { width: 82, height: 82, borderRadius: 18, borderWidth: 2, borderColor: theme.colors.border, backgroundColor: theme.colors.muted, alignItems: 'center', justifyContent: 'center' },
+  gameSquare: { width: 82, height: 82, borderRadius: 18, borderWidth: 2, borderColor: theme.colors.border, backgroundColor: theme.colors.softBg || theme.colors.card, alignItems: 'center', justifyContent: 'center' },
   gameSquareWinning: { backgroundColor: theme.colors.accent, borderColor: theme.colors.primary },
   gameSquareText: { fontSize: 30, fontWeight: '800' },
   gameSquareX: { color: theme.colors.primary },
@@ -992,16 +992,16 @@ const createStyles = (theme: any) => StyleSheet.create({
   playAgainButton: { marginTop: 16, minHeight: 46, borderRadius: 16, backgroundColor: theme.colors.primary, alignItems: 'center', justifyContent: 'center' },
   playAgainButtonText: { color: theme.colors.primaryForeground, fontSize: 15, fontWeight: '700' },
 
-  inputArea: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, backgroundColor: theme.colors.card, borderTopWidth: 1, borderTopColor: theme.colors.border },
+  inputArea: { position: 'absolute', left: 0, right: 0, bottom: 86, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, backgroundColor: theme.colors.card, borderTopWidth: 1, borderTopColor: theme.colors.border },
   popoverCard: { marginBottom: 10, backgroundColor: theme.colors.popover, borderRadius: 20, borderWidth: 1, borderColor: theme.colors.border, padding: 12 },
   attachmentGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   attachmentItem: { width: '30%', alignItems: 'center', paddingVertical: 8 },
-  attachmentIconWrap: { width: 48, height: 48, borderRadius: 16, backgroundColor: theme.colors.muted, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  attachmentIconWrap: { width: 48, height: 48, borderRadius: 16, backgroundColor: theme.colors.softBg || theme.colors.card, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   attachmentIconWrapGame: { width: 48, height: 48, borderRadius: 16, backgroundColor: theme.colors.accent, borderWidth: 1.5, borderColor: theme.colors.primary, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   attachmentLabel: { fontSize: 12, fontWeight: '600', color: theme.colors.foreground },
-  attachmentLabelGame: { fontSize: 12, fontWeight: '700', color: theme.colors.primary },
+  attachmentLabelGame: { fontSize: 12, fontWeight: '700', color: theme.colors.foreground },
   actionsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  actionItem: { width: '48%', minHeight: 52, borderRadius: 16, backgroundColor: theme.colors.muted, borderWidth: 1, borderColor: theme.colors.border, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12 },
+  actionItem: { width: '48%', minHeight: 52, borderRadius: 16, backgroundColor: theme.colors.softBg || theme.colors.card, borderWidth: 1, borderColor: theme.colors.border, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12 },
   actionEmoji: { fontSize: 20 },
   actionLabel: { fontSize: 13, fontWeight: '600', color: theme.colors.foreground },
 
@@ -1010,16 +1010,16 @@ const createStyles = (theme: any) => StyleSheet.create({
   plusButtonActive: { backgroundColor: 'transparent' },
   sendButton: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
 
-  confirmOverlay: { flex: 1, backgroundColor: theme.colors.overlay || 'rgba(0,0,0,0.4)', alignItems: 'center', justifyContent: 'center', padding: 16 },
+  confirmOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center', padding: 16 },
   confirmCard: { width: '100%', maxWidth: 360, backgroundColor: theme.colors.card, borderRadius: 28, padding: 22 },
-  confirmCircle: { width: 64, height: 64, borderRadius: 32, backgroundColor: theme.colors.muted, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', marginBottom: 14 },
+  confirmCircle: { width: 64, height: 64, borderRadius: 32, backgroundColor: theme.colors.softBg || theme.colors.card, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', marginBottom: 14 },
   confirmTitle: { fontSize: 20, fontWeight: '800', color: theme.colors.foreground, textAlign: 'center', marginBottom: 8 },
   confirmMessage: { fontSize: 14, color: theme.colors.mutedForeground, lineHeight: 21, textAlign: 'center', marginBottom: 12 },
   confirmName: { fontWeight: '800', color: theme.colors.foreground },
-  warningBox: { backgroundColor: theme.colors.muted, borderWidth: 1, borderColor: theme.colors.destructive, borderRadius: 14, padding: 12, marginBottom: 16 },
+  warningBox: { backgroundColor: theme.colors.softBg || theme.colors.card, borderWidth: 1, borderColor: theme.colors.destructive, borderRadius: 14, padding: 12, marginBottom: 16 },
   warningText: { fontSize: 12, color: theme.colors.destructive, textAlign: 'center', fontWeight: '700' },
   confirmButtons: { flexDirection: 'row', gap: 10 },
-  cancelButton: { flex: 1, minHeight: 46, borderRadius: 16, backgroundColor: theme.colors.muted, alignItems: 'center', justifyContent: 'center' },
+  cancelButton: { flex: 1, minHeight: 46, borderRadius: 16, backgroundColor: theme.colors.softBg || theme.colors.card, alignItems: 'center', justifyContent: 'center' },
   cancelButtonText: { color: theme.colors.foreground, fontWeight: '700' },
   destructiveButton: { flex: 1, minHeight: 46, borderRadius: 16, backgroundColor: theme.colors.destructive, alignItems: 'center', justifyContent: 'center' },
   destructiveButtonText: { color: theme.colors.destructiveForeground, fontWeight: '700' },

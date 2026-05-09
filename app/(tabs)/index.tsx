@@ -332,6 +332,7 @@ export default function HomeScreen() {
       style={styles.container}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
       bounces={false}
     >
       <View style={styles.hero}>
@@ -453,14 +454,12 @@ const createStyles = (theme: any) =>
     container: {
       flex: 1,
       backgroundColor:
-        theme.colors.screenBackground ||
-        theme.colors.backgroundSolid ||
-        theme.colors.background,
+        theme.colors.backgroundSolid || theme.colors.background,
     },
     content: {
       paddingHorizontal: 16,
       paddingTop: 24,
-      paddingBottom: 170,
+      paddingBottom: 190,
     },
     hero: {
       alignItems: 'center',
@@ -474,8 +473,8 @@ const createStyles = (theme: any) =>
       width: 230,
       height: 92,
       borderRadius: 999,
-      backgroundColor: theme.colors.heroGlowBackground || theme.colors.primary,
-      shadowColor: theme.colors.heroGlowShadow || theme.colors.primary,
+      backgroundColor: theme.colors.glowOne || theme.colors.primary,
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
       shadowOpacity: 0.20,
       shadowRadius: 24,
       shadowOffset: { width: 0, height: 8 },
@@ -485,14 +484,14 @@ const createStyles = (theme: any) =>
       paddingHorizontal: 16,
       paddingVertical: 6,
       borderRadius: 999,
-      backgroundColor: theme.colors.greetingBadgeBackground || theme.colors.card,
+      backgroundColor: theme.colors.card,
       borderWidth: 1,
-      borderColor: theme.colors.greetingBadgeBorder || theme.colors.border,
+      borderColor: theme.colors.border,
       marginBottom: 4,
     },
     smallGreeting: {
       fontSize: 13,
-      color: theme.colors.smallGreetingText || theme.colors.foreground,
+      color: theme.colors.foreground,
       fontWeight: '500',
     },
     namePill: {
@@ -500,7 +499,7 @@ const createStyles = (theme: any) =>
       paddingHorizontal: 18,
       paddingVertical: 2,
       marginTop: -2,
-      shadowColor: theme.colors.namePillShadow || theme.colors.primary,
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
       shadowOpacity: 0.18,
       shadowRadius: 12,
       shadowOffset: { width: 0, height: 6 },
@@ -509,7 +508,7 @@ const createStyles = (theme: any) =>
     bigName: {
       fontSize: 25,
       fontWeight: '800',
-      color: theme.colors.white,
+      color: theme.colors.white || theme.colors.primaryForeground,
       lineHeight: 26,
     },
     heart: {
@@ -519,17 +518,17 @@ const createStyles = (theme: any) =>
     date: {
       marginTop: 4,
       fontSize: 12,
-      color: theme.colors.dateText || theme.colors.mutedForeground,
+      color: theme.colors.mutedForeground || theme.colors.muted,
       fontWeight: '500',
     },
     mainCard: {
       borderRadius: 28,
       padding: 14,
       marginBottom: 12,
-      backgroundColor: theme.colors.mainCardBackground || theme.colors.card,
+      backgroundColor: theme.colors.card,
       borderWidth: 1,
-      borderColor: theme.colors.mainCardBorder || theme.colors.border,
-      shadowColor: theme.colors.mainCardShadow || theme.colors.primary,
+      borderColor: theme.colors.border,
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
       shadowOpacity: 0.22,
       shadowRadius: 20,
       shadowOffset: { width: 0, height: 10 },
@@ -539,7 +538,7 @@ const createStyles = (theme: any) =>
       textAlign: 'center',
       fontSize: 16,
       fontWeight: '700',
-      color: theme.colors.cardTitleText || theme.colors.foreground,
+      color: theme.colors.foreground,
       marginBottom: 10,
     },
     moodGrid: {
@@ -549,22 +548,22 @@ const createStyles = (theme: any) =>
     },
     moodButton: {
       width: '23%',
-      backgroundColor: theme.colors.moodButtonBackground || theme.colors.card,
+      backgroundColor: theme.colors.card,
       borderRadius: 18,
       paddingVertical: 12,
       alignItems: 'center',
       marginBottom: 10,
       borderWidth: 1,
-      borderColor: theme.colors.moodButtonBorder || theme.colors.border,
-      shadowColor: theme.colors.moodButtonShadow || theme.colors.primary,
+      borderColor: theme.colors.border,
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
       shadowOpacity: 0.25,
       shadowRadius: 10,
       shadowOffset: { width: 0, height: 4 },
       elevation: 3,
     },
     moodButtonActive: {
-      backgroundColor: theme.colors.moodButtonActiveBackground || theme.colors.accent,
-      borderColor: theme.colors.moodButtonActiveBorder || theme.colors.primary,
+      backgroundColor: theme.colors.primary,
+      borderColor: theme.colors.primary,
     },
     moodEmoji: {
       fontSize: 24,
@@ -572,7 +571,7 @@ const createStyles = (theme: any) =>
     },
     moodLabel: {
       fontSize: 11,
-      color: theme.colors.moodLabelText || theme.colors.foreground,
+      color: theme.colors.foreground,
     },
     input: {
       marginTop: 2,
@@ -580,9 +579,9 @@ const createStyles = (theme: any) =>
       borderRadius: 18,
       paddingHorizontal: 14,
       paddingVertical: 11,
-      color: theme.colors.inputText || theme.colors.foreground,
+      color: theme.colors.foreground,
       borderWidth: 1,
-      borderColor: theme.colors.inputBorder || theme.colors.border,
+      borderColor: theme.colors.border,
       minHeight: 78,
       textAlignVertical: 'top',
     },
@@ -590,16 +589,16 @@ const createStyles = (theme: any) =>
       marginTop: 4,
       textAlign: 'right',
       fontSize: 10,
-      color: theme.colors.wordCountText || theme.colors.mutedForeground,
+      color: theme.colors.mutedForeground || theme.colors.muted,
     },
     saveMoodButton: {
       marginTop: 10,
-      backgroundColor: theme.colors.saveMoodButtonBackground || theme.colors.primary,
+      backgroundColor: theme.colors.primary,
       borderRadius: 18,
       paddingVertical: 12,
       alignItems: 'center',
       justifyContent: 'center',
-      shadowColor: theme.colors.saveMoodButtonShadow || theme.colors.primary,
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
       shadowOpacity: 0.18,
       shadowRadius: 10,
       shadowOffset: { width: 0, height: 5 },
@@ -609,7 +608,7 @@ const createStyles = (theme: any) =>
       opacity: 0.75,
     },
     saveMoodButtonText: {
-      color: theme.colors.white,
+      color: theme.colors.white || theme.colors.primaryForeground,
       fontSize: 13,
       fontWeight: '700',
     },
@@ -647,7 +646,7 @@ const createStyles = (theme: any) =>
       position: 'absolute',
       width: 70,
       height: '135%',
-      backgroundColor: theme.colors.featureShimmer || 'rgba(255,255,255,0.35)',
+      backgroundColor: theme.colors.glowOne || theme.colors.primary,
       opacity: 0.08,
     },
     featureEmoji: {

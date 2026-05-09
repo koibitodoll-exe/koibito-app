@@ -118,7 +118,8 @@ export function MessagesContent({ messages, setMessages }: Props) {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.wrap} showsVerticalScrollIndicator={false}>
+    <ScrollView contentContainerStyle={styles.wrap} showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled">
       <View style={styles.topInfoRow}>
         <Text style={styles.subHeader}>
           {!loaded
@@ -153,7 +154,7 @@ export function MessagesContent({ messages, setMessages }: Props) {
           <Ionicons
             name="heart-outline"
             size={14}
-            color={filter === 'user' ? theme.colors.card : theme.colors.primary}
+            color={filter === 'user' ? theme.colors.white || theme.colors.primaryForeground : theme.colors.primary}
           />
           <Text style={[styles.filterText, filter === 'user' && styles.filterTextActive]}>
             Koibito ({messages.filter((m) => m.type === 'user').length})
@@ -167,7 +168,7 @@ export function MessagesContent({ messages, setMessages }: Props) {
           <Ionicons
             name="notifications-outline"
             size={14}
-            color={filter === 'system' ? theme.colors.card : theme.colors.primary}
+            color={filter === 'system' ? theme.colors.white || theme.colors.primaryForeground : theme.colors.primary}
           />
           <Text style={[styles.filterText, filter === 'system' && styles.filterTextActive]}>
             System ({messages.filter((m) => m.type === 'system').length})
@@ -270,7 +271,7 @@ export function MessagesContent({ messages, setMessages }: Props) {
 
 const createStyles = (theme: any) => StyleSheet.create({
   wrap: {
-    paddingBottom: 140,
+    paddingBottom: 190,
   },
   topInfoRow: {
     flexDirection: 'row',
@@ -287,7 +288,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: theme.colors.soft,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 14,
@@ -321,10 +322,10 @@ const createStyles = (theme: any) => StyleSheet.create({
   filterText: {
     fontSize: 13,
     fontWeight: '700',
-    color: theme.colors.description,
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   filterTextActive: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
   emptyWrap: {
     alignItems: 'center',
@@ -334,7 +335,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 24,
-    backgroundColor: theme.colors.soft2,
+    backgroundColor: theme.colors.softBg || theme.colors.cardBg || theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 14,
@@ -361,7 +362,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderColor: theme.colors.border,
   },
   cardUnread: {
-    borderColor: theme.colors.unreadBorder,
+    borderColor: theme.colors.primary,
     shadowColor: theme.colors.primary,
     shadowOpacity: 0.05,
     shadowRadius: 8,
@@ -381,12 +382,12 @@ const createStyles = (theme: any) => StyleSheet.create({
     alignItems: 'center',
   },
   systemWrap: {
-    backgroundColor: theme.colors.systemBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
   userWrap: {
-    backgroundColor: theme.colors.soft2,
+    backgroundColor: theme.colors.softBg || theme.colors.cardBg || theme.colors.card,
     borderWidth: 3,
-    borderColor: theme.colors.userBorder,
+    borderColor: theme.colors.border,
   },
   emojiIcon: {
     fontSize: 24,
@@ -408,7 +409,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     color: theme.colors.foreground,
   },
   titleUnread: {
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
   },
   titleRight: {
     flexDirection: 'row',
@@ -464,7 +465,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     gap: 5,
     backgroundColor: theme.colors.card,
     borderWidth: 1,
-    borderColor: theme.colors.dangerBorder,
+    borderColor: theme.colors.danger,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 8,

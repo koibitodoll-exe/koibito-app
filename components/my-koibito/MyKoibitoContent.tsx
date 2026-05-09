@@ -216,7 +216,8 @@ export function MyKoibitoContent({
 
   return (
     <>
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <View style={styles.headerTop}>
             <Pressable onPress={() => router.push('/' as any)} style={styles.backButton}>
@@ -282,7 +283,7 @@ export function MyKoibitoContent({
                           />
                           {device.status === 'charging' && (
                             <View style={styles.batteryOverlay}>
-                              <Ionicons name="flash" size={10} color={theme.colors.white} />
+                              <Ionicons name="flash" size={10} color={theme.colors.white || theme.colors.primaryForeground} />
                             </View>
                           )}
                         </View>
@@ -430,7 +431,7 @@ export function MyKoibitoContent({
                         />
                         {device.status === 'charging' && (
                           <View style={styles.batteryOverlay}>
-                            <Ionicons name="flash" size={8} color={theme.colors.white} />
+                            <Ionicons name="flash" size={8} color={theme.colors.white || theme.colors.primaryForeground} />
                           </View>
                         )}
                       </View>
@@ -451,7 +452,7 @@ export function MyKoibitoContent({
       {devices.length > 0 && (
         <View style={styles.floatingButtonWrap}>
           <Pressable onPress={() => setShowBluetoothModal(true)} style={styles.addButton}>
-            <Ionicons name="add" size={20} color={theme.colors.white} />
+            <Ionicons name="add" size={20} color={theme.colors.white || theme.colors.primaryForeground} />
             <Text style={styles.addButtonText}>Add New Koibito</Text>
           </Pressable>
         </View>
@@ -470,9 +471,9 @@ export function MyKoibitoContent({
             <View style={styles.modalBody}>
               <Pressable onPress={handleScan} style={styles.primaryAction}>
                 {isScanning ? (
-                  <Ionicons name="sync" size={18} color={theme.colors.white} />
+                  <Ionicons name="sync" size={18} color={theme.colors.white || theme.colors.primaryForeground} />
                 ) : (
-                  <Ionicons name="bluetooth" size={18} color={theme.colors.white} />
+                  <Ionicons name="bluetooth" size={18} color={theme.colors.white || theme.colors.primaryForeground} />
                 )}
                 <Text style={styles.primaryActionText}>
                   {isScanning ? 'Scanning...' : 'Scan for Koibito'}
@@ -503,7 +504,7 @@ export function MyKoibitoContent({
                               : 'add'
                           }
                           size={16}
-                          color={theme.colors.white}
+                          color={theme.colors.white || theme.colors.primaryForeground}
                         />
                       </Pressable>
                     )}
@@ -553,8 +554,8 @@ export function MyKoibitoContent({
 
 const createStyles = (theme: any) => StyleSheet.create({
   container: {
-    paddingBottom: 150,
-    backgroundColor: theme.colors.background,
+    paddingBottom: 210,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
 
   header: {
@@ -587,7 +588,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   headerTitle: {
     fontSize: 28,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
   },
 
   headerSubtitle: {
@@ -605,7 +606,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderWidth: 1,
     borderColor: theme.colors.border,
     justifyContent: 'center',
@@ -732,7 +733,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     height: 16,
     borderRadius: 999,
     borderWidth: 2,
-    borderColor: theme.colors.white,
+    borderColor: theme.colors.card,
   },
 
   infoWrap: {
@@ -792,7 +793,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
 
   primaryActionText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -803,7 +804,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: theme.colors.border,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 16,
@@ -900,7 +901,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     position: 'absolute',
     left: 16,
     right: 16,
-    bottom: 26,
+    bottom: 116,
   },
 
   addButton: {
@@ -916,18 +917,18 @@ const createStyles = (theme: any) => StyleSheet.create({
   addButtonText: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
 
   modalOverlay: {
     flex: 1,
-    backgroundColor: theme.colors.overlay,
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center',
     padding: 16,
   },
 
   modalCard: {
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderRadius: 24,
     padding: 18,
   },
@@ -958,7 +959,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 14,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderWidth: 1,
     borderColor: theme.colors.border,
     borderRadius: 16,
@@ -987,7 +988,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
 
   confirmCard: {
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderRadius: 24,
     padding: 20,
   },
@@ -1019,7 +1020,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderColor: theme.colors.border,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
   },
 
   confirmCancelText: {
@@ -1040,6 +1041,6 @@ const createStyles = (theme: any) => StyleSheet.create({
   confirmDangerText: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
 });

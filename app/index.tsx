@@ -129,7 +129,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   title: {
     fontSize: 36,
     fontWeight: '900',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     marginBottom: 8,
   },
   subtitle: {

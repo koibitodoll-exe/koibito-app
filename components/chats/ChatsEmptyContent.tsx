@@ -20,6 +20,7 @@ export function ChatsEmptyContent() {
       style={styles.screen}
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
     >
       <View style={styles.centerWrap}>
         <View style={styles.inner}>
@@ -211,7 +212,7 @@ const createStyles = (theme: any) =>
     },
     container: {
       flexGrow: 1,
-      paddingBottom: 120,
+      paddingBottom: 180,
     },
     centerWrap: {
       flex: 1,
@@ -271,7 +272,7 @@ const createStyles = (theme: any) =>
     title: {
       fontSize: 30,
       fontWeight: '800',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
       textAlign: 'center',
       marginBottom: 10,
     },
@@ -325,7 +326,7 @@ const createStyles = (theme: any) =>
     actionTitle: {
       fontSize: 15,
       fontWeight: '700',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
       marginBottom: 2,
     },
     actionDesc: {
@@ -360,7 +361,7 @@ const createStyles = (theme: any) =>
     tipTitle: {
       fontSize: 14,
       fontWeight: '700',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
       marginBottom: 4,
     },
     tipDesc: {

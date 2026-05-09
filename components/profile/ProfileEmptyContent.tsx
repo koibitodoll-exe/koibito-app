@@ -8,14 +8,15 @@ export function ProfileEmptyContent() {
   const { theme } = useTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
   return (
-    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled">
       <View style={styles.bgOrbTop} />
       <View style={styles.bgOrbBottom} />
 
       <View style={styles.heroSection}>
         <View style={styles.heroContent}>
           <View style={styles.heroIconWrap}>
-            <Ionicons name="person" size={40} color={theme.colors.white} />
+            <Ionicons name="person" size={40} color={theme.colors.white || theme.colors.primaryForeground} />
           </View>
           <Text style={styles.heroTitle}>My Profile</Text>
           <Text style={styles.heroDesc}>Create your unique identity</Text>
@@ -38,7 +39,7 @@ export function ProfileEmptyContent() {
             </View>
 
             <View style={styles.floatSparkleBottom}>
-              <Ionicons name="sparkles" size={28} color={theme.colors.accentText} />
+              <Ionicons name="sparkles" size={28} color={theme.colors.accent || theme.colors.secondary} />
             </View>
           </View>
 
@@ -55,9 +56,9 @@ export function ProfileEmptyContent() {
             onPress={() => router.push('/edit-persona' as any)}
             style={styles.primaryButton}
           >
-            <Ionicons name="create-outline" size={20} color={theme.colors.white} />
+            <Ionicons name="create-outline" size={20} color={theme.colors.white || theme.colors.primaryForeground} />
             <Text style={styles.primaryButtonText}>Create My Profile</Text>
-            <Ionicons name="arrow-forward" size={20} color={theme.colors.white} />
+            <Ionicons name="arrow-forward" size={20} color={theme.colors.white || theme.colors.primaryForeground} />
           </Pressable>
         </View>
 
@@ -84,7 +85,7 @@ export function ProfileEmptyContent() {
 
           <View style={styles.featureCard}>
             <View style={[styles.featureIconWrap, styles.featureIconAccent]}>
-              <Ionicons name="ribbon-outline" size={24} color={theme.colors.accentText} />
+              <Ionicons name="ribbon-outline" size={24} color={theme.colors.accent || theme.colors.secondary} />
             </View>
             <Text style={styles.featureTitle}>Collect Badges</Text>
             <Text style={styles.featureDesc}>
@@ -129,7 +130,7 @@ export function ProfileEmptyContent() {
                 </View>
 
                 <View style={styles.bulletRow}>
-                  <View style={[styles.bulletDot, { backgroundColor: theme.colors.accentText }]} />
+                  <View style={[styles.bulletDot, { backgroundColor: theme.colors.accent || theme.colors.secondary }]} />
                   <Text style={styles.bulletText}>Unlock personalized features and recommendations</Text>
                 </View>
               </View>
@@ -155,8 +156,8 @@ export function ProfileEmptyContent() {
 
 const createStyles = (theme: any) => StyleSheet.create({
   container: {
-    paddingBottom: 120,
-    backgroundColor: theme.colors.background,
+    paddingBottom: 190,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
 
   bgOrbTop: {
@@ -202,7 +203,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   heroTitle: {
     fontSize: 36,
     fontWeight: '800',
-    color: theme.colors.primaryStrong,
+    color: theme.colors.foreground,
     marginBottom: 8,
   },
 
@@ -255,7 +256,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 999,
     backgroundColor: theme.colors.softBg,
     borderWidth: 4,
-    borderColor: theme.colors.white,
+    borderColor: theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -268,7 +269,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   mainTitle: {
     fontSize: 28,
     fontWeight: '800',
-    color: theme.colors.primaryStrong,
+    color: theme.colors.foreground,
     marginBottom: 12,
     textAlign: 'center',
   },
@@ -294,7 +295,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   primaryButtonText: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
 
   featureGrid: {
@@ -303,7 +304,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
 
   featureCard: {
-    backgroundColor: theme.colors.muted,
+    backgroundColor: theme.colors.card,
     borderRadius: 22,
     padding: 18,
     borderWidth: 1,
@@ -321,11 +322,11 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
 
   featureIconAlt: {
-    backgroundColor: theme.colors.selectedBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
 
   featureIconAccent: {
-    backgroundColor: theme.colors.softPurple,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
 
   featureTitle: {
@@ -360,7 +361,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 999,
-    backgroundColor: theme.colors.selectedBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 2,
@@ -373,7 +374,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   benefitTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.colors.primaryStrong,
+    color: theme.colors.foreground,
     marginBottom: 8,
   },
 
@@ -418,7 +419,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     minWidth: 150,
     minHeight: 44,
     borderRadius: 14,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderWidth: 1,
     borderColor: theme.colors.border,
     justifyContent: 'center',

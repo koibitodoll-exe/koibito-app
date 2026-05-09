@@ -16,7 +16,6 @@ import {
 
 import { useTheme } from '@/theme/ThemeContext';
 
-// ✅ FIX: createStyles defined BEFORE usage
 const createStyles = (theme: any) =>
   StyleSheet.create({
     root: {
@@ -27,23 +26,26 @@ const createStyles = (theme: any) =>
     scrollContent: {
       flexGrow: 1,
       justifyContent: 'center',
-      padding: 20,
+      paddingHorizontal: 20,
+      paddingTop: 40,
+      paddingBottom: 140,
     },
 
-    // glow blobs
     blob: {
       position: 'absolute',
       borderRadius: 999,
-      opacity: 0.2,
+      opacity: 0.22,
     },
     blobOne: {
       top: 120,
+      left: -70,
       width: 200,
       height: 200,
       backgroundColor: theme.colors.glowOne || theme.colors.primary,
     },
     blobTwo: {
-      bottom: 100,
+      bottom: 90,
+      right: -90,
       width: 240,
       height: 240,
       backgroundColor: theme.colors.glowTwo || theme.colors.secondary,
@@ -59,26 +61,34 @@ const createStyles = (theme: any) =>
     backTop: {
       flexDirection: 'row',
       alignItems: 'center',
+      alignSelf: 'flex-start',
       gap: 6,
-      marginBottom: 12,
+      marginBottom: 14,
+      zIndex: 2,
     },
     backTopText: {
-      color:
-        theme.colors.mutedForeground || theme.colors.muted,
+      color: theme.colors.foreground,
       fontSize: 13,
+      fontWeight: '700',
     },
 
     cardWrap: {
       borderRadius: 28,
-      padding: 20,
+      padding: 22,
       backgroundColor: theme.colors.card,
       borderWidth: 1,
       borderColor: theme.colors.border,
+      shadowColor: theme.colors.primary,
+      shadowOpacity: 0.14,
+      shadowRadius: 18,
+      shadowOffset: { width: 0, height: 10 },
+      elevation: 8,
+      zIndex: 2,
     },
 
     header: {
       alignItems: 'center',
-      marginBottom: 16,
+      marginBottom: 18,
     },
     iconBox: {
       width: 70,
@@ -86,20 +96,26 @@ const createStyles = (theme: any) =>
       borderRadius: 24,
       alignItems: 'center',
       justifyContent: 'center',
-      marginBottom: 10,
+      marginBottom: 12,
+      shadowColor: theme.colors.primary,
+      shadowOpacity: 0.24,
+      shadowRadius: 12,
+      shadowOffset: { width: 0, height: 6 },
+      elevation: 6,
     },
 
     title: {
       fontSize: 26,
       fontWeight: '900',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
+      textAlign: 'center',
     },
     subtitle: {
       marginTop: 6,
       fontSize: 13,
+      lineHeight: 19,
       textAlign: 'center',
-      color:
-        theme.colors.mutedForeground || theme.colors.muted,
+      color: theme.colors.mutedForeground || theme.colors.muted,
     },
 
     label: {
@@ -127,12 +143,14 @@ const createStyles = (theme: any) =>
 
     input: {
       flex: 1,
+      minHeight: 48,
       paddingVertical: 12,
       color: theme.colors.foreground,
+      fontSize: 15,
     },
 
     primaryButton: {
-      marginTop: 16,
+      marginTop: 18,
       borderRadius: 16,
       overflow: 'hidden',
     },
@@ -141,17 +159,20 @@ const createStyles = (theme: any) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
+      minHeight: 50,
       paddingVertical: 14,
       gap: 6,
     },
 
     primaryButtonText: {
-      color: '#fff',
+      color: theme.colors.white || '#fff',
       fontWeight: '800',
+      fontSize: 15,
     },
 
     pressed: {
       transform: [{ scale: 0.97 }],
+      opacity: 0.92,
     },
 
     disabled: {
@@ -199,7 +220,10 @@ export default function SignupContent() {
         keyboardShouldPersistTaps="handled"
       >
         <LinearGradient
-          colors={[theme.colors.primary, theme.colors.secondary]}
+          colors={[
+            theme.colors.backgroundSolid || theme.colors.background,
+            theme.colors.backgroundSolid || theme.colors.background,
+          ]}
           style={StyleSheet.absoluteFill}
         />
 
@@ -214,9 +238,7 @@ export default function SignupContent() {
           <Ionicons
             name="arrow-back"
             size={17}
-            color={
-              theme.colors.mutedForeground || theme.colors.muted
-            }
+            color={theme.colors.foreground}
           />
           <Text style={styles.backTopText}>Back to login</Text>
         </Pressable>
@@ -227,7 +249,11 @@ export default function SignupContent() {
               colors={[theme.colors.primary, theme.colors.secondary]}
               style={styles.iconBox}
             >
-              <Ionicons name="person-add-outline" size={34} color="#fff" />
+              <Ionicons
+                name="person-add-outline"
+                size={34}
+                color={theme.colors.white || '#fff'}
+              />
             </LinearGradient>
 
             <Text style={styles.title}>Create Account</Text>
@@ -241,7 +267,7 @@ export default function SignupContent() {
             <Ionicons
               name="mail-outline"
               size={20}
-              color={theme.colors.muted}
+              color={theme.colors.mutedForeground || theme.colors.muted}
               style={styles.inputIcon}
             />
             <TextInput
@@ -250,6 +276,8 @@ export default function SignupContent() {
               placeholder="you@example.com"
               placeholderTextColor={theme.colors.muted}
               autoCapitalize="none"
+              keyboardType="email-address"
+              autoCorrect={false}
               style={styles.input}
             />
           </View>
@@ -259,7 +287,7 @@ export default function SignupContent() {
             <Ionicons
               name="lock-closed-outline"
               size={20}
-              color={theme.colors.muted}
+              color={theme.colors.mutedForeground || theme.colors.muted}
               style={styles.inputIcon}
             />
             <TextInput

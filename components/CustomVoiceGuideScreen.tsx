@@ -1,5 +1,6 @@
+import { useTheme } from '@/theme/ThemeContext';
 import { ArrowLeft, Key, UserPlus, Volume2 } from 'lucide-react-native';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -38,32 +39,32 @@ const providerCards: ProviderCard[] = [
     title: 'ElevenLabs',
     description: 'High-quality AI voice generation with realistic voices',
     colors: {
-      background: '#FDF2F8',
-      border: '#E9D5FF',
+      background: 'softBg',
+      border: 'border',
     },
   },
   {
     title: 'Hume.ai',
     description: 'Empathic voice AI with emotional understanding',
     colors: {
-      background: '#EFF6FF',
-      border: '#BFDBFE',
+      background: 'softBg',
+      border: 'border',
     },
   },
   {
     title: 'Fish Audio',
     description: 'Voice cloning and synthesis technology',
     colors: {
-      background: '#F0FDFA',
-      border: '#99F6E4',
+      background: 'softBg',
+      border: 'border',
     },
   },
   {
     title: 'OpenAI TTS',
     description: 'Natural-sounding text-to-speech API',
     colors: {
-      background: '#F0FDF4',
-      border: '#BBF7D0',
+      background: 'softBg',
+      border: 'border',
     },
   },
 ];
@@ -93,6 +94,9 @@ function StepCard({
   providerCards,
   footerNote,
 }: StepCardProps) {
+  const { theme } = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
+
   return (
     <View style={styles.card}>
       <View style={styles.stepRow}>
@@ -118,8 +122,8 @@ function StepCard({
                   style={[
                     styles.providerCard,
                     {
-                      backgroundColor: provider.colors.background,
-                      borderColor: provider.colors.border,
+                      backgroundColor: theme.colors.softBg || theme.colors.softBg || theme.colors.card,
+                      borderColor: theme.colors.border || theme.colors.border,
                     },
                   ]}
                 >
@@ -165,12 +169,15 @@ function StepCard({
 }
 
 export default function CustomVoiceGuideScreen({ onBack }: CustomVoiceGuideScreenProps) {
+  const { theme } = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <View style={styles.page}>
         <View style={styles.header}>
           <Pressable onPress={onBack} style={styles.backButton}>
-            <ArrowLeft size={20} color="#111827" />
+            <ArrowLeft size={20} color={theme.colors.foreground} />
           </Pressable>
 
           <View style={styles.headerCenter}>
@@ -182,12 +189,13 @@ export default function CustomVoiceGuideScreen({ onBack }: CustomVoiceGuideScree
 
         <ScrollView
           showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.contentContainer}
         >
           <View style={styles.card}>
             <View style={styles.introHeaderRow}>
               <View style={styles.introIconWrap}>
-                <Volume2 size={24} color="#FFFFFF" />
+                <Volume2 size={24} color={theme.colors.white || theme.colors.primaryForeground} />
               </View>
               <View style={styles.introTextWrap}>
                 <Text style={styles.introTitle}>How to Set Custom Voice</Text>
@@ -203,7 +211,7 @@ export default function CustomVoiceGuideScreen({ onBack }: CustomVoiceGuideScree
           <StepCard
             number="1"
             title="Choose Your Preferred TTS Provider"
-            icon={<Volume2 size={20} color="#8B5CF6" />}
+            icon={<Volume2 size={20} color={theme.colors.primary} />}
             description="Select a text-to-speech provider that best suits your needs. Popular options include:"
             providerCards={providerCards}
           />
@@ -211,7 +219,7 @@ export default function CustomVoiceGuideScreen({ onBack }: CustomVoiceGuideScree
           <StepCard
             number="2"
             title="Sign Up / Create Account"
-            icon={<UserPlus size={20} color="#8B5CF6" />}
+            icon={<UserPlus size={20} color={theme.colors.primary} />}
             description="Visit your chosen provider's website and create an account:"
             bullets={stepTwoBullets}
             footerNote={{
@@ -223,7 +231,7 @@ export default function CustomVoiceGuideScreen({ onBack }: CustomVoiceGuideScree
           <StepCard
             number="3"
             title="Connect and Paste API Key"
-            icon={<Key size={20} color="#8B5CF6" />}
+            icon={<Key size={20} color={theme.colors.primary} />}
             description="After creating your account, get your API key and connect it to Koibito:"
             bullets={stepThreeBullets}
             footerNote={{
@@ -243,14 +251,14 @@ export default function CustomVoiceGuideScreen({ onBack }: CustomVoiceGuideScree
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: any) => StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F8F6FF',
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   page: {
     flex: 1,
-    backgroundColor: '#F8F6FF',
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   header: {
     flexDirection: 'row',
@@ -259,9 +267,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 14,
-    backgroundColor: 'rgba(255,255,255,0.88)',
+    backgroundColor: theme.colors.card,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E5E7EB',
+    borderBottomColor: theme.colors.border,
   },
   backButton: {
     width: 40,
@@ -269,7 +277,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
   headerCenter: {
     flex: 1,
@@ -277,7 +285,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 24,
     fontWeight: '900',
-    color: '#7C3AED',
+    color: theme.colors.foreground,
   },
   headerSpacer: {
     width: 40,
@@ -285,16 +293,16 @@ const styles = StyleSheet.create({
   contentContainer: {
     paddingHorizontal: 16,
     paddingTop: 20,
-    paddingBottom: 32,
+    paddingBottom: 190,
     gap: 20,
   },
   card: {
-    backgroundColor: 'rgba(255,255,255,0.88)',
+    backgroundColor: theme.colors.card,
     borderRadius: 24,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
-    shadowColor: '#000000',
+    borderColor: theme.colors.border,
+    shadowColor: theme.colors.shadowColor || theme.colors.primary,
     shadowOpacity: 0.06,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },
@@ -310,7 +318,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 14,
-    backgroundColor: '#8B5CF6',
+    backgroundColor: theme.colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -320,17 +328,17 @@ const styles = StyleSheet.create({
   introTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#111827',
+    color: theme.colors.foreground,
   },
   introSubtitle: {
     marginTop: 2,
     fontSize: 13,
-    color: '#6B7280',
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   introDescription: {
     fontSize: 14,
     lineHeight: 22,
-    color: '#6B7280',
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   stepRow: {
     flexDirection: 'row',
@@ -343,12 +351,12 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#8B5CF6',
+    backgroundColor: theme.colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   stepNumberText: {
-    color: '#FFFFFF',
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 16,
     fontWeight: '900',
   },
@@ -365,12 +373,12 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 18,
     fontWeight: '800',
-    color: '#111827',
+    color: theme.colors.foreground,
   },
   stepDescription: {
     fontSize: 14,
     lineHeight: 22,
-    color: '#6B7280',
+    color: theme.colors.mutedForeground || theme.colors.muted,
     marginBottom: 12,
   },
   providerList: {
@@ -385,13 +393,13 @@ const styles = StyleSheet.create({
   providerTitle: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#111827',
+    color: theme.colors.foreground,
     marginBottom: 2,
   },
   providerDescription: {
     fontSize: 12,
     lineHeight: 18,
-    color: '#6B7280',
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   bulletList: {
     gap: 8,
@@ -412,7 +420,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     lineHeight: 21,
-    color: '#6B7280',
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   noteBox: {
     borderWidth: 1,
@@ -422,12 +430,12 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   warningBox: {
-    backgroundColor: '#FFFBEB',
-    borderColor: '#FDE68A',
+    backgroundColor: theme.colors.softBg || theme.colors.card,
+    borderColor: theme.colors.border,
   },
   successBox: {
-    backgroundColor: '#F0FDF4',
-    borderColor: '#BBF7D0',
+    backgroundColor: theme.colors.softBg || theme.colors.card,
+    borderColor: theme.colors.border,
   },
   noteText: {
     fontSize: 12,
@@ -435,10 +443,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   warningText: {
-    color: '#92400E',
+    color: theme.colors.foreground,
   },
   successText: {
-    color: '#166534',
+    color: theme.colors.foreground,
   },
   footerWrap: {
     alignItems: 'center',
@@ -448,13 +456,13 @@ const styles = StyleSheet.create({
   footerButton: {
     minHeight: 48,
     borderRadius: 14,
-    backgroundColor: '#8B5CF6',
+    backgroundColor: theme.colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 20,
   },
   footerButtonText: {
-    color: '#FFFFFF',
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 15,
     fontWeight: '800',
   },

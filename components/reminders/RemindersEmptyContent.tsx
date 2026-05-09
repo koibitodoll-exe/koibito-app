@@ -10,14 +10,15 @@ export function RemindersEmptyContent() {
   
   const styles = useMemo(() => createStyles(theme), [theme]);
   return (
-    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled">
       <View style={styles.bgCircleTop} />
       <View style={styles.bgCircleBottom} />
 
       <View style={styles.heroSection}>
         <View style={styles.heroContent}>
           <View style={styles.heroIconWrap}>
-            <Ionicons name="heart" size={40} color={theme.colors.white} />
+            <Ionicons name="heart" size={40} color={theme.colors.white || theme.colors.primaryForeground} />
           </View>
           <Text style={styles.heroTitle}>Reminders</Text>
           <Text style={styles.heroDesc}>Never miss what matters</Text>
@@ -53,9 +54,9 @@ export function RemindersEmptyContent() {
             onPress={() => router.push('/reminders/create' as any)}
             style={styles.primaryButton}
           >
-            <Ionicons name="add" size={20} color={theme.colors.white} />
+            <Ionicons name="add" size={20} color={theme.colors.white || theme.colors.primaryForeground} />
             <Text style={styles.primaryButtonText}>Create Reminder</Text>
-            <Ionicons name="arrow-forward" size={20} color={theme.colors.white} />
+            <Ionicons name="arrow-forward" size={20} color={theme.colors.white || theme.colors.primaryForeground} />
           </Pressable>
         </View>
 
@@ -82,7 +83,7 @@ export function RemindersEmptyContent() {
 
           <View style={styles.featureCard}>
             <View style={[styles.featureIconWrap, styles.featureIconAccent]}>
-              <Ionicons name="calendar-outline" size={24} color={theme.colors.accentText} />
+              <Ionicons name="calendar-outline" size={24} color={theme.colors.accent || theme.colors.secondary} />
             </View>
             <Text style={styles.featureTitle}>Important Dates</Text>
             <Text style={styles.featureDesc}>
@@ -139,8 +140,8 @@ export function RemindersEmptyContent() {
 
 const createStyles = (theme: any) => StyleSheet.create({
   container: {
-    paddingBottom: 120,
-    backgroundColor: theme.colors.background,
+    paddingBottom: 190,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
 
   bgCircleTop: {
@@ -186,7 +187,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   heroTitle: {
     fontSize: 36,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     marginBottom: 8,
   },
 
@@ -239,7 +240,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 999,
     backgroundColor: theme.colors.softBg,
     borderWidth: 4,
-    borderColor: theme.colors.white,
+    borderColor: theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -252,7 +253,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   mainTitle: {
     fontSize: 28,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     marginBottom: 12,
     textAlign: 'center',
   },
@@ -278,7 +279,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   primaryButtonText: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
 
   featureGrid: {
@@ -287,7 +288,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
 
   featureCard: {
-    backgroundColor: theme.colors.muted,
+    backgroundColor: theme.colors.card,
     borderRadius: 22,
     padding: 18,
     borderWidth: 1,
@@ -305,7 +306,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
 
   featureIconAlt: {
-    backgroundColor: theme.colors.selectedBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
 
   featureIconAccent: {
@@ -326,7 +327,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
 
   helpCard: {
-    backgroundColor: theme.colors.muted,
+    backgroundColor: theme.colors.card,
     borderRadius: 22,
     padding: 18,
     borderWidth: 1,
@@ -356,7 +357,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   helpTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     marginBottom: 8,
   },
 
@@ -376,7 +377,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   secondaryButton: {
     minHeight: 40,
     borderRadius: 14,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderWidth: 1,
     borderColor: theme.colors.border,
     justifyContent: 'center',

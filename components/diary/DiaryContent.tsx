@@ -384,7 +384,8 @@ export function DiaryContent({
   return (
     <>
       <LinearGradient colors={getScreenGradient(theme)} style={styles.screenGradient}>
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled">
         <LinearGradient colors={getHeaderGradient(theme)} style={styles.header}>
           <View style={styles.headerRow}>
             <Pressable onPress={() => router.push('/' as any)} style={styles.roundButton}>
@@ -497,7 +498,7 @@ export function DiaryContent({
                 multiline
                 textAlignVertical="top"
                 style={styles.textarea}
-                placeholderTextColor="#8A8294"
+                placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
               />
 
               <View style={styles.actionRow}>
@@ -640,7 +641,7 @@ export function DiaryContent({
                     value={commentText}
                     onChangeText={setCommentText}
                     placeholder="Write a comment to Koibito..."
-                    placeholderTextColor="#8A8294"
+                    placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
                     multiline
                     textAlignVertical="top"
                     style={styles.commentTextarea}
@@ -728,7 +729,7 @@ export function DiaryContent({
               value={getDateKey(currentDate)}
               onChangeText={handleDateSelect}
               placeholder="YYYY-MM-DD"
-              placeholderTextColor="#8A8294"
+              placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
               style={styles.input}
             />
 
@@ -763,7 +764,7 @@ export function DiaryContent({
               value={password}
               onChangeText={setPassword}
               placeholder="Create password"
-              placeholderTextColor="#8A8294"
+              placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
               secureTextEntry
               style={styles.input}
             />
@@ -798,7 +799,7 @@ export function DiaryContent({
               value={unlockPassword}
               onChangeText={setUnlockPassword}
               placeholder="Enter password"
-              placeholderTextColor="#8A8294"
+              placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
               secureTextEntry
               style={styles.input}
             />
@@ -907,7 +908,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     flex: 1,
   },
   container: {
-    paddingBottom: 120,
+    paddingBottom: 190,
     backgroundColor: 'transparent',
   },
   loadingWrap: {
@@ -1473,7 +1474,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     padding: 22,
     borderWidth: 1,
     borderColor: theme.colors.border,
-    shadowColor: '#000',
+    shadowColor: theme.colors.shadowColor || theme.colors.primary,
     shadowOpacity: 0.20,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 12 },
@@ -1482,7 +1483,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     marginBottom: 10,
   },
   modalDesc: {

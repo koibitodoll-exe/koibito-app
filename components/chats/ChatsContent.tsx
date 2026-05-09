@@ -618,7 +618,8 @@ export function ChatsContent({ chats, setChats }: Props) {
         />
       </View>
 
-      <ScrollView contentContainerStyle={styles.wrap} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.wrap} showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled">
         <View style={styles.section}>
           <Pressable
             onPress={() => setMyKoibitoExpanded((prev) => !prev)}
@@ -1181,13 +1182,13 @@ const createStyles = (theme: any) => StyleSheet.create({
   headerTitle: {
     fontSize: 28,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
   },
   menuButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: theme.colors.secondary,
+    backgroundColor: theme.colors.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1218,7 +1219,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     color: theme.colors.foreground,
   },
   wrap: {
-    paddingBottom: 140,
+    paddingBottom: 180,
     gap: 18,
   },
   section: {
@@ -1329,7 +1330,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 6,
   },
   unreadText: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.foreground,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -1347,7 +1348,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   sessionKoibitoLabel: {
     fontSize: 12,
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     fontWeight: '700',
   },
   fab: {
@@ -1424,7 +1425,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     justifyContent: 'space-between',
   },
   modalContactRowSelected: {
-    backgroundColor: theme.colors.secondary,
+    backgroundColor: theme.colors.card,
     borderColor: theme.colors.primary,
   },
   memberLeft: {
@@ -1494,7 +1495,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     opacity: 0.5,
   },
   primaryButtonText: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.foreground,
     fontWeight: '700',
     fontSize: 15,
   },
@@ -1519,7 +1520,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     alignItems: 'center',
   },
   dangerButtonText: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.foreground,
     fontWeight: '700',
   },
   deleteButtonsRow: {
@@ -1648,7 +1649,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   sessionTimerText: {
     fontSize: 12,
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     fontWeight: '700',
   },
   sessionMessagesWrap: {
@@ -1677,7 +1678,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     fontWeight: '700',
   },
   sessionSpeakerKoibito: {
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     textAlign: 'right',
   },
   sessionBubble: {
@@ -1699,7 +1700,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     lineHeight: 20,
   },
   sessionMessageTextKoibito: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.foreground,
   },
   sessionMessageTime: {
     fontSize: 10,
@@ -1719,7 +1720,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 18,
-    backgroundColor: theme.colors.secondary,
+    backgroundColor: theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,

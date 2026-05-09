@@ -59,7 +59,12 @@ export function ShopContent() {
   };
 
   return (
-    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.contentContainer}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+    >
       
       {/* HEADER */}
       <View style={styles.header}>
@@ -137,7 +142,7 @@ export function ShopContent() {
               <Ionicons
                 name={favorites.has(item.id) ? 'heart' : 'heart-outline'}
                 size={16}
-                color={favorites.has(item.id) ? theme.colors.accent : theme.colors.muted}
+                color={favorites.has(item.id) ? theme.colors.accent : theme.colors.mutedForeground || theme.colors.muted}
               />
             </Pressable>
           </View>
@@ -151,7 +156,11 @@ const createStyles = (theme: any) =>
   StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: theme.colors.bg,
+      backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
+    },
+
+    contentContainer: {
+      paddingBottom: 190,
     },
 
     header: {
@@ -164,14 +173,14 @@ const createStyles = (theme: any) =>
     title: {
       fontSize: 20,
       fontWeight: '800',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
     },
 
     coinBox: {
       paddingHorizontal: 10,
       paddingVertical: 4,
       borderRadius: 10,
-      backgroundColor: theme.colors.cardSoft,
+      backgroundColor: theme.colors.softBg || theme.colors.card,
     },
 
     coinText: {
@@ -183,11 +192,11 @@ const createStyles = (theme: any) =>
       margin: 16,
       padding: 12,
       borderRadius: 12,
-      backgroundColor: theme.colors.successBg,
+      backgroundColor: theme.colors.softBg || theme.colors.card,
     },
 
     successText: {
-      color: theme.colors.successText,
+      color: theme.colors.success || theme.colors.foreground,
       fontWeight: '700',
     },
 
@@ -206,6 +215,7 @@ const createStyles = (theme: any) =>
 
     chipActive: {
       backgroundColor: theme.colors.primary,
+      borderColor: theme.colors.primary,
     },
 
     chipText: {
@@ -214,7 +224,7 @@ const createStyles = (theme: any) =>
     },
 
     chipTextActive: {
-      color: '#fff',
+      color: theme.colors.white || theme.colors.primaryForeground,
     },
 
     grid: {
@@ -247,7 +257,7 @@ const createStyles = (theme: any) =>
 
     rating: {
       fontSize: 12,
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground || theme.colors.muted,
       marginBottom: 8,
     },
 
@@ -270,7 +280,7 @@ const createStyles = (theme: any) =>
     },
 
     buyText: {
-      color: '#fff',
+      color: theme.colors.white || theme.colors.primaryForeground,
       fontSize: 12,
       fontWeight: '700',
     },

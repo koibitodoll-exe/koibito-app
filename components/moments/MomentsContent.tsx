@@ -226,12 +226,13 @@ export function MomentsContent({ posts, setPosts }: Props) {
     <>
       <View style={styles.headerRow}>
         <Pressable style={styles.createButton} onPress={() => setShowCreateModal(true)}>
-          <Ionicons name="add" size={16} color={theme.colors.white} />
+          <Ionicons name="add" size={16} color={theme.colors.white || theme.colors.primaryForeground} />
           <Text style={styles.createButtonText}>Create</Text>
         </Pressable>
       </View>
 
-      <ScrollView contentContainerStyle={styles.feedWrap} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.feedWrap} showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled">
         {!loaded ? (
           <View style={styles.emptyWrap}>
             <View style={styles.emptyIconWrap}>
@@ -351,7 +352,7 @@ export function MomentsContent({ posts, setPosts }: Props) {
                         !newComment.trim() && { opacity: 0.5 },
                       ]}
                     >
-                      <Ionicons name="send" size={16} color={theme.colors.white} />
+                      <Ionicons name="send" size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                       <Text style={styles.postCommentButtonText}>Post</Text>
                     </Pressable>
                   </View>
@@ -425,7 +426,7 @@ export function MomentsContent({ posts, setPosts }: Props) {
                       onPress={() => setSelectedImagePreview('')}
                       style={styles.removeImageButton}
                     >
-                      <Ionicons name="close" size={16} color={theme.colors.white} />
+                      <Ionicons name="close" size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                     </Pressable>
                   </View>
                 ) : (
@@ -469,7 +470,7 @@ export function MomentsContent({ posts, setPosts }: Props) {
                   !newPostContent.trim() && { opacity: 0.5 },
                 ]}
               >
-                <Ionicons name="send" size={16} color={theme.colors.white} />
+                <Ionicons name="send" size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                 <Text style={styles.submitButtonText}>Post</Text>
               </Pressable>
             </View>
@@ -495,12 +496,12 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 14,
   },
   createButtonText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontWeight: '700',
     fontSize: 14,
   },
   feedWrap: {
-    paddingBottom: 140,
+    paddingBottom: 190,
     gap: 14,
   },
   emptyWrap: {
@@ -511,7 +512,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 24,
-    backgroundColor: theme.colors.softAccent,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 14,
@@ -528,7 +529,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     textAlign: 'center',
   },
   postCard: {
-    backgroundColor: theme.colors.postCard,
+    backgroundColor: theme.colors.card,
     borderRadius: 28,
     padding: 18,
     borderWidth: 1,
@@ -544,7 +545,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 999,
-    backgroundColor: theme.colors.softAccent,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -561,7 +562,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   postTime: {
     fontSize: 12,
-    color: theme.colors.subtle,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     marginTop: 2,
   },
   postContent: {
@@ -583,7 +584,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     marginBottom: 14,
     padding: 14,
     borderRadius: 18,
-    backgroundColor: theme.colors.linkBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     borderWidth: 1,
     borderColor: theme.colors.border,
     flexDirection: 'row',
@@ -644,7 +645,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 999,
-    backgroundColor: theme.colors.softAccent,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -661,7 +662,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   commentTime: {
     fontSize: 11,
-    color: theme.colors.subtle,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     marginTop: 1,
   },
   commentContent: {
@@ -679,7 +680,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1.5,
     borderColor: theme.colors.border,
-    backgroundColor: theme.colors.inputBg,
+    backgroundColor: theme.colors.inputBackground || theme.colors.card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 14,
@@ -697,18 +698,18 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 14,
   },
   postCommentButtonText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontWeight: '700',
     fontSize: 13,
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: theme.colors.overlay,
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center',
     padding: 16,
   },
   modalCard: {
-    backgroundColor: theme.colors.modalCard,
+    backgroundColor: theme.colors.card,
     borderRadius: 28,
     padding: 20,
     borderWidth: 1,
@@ -731,7 +732,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: theme.colors.linkBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
   typeSelector: {
     flexDirection: 'row',
@@ -744,7 +745,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: theme.colors.border,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -760,14 +761,14 @@ const createStyles = (theme: any) => StyleSheet.create({
     color: theme.colors.foreground,
   },
   typeChipTextActive: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
   mainInput: {
     minHeight: 110,
     borderRadius: 18,
     borderWidth: 1.5,
     borderColor: theme.colors.border,
-    backgroundColor: theme.colors.inputBg,
+    backgroundColor: theme.colors.inputBackground || theme.colors.card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 14,
@@ -783,8 +784,8 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 18,
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: theme.colors.dashedBorder,
-    backgroundColor: theme.colors.photoPickerBg,
+    borderColor: theme.colors.border,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
@@ -818,7 +819,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1.5,
     borderColor: theme.colors.border,
-    backgroundColor: theme.colors.inputBg,
+    backgroundColor: theme.colors.inputBackground || theme.colors.card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 14,
@@ -832,7 +833,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     flex: 1,
     minHeight: 48,
     borderRadius: 16,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderWidth: 1.5,
     borderColor: theme.colors.border,
     justifyContent: 'center',
@@ -854,7 +855,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     gap: 6,
   },
   submitButtonText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 14,
     fontWeight: '700',
   },

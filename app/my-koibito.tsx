@@ -226,6 +226,6 @@ const createStyles = (theme: any) =>
   StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.colors.backgroundSolid,
+      backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
     },
   });

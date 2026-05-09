@@ -73,7 +73,7 @@ export function GamesContent() {
       description: 'Classic X and O game with your Koibito',
       icon: 'grid-outline',
       players: '2 Players',
-      colors: [theme.colors.primary, '#A855F7'],
+      colors: [theme.colors.primary, theme.colors.secondary],
     },
     {
       id: 'truth-or-dare',
@@ -81,7 +81,7 @@ export function GamesContent() {
       description: 'Fun questions and challenges together',
       icon: 'heart-outline',
       players: '2+ Players',
-      colors: ['#F472B6', '#FB7185'],
+      colors: [theme.colors.secondary, theme.colors.primary],
     },
     {
       id: 'would-you-rather',
@@ -89,7 +89,7 @@ export function GamesContent() {
       description: 'Make impossible choices together',
       icon: 'help-outline',
       players: '2+ Players',
-      colors: ['#A855F7', theme.colors.secondary],
+      colors: [theme.colors.primary, theme.colors.secondary],
     },
     {
       id: 'love-quiz',
@@ -97,7 +97,7 @@ export function GamesContent() {
       description: 'Test how well you know each other',
       icon: 'sparkles-outline',
       players: '2 Players',
-      colors: [theme.colors.primary, '#89CFF0'],
+      colors: [theme.colors.primary, theme.colors.accent || theme.colors.secondary],
     },
     {
       id: 'memory-match',
@@ -105,7 +105,7 @@ export function GamesContent() {
       description: 'Classic matching game with cute icons',
       icon: 'flash-outline',
       players: '1+ Players',
-      colors: ['#89CFF0', '#6BC5E8'],
+      colors: [theme.colors.accent || theme.colors.primary, theme.colors.secondary],
     },
     {
       id: 'reversi',
@@ -113,7 +113,7 @@ export function GamesContent() {
       description: "Strategic board game, flip your opponent's pieces",
       icon: 'ellipse-outline',
       players: '2 Players',
-      colors: ['#4B5563', '#111827'],
+      colors: [theme.colors.foreground, theme.colors.mutedForeground || theme.colors.muted],
     },
     {
       id: 'compatibility',
@@ -121,7 +121,7 @@ export function GamesContent() {
       description: 'Find out your love compatibility score',
       icon: 'people-outline',
       players: '2 Players',
-      colors: ['#A855F7', '#C084FC'],
+      colors: [theme.colors.primary, theme.colors.secondary],
     },
     {
       id: 'emoji-story',
@@ -129,7 +129,7 @@ export function GamesContent() {
       description: 'Create stories together using emojis',
       icon: 'happy-outline',
       players: '2+ Players',
-      colors: ['#FBBF24', '#FB923C'],
+      colors: [theme.colors.accent || theme.colors.secondary, theme.colors.primary],
     },
   ];
 
@@ -166,6 +166,7 @@ export function GamesContent() {
     <ScrollView
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
     >
       {/* Header */}
       <View style={styles.header}>
@@ -179,7 +180,7 @@ export function GamesContent() {
         </View>
 
         <View style={styles.headerBadge}>
-          <Ionicons name="game-controller-outline" size={18} color={theme.colors.card} />
+          <Ionicons name="game-controller-outline" size={18} color={theme.colors.white || theme.colors.primaryForeground} />
         </View>
       </View>
 
@@ -196,7 +197,7 @@ export function GamesContent() {
             <Ionicons
               name="game-controller-outline"
               size={16}
-              color={currentView === 'games' ? theme.colors.card : theme.colors.muted}
+              color={currentView === 'games' ? theme.colors.white || theme.colors.primaryForeground : theme.colors.mutedForeground || theme.colors.muted}
             />
             <Text
               style={[
@@ -219,7 +220,7 @@ export function GamesContent() {
               <Ionicons
                 name="trophy-outline"
                 size={16}
-                color={currentView === 'lobbies' ? theme.colors.card : theme.colors.muted}
+                color={currentView === 'lobbies' ? theme.colors.white || theme.colors.primaryForeground : theme.colors.mutedForeground || theme.colors.muted}
               />
               <Text
                 style={[
@@ -252,14 +253,14 @@ export function GamesContent() {
                       { backgroundColor: game.colors[0] },
                     ]}
                   >
-                    <Ionicons name={game.icon} size={26} color={theme.colors.card} />
+                    <Ionicons name={game.icon} size={26} color={theme.colors.white || theme.colors.primaryForeground} />
                   </View>
 
                   <Text style={styles.gameTitle}>{game.title}</Text>
                   <Text style={styles.gameDesc}>{game.description}</Text>
 
                   <View style={styles.playersRow}>
-                    <Ionicons name="people-outline" size={14} color={theme.colors.muted} />
+                    <Ionicons name="people-outline" size={14} color={theme.colors.mutedForeground || theme.colors.muted} />
                     <Text style={styles.playersText}>{game.players}</Text>
                   </View>
 
@@ -313,10 +314,10 @@ export function GamesContent() {
 
                     <View style={styles.inviteActions}>
                       <Pressable style={styles.acceptBtn}>
-                        <Ionicons name="checkmark" size={16} color={theme.colors.card} />
+                        <Ionicons name="checkmark" size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                       </Pressable>
                       <Pressable style={styles.declineBtn}>
-                        <Ionicons name="close" size={16} color={theme.colors.muted} />
+                        <Ionicons name="close" size={16} color={theme.colors.mutedForeground || theme.colors.muted} />
                       </Pressable>
                     </View>
                   </View>
@@ -386,7 +387,7 @@ export function GamesContent() {
                 </Text>
 
                 <Pressable onPress={handleBrowseGames} style={styles.browseButton}>
-                  <Ionicons name="game-controller-outline" size={14} color={theme.colors.card} />
+                  <Ionicons name="game-controller-outline" size={14} color={theme.colors.white || theme.colors.primaryForeground} />
                   <Text style={styles.browseButtonText}>Browse Games</Text>
                 </Pressable>
               </View>
@@ -401,8 +402,8 @@ export function GamesContent() {
 
   const createStyles = (theme: any) => StyleSheet.create({
   container: {
-    paddingBottom: 120,
-    backgroundColor: theme.colors.background,
+    paddingBottom: 190,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   header: {
     paddingHorizontal: 16,
@@ -436,7 +437,7 @@ export function GamesContent() {
   headerSubtitle: {
     marginTop: 2,
     fontSize: 12,
-    color: theme.colors.muted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   headerBadge: {
     width: 40,
@@ -477,10 +478,10 @@ export function GamesContent() {
   tabText: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.colors.muted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   tabTextActive: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
   badgeDot: {
     minWidth: 18,
@@ -492,7 +493,7 @@ export function GamesContent() {
     paddingHorizontal: 4,
   },
   badgeDotText: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 10,
     fontWeight: '800',
   },
@@ -534,7 +535,7 @@ export function GamesContent() {
   },
   playersText: {
     fontSize: 12,
-    color: theme.colors.muted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     fontWeight: '600',
   },
   gameActionRow: {
@@ -550,7 +551,7 @@ export function GamesContent() {
     alignItems: 'center',
   },
   playButtonText: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 13,
     fontWeight: '700',
   },
@@ -616,7 +617,7 @@ export function GamesContent() {
     gap: 10,
     borderRadius: 18,
     padding: 14,
-    backgroundColor: theme.colors.softPurple,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     borderWidth: 1,
     borderColor: theme.colors.border,
     marginBottom: 10,
@@ -637,7 +638,7 @@ export function GamesContent() {
   },
   inviteSub: {
     fontSize: 12,
-    color: theme.colors.muted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     marginTop: 2,
   },
   inviteActions: {
@@ -668,7 +669,7 @@ export function GamesContent() {
   lobbyCard: {
     borderRadius: 20,
     padding: 16,
-    backgroundColor: theme.colors.softPurple,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     borderWidth: 1,
     borderColor: theme.colors.border,
   },
@@ -685,7 +686,7 @@ export function GamesContent() {
   },
   lobbyMeta: {
     fontSize: 12,
-    color: theme.colors.muted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     marginTop: 3,
   },
   statusChip: {
@@ -702,7 +703,7 @@ export function GamesContent() {
   },
   playersSmall: {
     fontSize: 12,
-    color: theme.colors.muted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     marginBottom: 10,
   },
   memberWrap: {
@@ -738,7 +739,7 @@ export function GamesContent() {
     alignItems: 'center',
   },
   openLobbyButtonText: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 13,
     fontWeight: '700',
   },
@@ -760,7 +761,7 @@ export function GamesContent() {
     marginTop: 6,
     fontSize: 13,
     lineHeight: 20,
-    color: theme.colors.muted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     textAlign: 'center',
     marginBottom: 16,
   },
@@ -775,7 +776,7 @@ export function GamesContent() {
     gap: 8,
   },
   browseButtonText: {
-    color: theme.colors.card,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 13,
     fontWeight: '700',
   },

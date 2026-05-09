@@ -71,8 +71,10 @@ export default function MessagesScreen() {
     <ScrollView
       contentContainerStyle={[
         styles.container,
-        { backgroundColor: theme.colors.backgroundSolid },
+        { backgroundColor: theme.colors.backgroundSolid || theme.colors.background },
       ]}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
     >
       <Text style={[styles.header, { color: theme.colors.foreground }]}>
         Messages
@@ -90,7 +92,7 @@ export default function MessagesScreen() {
 const createStyles = (theme: any) => StyleSheet.create({
   container: {
     padding: 16,
-    paddingBottom: 120,
+    paddingBottom: 190,
   },
   header: {
     fontSize: 30,

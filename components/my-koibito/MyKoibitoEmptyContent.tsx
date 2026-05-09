@@ -55,6 +55,7 @@ export function MyKoibitoEmptyContent() {
   style={styles.screen}
   contentContainerStyle={styles.container}
   showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
 >
       <View style={styles.bgCircleTop} />
       <View style={styles.bgCircleBottom} />
@@ -62,7 +63,7 @@ export function MyKoibitoEmptyContent() {
       <View style={styles.heroSection}>
         <View style={styles.heroContent}>
           <View style={styles.heroIconWrap}>
-            <Ionicons name="heart" size={40} color={theme.colors.white} />
+            <Ionicons name="heart" size={40} color={theme.colors.white || theme.colors.primaryForeground} />
           </View>
           <Text style={styles.heroTitle}>My Koibito</Text>
           <Text style={styles.heroDesc}>Your AI companions await</Text>
@@ -111,9 +112,9 @@ export function MyKoibitoEmptyContent() {
           </View>
 
           <Pressable onPress={() => router.push('/onboarding' as any)} style={styles.primaryButton}>
-            <Ionicons name="add" size={20} color={theme.colors.white} />
+            <Ionicons name="add" size={20} color={theme.colors.white || theme.colors.primaryForeground} />
             <Text style={styles.primaryButtonText}>Add Your First Koibito</Text>
-            <Ionicons name="arrow-forward" size={20} color={theme.colors.white} />
+            <Ionicons name="arrow-forward" size={20} color={theme.colors.white || theme.colors.primaryForeground} />
           </Pressable>
         </View>
 
@@ -191,13 +192,13 @@ export function MyKoibitoEmptyContent() {
 const createStyles = (theme: any) => StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: theme.colors.background,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
 
   container: {
     flexGrow: 1,
-    paddingBottom: 170,
-    backgroundColor: theme.colors.background,
+    paddingBottom: 210,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
 
   bgCircleTop: {
@@ -250,7 +251,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   heroTitle: {
     fontSize: 30,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     marginBottom: 5,
     textAlign: 'center',
     letterSpacing: -0.3,
@@ -332,7 +333,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   mainTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     marginBottom: 9,
     textAlign: 'center',
     letterSpacing: -0.2,
@@ -365,7 +366,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   primaryButtonText: {
     fontSize: 14,
     fontWeight: '800',
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
 
   featureGrid: {
@@ -398,11 +399,11 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
 
   featureIconAlt: {
-    backgroundColor: theme.colors.softPurple,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
 
   featureIconAccent: {
-    backgroundColor: theme.colors.selectedBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
 
   featureTitle: {
@@ -456,7 +457,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   helpTitle: {
     fontSize: 14,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     marginBottom: 7,
   },
 

@@ -152,8 +152,10 @@ export default function GroupsScreen() {
       <ScrollView
         contentContainerStyle={[
           styles.container,
-          { backgroundColor: theme.colors.background },
+          { backgroundColor: theme.colors.backgroundSolid || theme.colors.background },
         ]}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
         <Text style={[styles.header, { color: theme.colors.foreground }]}>Groups</Text>
 
@@ -174,7 +176,7 @@ export default function GroupsScreen() {
         animationType="fade"
         onRequestClose={handleCloseModal}
       >
-        <View style={[styles.modalOverlay, { backgroundColor: theme.colors.overlay }]}>
+        <View style={[styles.modalOverlay, { backgroundColor: 'rgba(0,0,0,0.5)' }]}>
           <View style={[styles.modalCard, { backgroundColor: theme.colors.card }]}>
             <View
               style={[
@@ -189,7 +191,7 @@ export default function GroupsScreen() {
                 onPress={handleCloseModal}
                 style={[
                   styles.closeButton,
-                  { backgroundColor: theme.colors.muted },
+                  { backgroundColor: theme.colors.softBg || theme.colors.card },
                 ]}
               >
                 <Ionicons name="close" size={20} color={theme.colors.mutedForeground} />
@@ -258,7 +260,7 @@ export default function GroupsScreen() {
                             styles.memberRow,
                             { borderColor: theme.colors.border },
                             selected && {
-                              backgroundColor: theme.colors.selectedBg,
+                              backgroundColor: theme.colors.softBg || theme.colors.card,
                               borderColor: theme.colors.primary,
                             },
                           ]}
@@ -313,7 +315,7 @@ export default function GroupsScreen() {
                               <Ionicons
                                 name="checkmark"
                                 size={16}
-                                color={theme.colors.white}
+                                color={theme.colors.white || theme.colors.primaryForeground}
                               />
                             )}
                           </View>
@@ -328,7 +330,7 @@ export default function GroupsScreen() {
                     onPress={() => setModalStep('name')}
                     style={[
                       styles.secondaryButton,
-                      { backgroundColor: theme.colors.muted },
+                      { backgroundColor: theme.colors.softBg || theme.colors.card },
                     ]}
                   >
                     <Text style={styles.secondaryButtonText}>Back</Text>
@@ -356,7 +358,7 @@ export default function GroupsScreen() {
 }
 
 const createStyles = (theme: any) => StyleSheet.create({
-  container: { padding: 16, paddingBottom: 120 },
+  container: { padding: 16, paddingBottom: 190 },
   header: { fontSize: 30, fontWeight: '800', marginBottom: 14 },
   modalOverlay: {
     flex: 1,
@@ -408,7 +410,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     alignItems: 'center',
   },
   primaryButtonText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontWeight: '700',
     fontSize: 15,
   },

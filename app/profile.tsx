@@ -396,9 +396,10 @@ ${profileLink}`,
           flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
+          backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
         }}
       >
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={theme.colors.primary} />
       </View>
     ) : !profile ? (
       <ProfileEmptyContent />
@@ -426,6 +427,6 @@ const createStyles = (theme: any) =>
   StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: theme.colors.backgroundSolid,
+      backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
     },
   });

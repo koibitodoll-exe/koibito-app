@@ -14,6 +14,7 @@ export function MomentsEmptyContent() {
       style={styles.screen}
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
     >
       <View style={styles.contentWrap}>
         {/* Empty State */}
@@ -38,7 +39,7 @@ export function MomentsEmptyContent() {
                 onPress={() => {}}
                 style={styles.primaryButton}
               >
-                <Ionicons name="camera-outline" size={18} color={theme.colors.white} />
+                <Ionicons name="camera-outline" size={18} color={theme.colors.white || theme.colors.primaryForeground} />
                 <Text style={styles.primaryButtonText}>Create Your First Moment</Text>
               </Pressable>
 
@@ -95,7 +96,7 @@ export function MomentsEmptyContent() {
 
           <View style={styles.ideaHeader}>
             <View style={styles.ideaIconCircle}>
-              <Ionicons name="sparkles-outline" size={22} color={theme.colors.white} />
+              <Ionicons name="sparkles-outline" size={22} color={theme.colors.white || theme.colors.primaryForeground} />
             </View>
             <View>
               <Text style={styles.ideaTitle}>Moment Ideas</Text>
@@ -109,11 +110,11 @@ export function MomentsEmptyContent() {
             <View style={styles.ideaGrid}>
               {[
                 ['☕', 'Daily Life', 'Coffee dates, cozy mornings', theme.colors.softBg],
-                ['🌸', 'Nature & Beauty', 'Flowers, sunsets, scenery', theme.colors.softPurple],
+                ['🌸', 'Nature & Beauty', 'Flowers, sunsets, scenery', theme.colors.softBg || theme.colors.card],
                 ['🎨', 'Creative Projects', 'Art, crafts, creations', theme.colors.softBg],
                 ['🎉', 'Special Events', 'Celebrations, milestones', theme.colors.selectedBg],
                 ['🍰', 'Food & Treats', 'Meals, desserts, recipes', theme.colors.softBg],
-                ['💜', 'With Your Koibito', 'Quality time together', theme.colors.softPurple],
+                ['💜', 'With Your Koibito', 'Quality time together', theme.colors.softBg || theme.colors.card],
               ].map(([emoji, title, desc, bg]) => (
                 <View key={title} style={[styles.ideaItem, { backgroundColor: bg as string }]}>
                   <Text style={styles.ideaEmoji}>{emoji}</Text>
@@ -134,7 +135,7 @@ export function MomentsEmptyContent() {
 
           <View style={styles.ideaHeader}>
             <View style={styles.startIconCircle}>
-              <Ionicons name="star" size={22} color={theme.colors.white} />
+              <Ionicons name="star" size={22} color={theme.colors.white || theme.colors.primaryForeground} />
             </View>
             <View>
               <Text style={styles.startTitle}>How to Post</Text>
@@ -148,8 +149,8 @@ export function MomentsEmptyContent() {
             <View style={styles.stepsWrap}>
               {[
                 ['1', 'Choose a Photo', 'Select your favorite photo from your gallery or take a new one', [theme.colors.primary, theme.colors.secondary]],
-                ['2', 'Add a Caption', 'Write a few words about what makes this moment special', ['#C891D8', theme.colors.primary]],
-                ['3', 'Share & Connect', 'Post to share with your Koibito and friends, watch the reactions come in!', [theme.colors.primary, '#C891D8']],
+                ['2', 'Add a Caption', 'Write a few words about what makes this moment special', [theme.colors.secondary, theme.colors.primary]],
+                ['3', 'Share & Connect', 'Post to share with your Koibito and friends, watch the reactions come in!', [theme.colors.primary, theme.colors.secondary]],
               ].map(([num, title, desc, colors]) => (
                 <View key={`step-${num}`} style={styles.stepRow}>
                   <View style={[styles.stepCircle, { backgroundColor: colors[0] as string }]}>
@@ -179,10 +180,10 @@ export function MomentsEmptyContent() {
   const createStyles = (theme: any) => StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: theme.colors.background,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   container: {
-    paddingBottom: 120,
+    paddingBottom: 190,
   },
   contentWrap: {
     paddingHorizontal: 12,
@@ -205,7 +206,7 @@ export function MomentsEmptyContent() {
     width: 128,
     height: 128,
     borderRadius: 999,
-    backgroundColor: theme.colors.softBgStrong,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
   decorBottom: {
     position: 'absolute',
@@ -223,7 +224,7 @@ export function MomentsEmptyContent() {
     width: 80,
     height: 80,
     borderRadius: 999,
-    backgroundColor: theme.colors.softBgStrong,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 20,
@@ -258,14 +259,14 @@ export function MomentsEmptyContent() {
     gap: 8,
   },
   primaryButtonText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 15,
     fontWeight: '700',
   },
   secondaryButton: {
     minHeight: 52,
     borderRadius: 16,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderWidth: 2,
     borderColor: theme.colors.primary,
     flexDirection: 'row',
@@ -330,7 +331,7 @@ export function MomentsEmptyContent() {
     width: 128,
     height: 128,
     borderRadius: 999,
-    backgroundColor: theme.colors.softBgStrong,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
   ideaDecorBottom: {
     position: 'absolute',
@@ -358,7 +359,7 @@ export function MomentsEmptyContent() {
   ideaTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: theme.colors.secondary,
+    color: theme.colors.foreground,
   },
   ideaSubtitle: {
     fontSize: 12,
@@ -370,7 +371,7 @@ export function MomentsEmptyContent() {
     borderRadius: 20,
     padding: 16,
     borderWidth: 1,
-    borderColor: theme.colors.softBgStrong,
+    borderColor: theme.colors.softBg || theme.colors.card,
   },
   ideaGrid: {
     gap: 10,
@@ -423,7 +424,7 @@ export function MomentsEmptyContent() {
     width: 96,
     height: 96,
     borderRadius: 999,
-    backgroundColor: theme.colors.softBgStrong,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
   },
   startIconCircle: {
     width: 48,
@@ -436,7 +437,7 @@ export function MomentsEmptyContent() {
   startTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
   },
   stepsWrap: {
     gap: 16,
@@ -455,7 +456,7 @@ export function MomentsEmptyContent() {
     marginTop: 2,
   },
   stepCircleText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 11,
     fontWeight: '800',
   },

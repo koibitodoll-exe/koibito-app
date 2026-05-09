@@ -56,6 +56,7 @@ export function DiaryEmptyContent() {
     <ScrollView
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
     >
       <View style={styles.header}>
         <View style={styles.headerTop}>
@@ -262,8 +263,8 @@ export function DiaryEmptyContent() {
 
   const createStyles = (theme: any) => StyleSheet.create({
     container: {
-      paddingBottom: 120,
-      backgroundColor: theme.colors.background,
+      paddingBottom: 190,
+      backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
     },
 
     header: {
@@ -283,7 +284,7 @@ export function DiaryEmptyContent() {
     headerTitle: {
       fontSize: 26,
       fontWeight: "800",
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
     },
 
     headerSubtitle: {
@@ -301,7 +302,7 @@ export function DiaryEmptyContent() {
       padding: 12,
       borderWidth: 1,
       borderColor: theme.colors.border,
-      shadowColor: "#000",
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
       shadowOpacity: 0.08,
       shadowRadius: 10,
       shadowOffset: { width: 0, height: 4 },
@@ -351,7 +352,7 @@ export function DiaryEmptyContent() {
       borderWidth: 1.5,
       borderColor: theme.colors.border,
       marginBottom: 16,
-      shadowColor: "#000",
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
       shadowOpacity: 0.08,
       shadowRadius: 16,
       shadowOffset: { width: 0, height: 8 },
@@ -424,7 +425,7 @@ export function DiaryEmptyContent() {
     },
 
     primaryButtonText: {
-      color: theme.colors.card,
+      color: theme.colors.white || theme.colors.primaryForeground,
       fontSize: 14,
       fontWeight: "700",
     },
@@ -477,7 +478,7 @@ export function DiaryEmptyContent() {
       padding: 20,
       borderWidth: 1.5,
       borderColor: theme.colors.borderGlass,
-      shadowColor: "#000",
+      shadowColor: theme.colors.shadowColor || theme.colors.primary,
       shadowOpacity: 0.08,
       shadowRadius: 16,
       shadowOffset: { width: 0, height: 8 },
@@ -524,7 +525,7 @@ export function DiaryEmptyContent() {
     koibitoTitle: {
       fontSize: 18,
       fontWeight: "800",
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
     },
 
     koibitoSubtitle: {
@@ -590,6 +591,6 @@ export function DiaryEmptyContent() {
     learnMoreText: {
       fontSize: 14,
       fontWeight: "700",
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
     },
   });

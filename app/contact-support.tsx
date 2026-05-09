@@ -30,7 +30,8 @@ export default function ContactSupportScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled">
 
       <Pressable onPress={() => router.back()} style={styles.backBtn}>
         <ArrowLeft size={18} color={theme.colors.primary} />
@@ -44,7 +45,7 @@ export default function ContactSupportScreen() {
               colors={[theme.colors.primary, theme.colors.secondary]}
               style={styles.iconWrap}
             >
-              <MessageCircle size={28} color="#fff" />
+              <MessageCircle size={28} color={theme.colors.white || theme.colors.primaryForeground} />
             </LinearGradient>
 
             <Text style={styles.title}>Contact Support</Text>
@@ -80,7 +81,7 @@ export default function ContactSupportScreen() {
                 style={styles.button}
               >
                 <Text style={styles.buttonText}>Send Message</Text>
-                <Send size={16} color="#fff" />
+                <Send size={16} color={theme.colors.white || theme.colors.primaryForeground} />
               </LinearGradient>
             </Pressable>
           </View>
@@ -92,7 +93,7 @@ export default function ContactSupportScreen() {
               colors={[theme.colors.primary, theme.colors.secondary]}
               style={styles.iconWrap}
             >
-              <CheckCircle size={28} color="#fff" />
+              <CheckCircle size={28} color={theme.colors.white || theme.colors.primaryForeground} />
             </LinearGradient>
 
             <Text style={styles.title}>Sent!</Text>
@@ -111,7 +112,7 @@ export default function ContactSupportScreen() {
                 colors={[theme.colors.primary, theme.colors.secondary]}
                 style={styles.button}
               >
-                <ArrowLeft size={16} color="#fff" />
+                <ArrowLeft size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                 <Text style={styles.buttonText}>Back</Text>
               </LinearGradient>
             </Pressable>
@@ -126,6 +127,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: 20,
+    paddingBottom: 190,
     backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   backBtn: {
@@ -134,7 +136,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     gap: 6,
     marginBottom: 10,
   },
-  backText: { color: theme.colors.primary },
+  backText: { color: theme.colors.foreground },
   header: { alignItems: "center", marginBottom: 20 },
   iconWrap: {
     width: 60,
@@ -191,12 +193,12 @@ const createStyles = (theme: any) => StyleSheet.create({
     justifyContent: "center",
     gap: 8,
   },
-  buttonText: { color: "#fff", fontWeight: "700" },
+  buttonText: { color: theme.colors.white || theme.colors.primaryForeground, fontWeight: "700" },
   secondaryBtn: {
     marginTop: 10,
     padding: 14,
     borderRadius: 12,
-    backgroundColor: theme.colors.muted,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     alignItems: "center",
   },
   secondaryText: { color: theme.colors.foreground },

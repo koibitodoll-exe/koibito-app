@@ -161,14 +161,18 @@ export default function ContactsScreen() {
               value={searchQuery}
               onChangeText={setSearchQuery}
               placeholder="Search contacts..."
-              placeholderTextColor={theme.colors.mutedForeground || '#9A90A8'}
+              placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
               style={styles.searchInput}
             />
           </View>
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.countRow}>
           <Ionicons name="people-outline" size={14} color={theme.colors.primary} />
           <Text style={styles.countText}>
@@ -292,7 +296,7 @@ export default function ContactsScreen() {
                       value={contactCode}
                       onChangeText={setContactCode}
                       placeholder="e.g., KBT-AB12CD34"
-                      placeholderTextColor={theme.colors.mutedForeground || '#9A90A8'}
+                      placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
                       style={styles.formInput}
                       autoCapitalize="characters"
                       autoFocus
@@ -339,15 +343,15 @@ const createStyles = (theme: any) => {
 
   const primary = colors.primary || '#8B5CF6';
   const secondary = colors.secondary || '#EC4899';
-  const background = colors.backgroundSolid || colors.background || '#F8F4FF';
-  const card = colors.card || '#FFFFFF';
-  const border = colors.border || '#E8DDF5';
-  const foreground = colors.foreground || colors.text || '#2D1E3E';
-  const muted = colors.mutedForeground || colors.muted || '#8A8294';
-  const white = colors.white || '#FFFFFF';
-  const shadow = colors.shadowColor || '#000000';
+  const background = colors.backgroundSolid || colors.background;
+  const card = colors.card;
+  const border = colors.border;
+  const foreground = colors.foreground || colors.text;
+  const muted = colors.mutedForeground || colors.muted;
+  const white = colors.white || colors.primaryForeground;
+  const shadow = colors.shadowColor || colors.shadow;
   const inputBg = colors.inputBackground || colors.inputBg || card;
-  const destructive = colors.destructive || '#EF4444';
+  const destructive = colors.destructive || colors.danger;
 
   return StyleSheet.create({
     screen: {
@@ -373,7 +377,7 @@ const createStyles = (theme: any) => {
     headerTitle: {
       fontSize: 26,
       fontWeight: '800',
-      color: primary,
+      color: foreground,
       marginBottom: 12,
     },
 
@@ -406,7 +410,7 @@ const createStyles = (theme: any) => {
       alignSelf: 'center',
       paddingHorizontal: 16,
       paddingTop: 16,
-      paddingBottom: 120,
+      paddingBottom: 180,
     },
 
     countRow: {
@@ -483,7 +487,7 @@ const createStyles = (theme: any) => {
       width: 16,
       height: 16,
       borderRadius: 999,
-      backgroundColor: '#22C55E',
+      backgroundColor: colors.online || colors.success || primary,
       borderWidth: 2,
       borderColor: card,
     },
@@ -496,7 +500,7 @@ const createStyles = (theme: any) => {
     contactName: {
       fontSize: 15,
       fontWeight: '700',
-      color: primary,
+      color: foreground,
       marginBottom: 2,
     },
 
@@ -547,7 +551,7 @@ const createStyles = (theme: any) => {
     emptyTitle: {
       fontSize: 18,
       fontWeight: '700',
-      color: primary,
+      color: foreground,
       marginBottom: 8,
     },
 
@@ -562,7 +566,7 @@ const createStyles = (theme: any) => {
     fab: {
       position: 'absolute',
       right: 18,
-      bottom: 112,
+      bottom: 116,
       width: 60,
       height: 60,
       borderRadius: 999,
@@ -596,7 +600,7 @@ const createStyles = (theme: any) => {
       borderRadius: 28,
       overflow: 'hidden',
       backgroundColor: card,
-      shadowColor: '#000000',
+      shadowColor: shadow,
       shadowOpacity: 0.24,
       shadowRadius: 22,
       shadowOffset: { width: 0, height: 10 },
@@ -649,7 +653,7 @@ const createStyles = (theme: any) => {
     formLabel: {
       fontSize: 14,
       fontWeight: '700',
-      color: primary,
+      color: foreground,
       marginBottom: 8,
     },
 
@@ -722,7 +726,7 @@ const createStyles = (theme: any) => {
     successTitle: {
       fontSize: 22,
       fontWeight: '800',
-      color: primary,
+      color: foreground,
       marginBottom: 8,
     },
 

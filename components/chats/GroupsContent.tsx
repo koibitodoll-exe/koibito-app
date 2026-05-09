@@ -614,7 +614,11 @@ export function GroupsContent() {
         </>
       )}
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.countRow}>
           <Ionicons name="people-outline" size={14} color={theme.colors.primary} />
           <Text style={styles.countText}>
@@ -829,13 +833,13 @@ const createStyles = (theme: any) => {
 
   const primary = colors.primary || '#8B5CF6';
   const secondary = colors.secondary || '#EC4899';
-  const background = colors.backgroundSolid || colors.background || '#F8F4FF';
-  const card = colors.card || '#FFFFFF';
-  const border = colors.border || '#E8DDF5';
-  const foreground = colors.foreground || colors.text || '#2D1E3E';
-  const muted = colors.mutedForeground || colors.muted || '#8A8294';
-  const white = colors.white || colors.primaryForeground || '#FFFFFF';
-  const shadow = colors.shadowColor || '#000000';
+  const background = colors.backgroundSolid || colors.background;
+  const card = colors.card;
+  const border = colors.border;
+  const foreground = colors.foreground || colors.text;
+  const muted = colors.mutedForeground || colors.muted;
+  const white = colors.white || colors.primaryForeground;
+  const shadow = colors.shadowColor || colors.shadow;
   const inputBg = colors.inputBackground || colors.inputBg || card;
 
   return StyleSheet.create({
@@ -870,7 +874,7 @@ const createStyles = (theme: any) => {
     headerTitle: {
       fontSize: 26,
       fontWeight: '800',
-      color: primary,
+      color: foreground,
     },
 
     menuButton: {
@@ -960,7 +964,7 @@ const createStyles = (theme: any) => {
     },
 
     menuItemPressed: {
-      backgroundColor: `${primary}10`,
+      backgroundColor: colors.softBg || `${primary}10`,
     },
 
     menuItemLeft: {
@@ -973,14 +977,14 @@ const createStyles = (theme: any) => {
     menuMainText: {
       flex: 1,
       fontSize: 14,
-      color: primary,
+      color: foreground,
       fontWeight: '700',
     },
 
     menuItemText: {
       flex: 1,
       fontSize: 12,
-      color: primary,
+      color: foreground,
       fontWeight: '600',
     },
 
@@ -1038,7 +1042,7 @@ const createStyles = (theme: any) => {
     nestedText: {
       flex: 1,
       fontSize: 12,
-      color: primary,
+      color: foreground,
       fontWeight: '600',
     },
 
@@ -1056,7 +1060,7 @@ const createStyles = (theme: any) => {
       alignSelf: 'center',
       paddingHorizontal: 16,
       paddingTop: 16,
-      paddingBottom: 120,
+      paddingBottom: 190,
     },
 
     countRow: {
@@ -1135,7 +1139,7 @@ const createStyles = (theme: any) => {
       flex: 1,
       fontSize: 15,
       fontWeight: '800',
-      color: primary,
+      color: foreground,
     },
 
     groupTime: {
@@ -1200,7 +1204,7 @@ const createStyles = (theme: any) => {
     emptyTitle: {
       fontSize: 18,
       fontWeight: '800',
-      color: primary,
+      color: foreground,
       marginBottom: 8,
       textAlign: 'center',
     },
@@ -1216,7 +1220,7 @@ const createStyles = (theme: any) => {
     fab: {
       position: 'absolute',
       right: 18,
-      bottom: 112,
+      bottom: 118,
       width: 60,
       height: 60,
       borderRadius: 999,
@@ -1252,7 +1256,7 @@ const createStyles = (theme: any) => {
       borderRadius: 24,
       backgroundColor: card,
       padding: 22,
-      shadowColor: '#000000',
+      shadowColor: shadow,
       shadowOpacity: 0.24,
       shadowRadius: 22,
       shadowOffset: { width: 0, height: 10 },
@@ -1269,7 +1273,7 @@ const createStyles = (theme: any) => {
     modalTitle: {
       fontSize: 22,
       fontWeight: '800',
-      color: primary,
+      color: foreground,
     },
 
     closeButton: {
@@ -1309,7 +1313,7 @@ const createStyles = (theme: any) => {
     membersTitle: {
       fontSize: 14,
       fontWeight: '800',
-      color: primary,
+      color: foreground,
     },
 
     membersSub: {
@@ -1320,7 +1324,7 @@ const createStyles = (theme: any) => {
 
     backText: {
       fontSize: 14,
-      color: primary,
+      color: foreground,
       fontWeight: '700',
     },
 
@@ -1345,7 +1349,7 @@ const createStyles = (theme: any) => {
     },
 
     memberRowPressed: {
-      backgroundColor: `${primary}10`,
+      backgroundColor: colors.softBg || `${primary}10`,
     },
 
     memberLeft: {
@@ -1376,7 +1380,7 @@ const createStyles = (theme: any) => {
     memberName: {
       fontSize: 14,
       fontWeight: '800',
-      color: primary,
+      color: foreground,
     },
 
     memberStatus: {

@@ -413,7 +413,8 @@ export function RemindersContent({ reminders, setReminders }: Props) {
 
   return (
     <>
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled">
         <View style={styles.inner}>
           <View style={styles.header}>
             <Pressable
@@ -431,7 +432,7 @@ export function RemindersContent({ reminders, setReminders }: Props) {
               </View>
 
               <Pressable onPress={() => setShowAddModal(true)} style={styles.newButton}>
-                <Ionicons name="add" size={18} color={theme.colors.white} />
+                <Ionicons name="add" size={18} color={theme.colors.white || theme.colors.primaryForeground} />
                 <Text style={styles.newButtonText}>New</Text>
               </Pressable>
             </View>
@@ -604,8 +605,8 @@ const createStyles = (theme: any) =>
   StyleSheet.create({
   container: {
     paddingTop: 16,
-    paddingBottom: 120,
-    backgroundColor: theme.colors.background,
+    paddingBottom: 190,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   inner: {
     paddingHorizontal: 16,
@@ -632,7 +633,7 @@ const createStyles = (theme: any) =>
   headerTitle: {
     fontSize: 30,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
   },
   headerSubtitle: {
     marginTop: 4,
@@ -651,7 +652,7 @@ const createStyles = (theme: any) =>
   newButtonText: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
   listWrap: {
     gap: 12,
@@ -732,7 +733,7 @@ const createStyles = (theme: any) =>
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: theme.colors.overlay,
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'flex-end',
     padding: 16,
   },
@@ -747,7 +748,7 @@ const createStyles = (theme: any) =>
   modalTitle: {
     fontSize: 26,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
   },
   modalSubtitle: {
     marginTop: 4,
@@ -814,7 +815,7 @@ const createStyles = (theme: any) =>
   addButtonText: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
   disabledButton: {
     opacity: 0.5,

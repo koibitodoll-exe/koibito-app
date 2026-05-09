@@ -223,7 +223,7 @@ export default function KoibitoProfileScreen({
               style={styles.editButton}
               hitSlop={8}
             >
-              <Edit2 size={16} color={theme.colors.white} />
+              <Edit2 size={16} color={theme.colors.white || theme.colors.primaryForeground} />
             </Pressable>
 
             <View style={styles.profileTopRow}>
@@ -394,7 +394,7 @@ export default function KoibitoProfileScreen({
           </View>
 
           <Pressable onPress={() => onOpenChat(profile)} style={styles.chatButton}>
-            <Heart size={18} color={theme.colors.white} />
+            <Heart size={18} color={theme.colors.white || theme.colors.primaryForeground} />
             <Text style={styles.chatButtonText}>Chat with {profile.name}</Text>
           </Pressable>
 
@@ -407,13 +407,13 @@ export default function KoibitoProfileScreen({
 
 const createStyles = (theme: any) =>
   StyleSheet.create({
-    safeArea: { flex: 1, backgroundColor: theme.colors.background },
-    page: { flex: 1, backgroundColor: theme.colors.background },
+    safeArea: { flex: 1, backgroundColor: theme.colors.backgroundSolid || theme.colors.background },
+    page: { flex: 1, backgroundColor: theme.colors.backgroundSolid || theme.colors.background },
     centeredPage: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.colors.background,
+      backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
       paddingHorizontal: 24,
     },
     loadingText: {
@@ -456,12 +456,12 @@ const createStyles = (theme: any) =>
     headerTitle: {
       fontSize: 24,
       fontWeight: '900',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
     },
     contentContainer: {
       paddingHorizontal: 16,
       paddingTop: 20,
-      paddingBottom: 32,
+      paddingBottom: 190,
       gap: 16,
     },
     profileCard: {
@@ -516,7 +516,7 @@ const createStyles = (theme: any) =>
       height: 20,
       borderRadius: 10,
       borderWidth: 3,
-      borderColor: theme.colors.white,
+      borderColor: theme.colors.card,
     },
     profileInfoWrap: {
       flex: 1,
@@ -551,7 +551,7 @@ const createStyles = (theme: any) =>
       borderRadius: 999,
     },
     statusPillText: {
-      color: theme.colors.white,
+      color: theme.colors.white || theme.colors.primaryForeground,
       fontSize: 12,
       fontWeight: '800',
       textTransform: 'capitalize',
@@ -573,7 +573,7 @@ const createStyles = (theme: any) =>
       flex: 1,
       borderRadius: 18,
       padding: 14,
-      backgroundColor: theme.colors.softPurple,
+      backgroundColor: theme.colors.softBg || theme.colors.card,
     },
     statTitleRow: {
       flexDirection: 'row',
@@ -694,7 +694,7 @@ const createStyles = (theme: any) =>
       padding: 12,
       borderWidth: 1,
       borderColor: theme.colors.border,
-      backgroundColor: theme.colors.white,
+      backgroundColor: theme.colors.card,
       alignItems: 'center',
       minHeight: 148,
     },
@@ -736,7 +736,7 @@ const createStyles = (theme: any) =>
       paddingHorizontal: 18,
     },
     chatButtonText: {
-      color: theme.colors.white,
+      color: theme.colors.white || theme.colors.primaryForeground,
       fontSize: 15,
       fontWeight: '800',
     },

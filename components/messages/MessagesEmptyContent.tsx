@@ -14,6 +14,7 @@ export function MessagesEmptyContent() {
       style={styles.screen}
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
     >
       <View style={styles.centerWrap}>
         <View style={styles.inner}>
@@ -42,7 +43,7 @@ export function MessagesEmptyContent() {
             >
               <View style={styles.actionRow}>
                 <View style={[styles.actionIconWrap, styles.primaryGradient]}>
-                  <Ionicons name="chatbubble-ellipses-outline" size={26} color={theme.colors.white} />
+                  <Ionicons name="chatbubble-ellipses-outline" size={26} color={theme.colors.white || theme.colors.primaryForeground} />
                 </View>
 
                 <View style={styles.actionTextWrap}>
@@ -62,7 +63,7 @@ export function MessagesEmptyContent() {
             >
               <View style={[styles.actionRow]}>
                 <View style={[styles.actionIconWrap, styles.accentGradient]}>
-                  <Ionicons name="sparkles-outline" size={26} color={theme.colors.white} />
+                  <Ionicons name="sparkles-outline" size={26} color={theme.colors.white || theme.colors.primaryForeground} />
                 </View>
 
                 <View style={styles.actionTextWrap}>
@@ -82,7 +83,7 @@ export function MessagesEmptyContent() {
             >
               <View style={styles.actionRow}>
                 <View style={[styles.actionIconWrap, styles.secondaryGradient]}>
-                  <Ionicons name="images-outline" size={26} color={theme.colors.white} />
+                  <Ionicons name="images-outline" size={26} color={theme.colors.white || theme.colors.primaryForeground} />
                 </View>
 
                 <View style={styles.actionTextWrap}>
@@ -139,10 +140,10 @@ export function MessagesEmptyContent() {
   const createStyles = (theme: any) => StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: theme.colors.bg,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   container: {
-    paddingBottom: 120,
+    paddingBottom: 190,
   },
   centerWrap: {
     flex: 1,
@@ -168,22 +169,22 @@ export function MessagesEmptyContent() {
     width: 192,
     height: 192,
     borderRadius: 999,
-    backgroundColor: theme.colors.glowLarge,
+    backgroundColor: theme.colors.glowOne || theme.colors.primary,
   },
   blurCircleSmall: {
     position: 'absolute',
     width: 128,
     height: 128,
     borderRadius: 999,
-    backgroundColor: theme.colors.glowSmall,
+    backgroundColor: theme.colors.glowTwo || theme.colors.secondary,
   },
   mainIconCircle: {
     width: 128,
     height: 128,
     borderRadius: 999,
-    backgroundColor: theme.colors.mainIconBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     borderWidth: 2,
-    borderColor: theme.colors.mainIconBorder,
+    borderColor: theme.colors.border,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 24,
@@ -191,7 +192,7 @@ export function MessagesEmptyContent() {
   title: {
     fontSize: 30,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     textAlign: 'center',
     marginBottom: 10,
   },
@@ -199,7 +200,7 @@ export function MessagesEmptyContent() {
     width: '100%',
     fontSize: 15,
     lineHeight: 22,
-    color: theme.colors.desc,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     textAlign: 'center',
     marginBottom: 24,
     paddingHorizontal: 12,
@@ -236,7 +237,7 @@ export function MessagesEmptyContent() {
     flexShrink: 0,
   },
   primaryGradient: {
-    backgroundColor: theme.colors.buttonPrimary,
+    backgroundColor: theme.colors.primary,
   },
   accentGradient: {
     backgroundColor: theme.colors.accent,
@@ -264,19 +265,19 @@ export function MessagesEmptyContent() {
   },
   benefitCardPrimary: {
     width: '100%',
-    backgroundColor: theme.colors.benefitPrimaryBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     borderRadius: 20,
     padding: 16,
     borderWidth: 1,
-    borderColor: theme.colors.benefitPrimaryBorder,
+    borderColor: theme.colors.border,
   },
   benefitCardSecondary: {
     width: '100%',
-    backgroundColor: theme.colors.benefitSecondaryBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     borderRadius: 20,
     padding: 16,
     borderWidth: 1,
-    borderColor: theme.colors.benefitSecondaryBorder,
+    borderColor: theme.colors.border,
   },
   benefitRow: {
     flexDirection: 'row',
@@ -287,7 +288,7 @@ export function MessagesEmptyContent() {
     width: 32,
     height: 32,
     borderRadius: 10,
-    backgroundColor: theme.colors.benefitPrimaryIconBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 2,
@@ -296,7 +297,7 @@ export function MessagesEmptyContent() {
     width: 32,
     height: 32,
     borderRadius: 10,
-    backgroundColor: theme.colors.benefitSecondaryIconBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 2,
@@ -313,6 +314,6 @@ export function MessagesEmptyContent() {
   benefitDesc: {
     fontSize: 13,
     lineHeight: 18,
-    color: theme.colors.desc,
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
 });

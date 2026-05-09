@@ -51,7 +51,11 @@ export default function ChatsScreen() {
   const hasChats = chats.length > 0;
 
   return (
-  <ScrollView contentContainerStyle={styles.container}>
+  <ScrollView
+    contentContainerStyle={styles.container}
+    showsVerticalScrollIndicator={false}
+    keyboardShouldPersistTaps="handled"
+  >
     <Text style={styles.header}>Chats</Text>
 
     {hasChats ? (
@@ -68,8 +72,8 @@ const createStyles = (theme: any) => StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: 16,
-    paddingBottom: 120,
-    backgroundColor: theme.colors.backgroundSolid,
+    paddingBottom: 190,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   header: {
     fontSize: 30,

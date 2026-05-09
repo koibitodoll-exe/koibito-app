@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
-import { router } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 
@@ -71,9 +70,14 @@ export default function RequestsScreen() {
     <ScrollView
       contentContainerStyle={[
         styles.container,
-        { backgroundColor: theme.colors.backgroundSolid },
+        { backgroundColor: theme.colors.backgroundSolid || theme.colors.background },
       ]}
-    >
+      
+      
+  showsVerticalScrollIndicator={false}
+  keyboardShouldPersistTaps="handled"
+>
+    
       <Text style={[styles.header, { color: theme.colors.foreground }]}>
         Requests
       </Text>
@@ -82,9 +86,9 @@ export default function RequestsScreen() {
         <RequestsContent />
       ) : (
         <RequestsEmptyContent
-          onAddContact={() => router.push('/contacts/add' as any)}
-          onBrowseContacts={() => router.replace('/contacts')}
-          onDiscover={() => router.push('/discover' as any)}
+          
+          
+          
         />
       )}
     </ScrollView>
@@ -94,7 +98,7 @@ export default function RequestsScreen() {
 const createStyles = (theme: any) => StyleSheet.create({
   container: {
     padding: 16,
-    paddingBottom: 120,
+    paddingBottom: 190,
   },
   header: {
     fontSize: 30,

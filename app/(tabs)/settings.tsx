@@ -75,7 +75,7 @@ function ExpandableCard({
       <Pressable style={styles.cardHeader} onPress={onPress}>
         <View style={styles.cardHeaderLeft}>
           <LinearGradient
-            colors={[theme.colors.muted, theme.colors.accent]}
+            colors={[theme.colors.primary, theme.colors.secondary || theme.colors.accent]}
             style={styles.iconChip}
           >
             {icon}
@@ -111,10 +111,10 @@ function ToggleRow({
           value={value}
           onValueChange={onChange}
           trackColor={{
-            false: c(theme, "switchTrackOff", "#d4d4d8"),
-            true: c(theme, "switchTrackOn", "#d8b4fe"),
+            false: c(theme, "switchTrackOff", c(theme, "border", "#d4d4d8")),
+            true: c(theme, "switchTrackOn", c(theme, "primary", "#d8b4fe")),
           }}
-          thumbColor={c(theme, "switchThumb", "#ffffff")}
+          thumbColor={c(theme, "switchThumb", c(theme, "card", "#ffffff"))}
         />
         {onExpand ? (
           <Ionicons
@@ -440,13 +440,14 @@ export default function SettingsScreen() {
       <ScrollView
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
         <View style={styles.headerWrap}>
           <LinearGradient
             colors={[
-              c(theme, "headerGlowOne", "#faf5ff"),
-              c(theme, "headerGlowTwo", "#fff1f7"),
-              c(theme, "headerGlowThree", "#fff7ed"),
+              c(theme, "backgroundSolid", c(theme, "background", "#faf5ff")),
+              c(theme, "softBg", c(theme, "card", "#fff1f7")),
+              c(theme, "background", "#fff7ed"),
             ]}
             style={styles.headerGlow}
           />
@@ -454,7 +455,7 @@ export default function SettingsScreen() {
             colors={[theme.colors.primary, theme.colors.secondary]}
             style={styles.heroIcon}
           >
-            <Ionicons name="settings-outline" size={30} color="#fff" />
+            <Ionicons name="settings-outline" size={30} color={theme.colors.white || theme.colors.primaryForeground} />
           </LinearGradient>
           <Pressable onPress={handleHeaderTap}>
             <Text style={styles.title}>Settings</Text>
@@ -1534,7 +1535,7 @@ const createStyles = (theme: any) =>
         c(theme, "background", "#faf5ff"),
       ),
     },
-    container: { padding: 16, paddingBottom: 40 },
+    container: { padding: 16, paddingBottom: 190 },
     headerWrap: {
       alignItems: "center",
       paddingTop: 12,
@@ -1562,12 +1563,12 @@ const createStyles = (theme: any) =>
     },
     subtitle: {
       fontSize: 14,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
       marginTop: 6,
       textAlign: "center",
     },
     card: {
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       borderRadius: 24,
       padding: 18,
       marginBottom: 14,
@@ -1597,7 +1598,7 @@ const createStyles = (theme: any) =>
       borderRadius: 12,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       borderWidth: 1,
       borderColor: c(theme, "border", "#E8DDF5"),
     },
@@ -1612,7 +1613,7 @@ const createStyles = (theme: any) =>
     },
     subCard: {
       borderRadius: 18,
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       borderWidth: 1,
       borderColor: c(theme, "border", "#E8DDF5"),
       padding: 12,
@@ -1637,7 +1638,7 @@ const createStyles = (theme: any) =>
       borderRadius: 16,
       paddingHorizontal: 14,
       paddingVertical: 12,
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       borderWidth: 1,
       borderColor: c(theme, "border", "#E8DDF5"),
       flexDirection: "row",
@@ -1659,26 +1660,26 @@ const createStyles = (theme: any) =>
     rowDescription: {
       fontSize: 13,
       lineHeight: 19,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
       paddingHorizontal: 14,
       paddingTop: 10,
       paddingBottom: 4,
     },
     valueText: {
       fontSize: 13,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
       maxWidth: 140,
       textAlign: "right",
     },
     softButton: {
       marginTop: 12,
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       borderRadius: 16,
       paddingVertical: 12,
       alignItems: "center",
     },
     softButtonText: {
-      color: c(theme, "accentText", c(theme, "primary", "#7c3aed")),
+      color: c(theme, "primary", "#7c3aed"),
       fontWeight: "700",
     },
     accountMenuRow: {
@@ -1686,7 +1687,7 @@ const createStyles = (theme: any) =>
       borderRadius: 18,
       paddingHorizontal: 14,
       paddingVertical: 12,
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       borderWidth: 1,
       borderColor: c(theme, "border", "#E8DDF5"),
       flexDirection: "row",
@@ -1706,7 +1707,7 @@ const createStyles = (theme: any) =>
       borderRadius: 12,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: c(theme, "soft", "#f5f3ff"),
+      backgroundColor: c(theme, "softBg", c(theme, "card", "#ffffff")),
       borderWidth: 1,
       borderColor: c(theme, "border", "#E8DDF5"),
     },
@@ -1717,12 +1718,12 @@ const createStyles = (theme: any) =>
       color: c(theme, "foreground", "#2D1E3E"),
     },
     accountDangerRow: {
-      borderColor: c(theme, "dangerBorder", "#fecaca"),
-      backgroundColor: c(theme, "dangerSoft", "#fff1f2"),
+      borderColor: c(theme, "danger", c(theme, "destructive", "#dc2626")),
+      backgroundColor: c(theme, "card", "#ffffff"),
     },
     accountDangerIconWrap: {
       backgroundColor: c(theme, "dangerSoft", "#fee2e2"),
-      borderColor: c(theme, "dangerBorder", "#fecaca"),
+      borderColor: c(theme, "danger", c(theme, "destructive", "#dc2626")),
     },
     accountDangerLabel: {
       color: c(theme, "destructive", c(theme, "danger", "#dc2626")),
@@ -1743,7 +1744,7 @@ const createStyles = (theme: any) =>
       paddingVertical: 12,
       paddingHorizontal: 16,
       borderRadius: 14,
-      backgroundColor: c(theme, "ghostButtonBackground", "#f5f5f5"),
+      backgroundColor: c(theme, "softBg", c(theme, "card", "#ffffff")),
       minWidth: 96,
       alignItems: "center",
     },
@@ -1756,7 +1757,7 @@ const createStyles = (theme: any) =>
     },
     inputLabel: {
       fontSize: 13,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
       marginBottom: 6,
     },
     inputRow: {
@@ -1769,14 +1770,14 @@ const createStyles = (theme: any) =>
       borderRadius: 14,
       borderWidth: 1,
       borderColor: c(theme, "border", "#E8DDF5"),
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       paddingHorizontal: 14,
       color: c(theme, "foreground", "#2D1E3E"),
       marginBottom: 0,
     },
     suffix: {
       fontSize: 13,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
       width: 52,
       textAlign: "right",
     },
@@ -1788,7 +1789,7 @@ const createStyles = (theme: any) =>
       borderRadius: 16,
       borderWidth: 1,
       borderColor: c(theme, "border", "#E8DDF5"),
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       paddingHorizontal: 14,
       paddingVertical: 12,
       flexDirection: "row",
@@ -1802,11 +1803,11 @@ const createStyles = (theme: any) =>
     },
     listMeta: {
       fontSize: 12,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
       marginTop: 2,
     },
     pairText: {
-      color: c(theme, "accentText", c(theme, "primary", "#7c3aed")),
+      color: c(theme, "primary", "#7c3aed"),
       fontWeight: "700",
     },
     unlinkText: {
@@ -1815,7 +1816,7 @@ const createStyles = (theme: any) =>
     },
     helperText: {
       marginTop: 10,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
       fontSize: 12,
     },
 
@@ -1833,7 +1834,7 @@ const createStyles = (theme: any) =>
       borderRadius: 14,
       borderWidth: 1,
       borderColor: c(theme, "border", "#E8DDF5"),
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       paddingHorizontal: 14,
       paddingVertical: 12,
       flexDirection: "row",
@@ -1841,8 +1842,8 @@ const createStyles = (theme: any) =>
       justifyContent: "space-between",
     },
     optionButtonActive: {
-      backgroundColor: c(theme, "optionActiveBackground", "#faf5ff"),
-      borderColor: c(theme, "optionActiveBorder", "#d8b4fe"),
+      backgroundColor: c(theme, "softBg", c(theme, "card", "#ffffff")),
+      borderColor: c(theme, "optionActiveBorder", c(theme, "primary", "#d8b4fe")),
     },
     optionText: {
       color: c(theme, "foreground", "#2D1E3E"),
@@ -1852,7 +1853,7 @@ const createStyles = (theme: any) =>
       paddingRight: 8,
     },
     optionTextActive: {
-      color: c(theme, "accentText", c(theme, "primary", "#7c3aed")),
+      color: c(theme, "primary", "#7c3aed"),
     },
     infoCard: {
       marginTop: 8,
@@ -1861,7 +1862,7 @@ const createStyles = (theme: any) =>
       padding: 14,
       borderWidth: 1,
       borderColor: c(theme, "border", "#E8DDF5"),
-      backgroundColor: c(theme, "infoCardBackground", "#fcfaff"),
+      backgroundColor: c(theme, "card", "#ffffff"),
     },
     usageHeader: {
       flexDirection: "row",
@@ -1878,24 +1879,24 @@ const createStyles = (theme: any) =>
     usageValue: {
       fontSize: 13,
       fontWeight: "800",
-      color: c(theme, "accentText", c(theme, "primary", "#7c3aed")),
+      color: c(theme, "primary", "#7c3aed"),
     },
     progressTrack: {
       height: 10,
       borderRadius: 999,
       overflow: "hidden",
-      backgroundColor: c(theme, "progressTrack", "#ede9fe"),
+      backgroundColor: c(theme, "softBg", c(theme, "card", "#ffffff")),
     },
     progressFill: {
       height: "100%",
       borderRadius: 999,
-      backgroundColor: c(theme, "progressFill", "#c084fc"),
+      backgroundColor: c(theme, "primary", "#7c3aed"),
     },
     progressMeta: {
       marginTop: 6,
       marginBottom: 10,
       fontSize: 12,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
       textAlign: "right",
     },
     themeModalHeader: {
@@ -1910,7 +1911,7 @@ const createStyles = (theme: any) =>
       borderRadius: 12,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: c(theme, "ghostButtonBackground", "#f5f5f5"),
+      backgroundColor: c(theme, "softBg", c(theme, "card", "#ffffff")),
     },
     themeOptionList: {
       gap: 8,
@@ -1919,7 +1920,7 @@ const createStyles = (theme: any) =>
       borderRadius: 14,
       borderWidth: 1.5,
       borderColor: c(theme, "border", "#E8DDF5"),
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       paddingHorizontal: 14,
       paddingVertical: 13,
       flexDirection: "row",
@@ -1928,7 +1929,7 @@ const createStyles = (theme: any) =>
     },
     themeOptionActive: {
       borderColor: c(theme, "primary", "#7c3aed"),
-      backgroundColor: c(theme, "optionActiveBackground", "#faf5ff"),
+      backgroundColor: c(theme, "softBg", c(theme, "card", "#ffffff")),
     },
     themeOptionText: {
       color: c(theme, "foreground", "#2D1E3E"),
@@ -1936,16 +1937,16 @@ const createStyles = (theme: any) =>
       fontWeight: "700",
     },
     themeOptionTextActive: {
-      color: c(theme, "accentText", c(theme, "primary", "#7c3aed")),
+      color: c(theme, "primary", "#7c3aed"),
     },
     modalBackdrop: {
       flex: 1,
-      backgroundColor: c(theme, "modalBackdrop", "rgba(24,24,27,0.35)"),
+      backgroundColor: "rgba(0,0,0,0.5)",
       justifyContent: "center",
       padding: 20,
     },
     modalCard: {
-      backgroundColor: c(theme, "card", "#ffffff"),
+      backgroundColor: c(theme, "card", c(theme, "card", "#ffffff")),
       borderRadius: 24,
       padding: 18,
       borderWidth: 1,
@@ -1958,11 +1959,11 @@ const createStyles = (theme: any) =>
     },
     modalSubtitle: {
       marginTop: 4,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
     },
     modalBodyText: {
       marginTop: 8,
-      color: c(theme, "muted", c(theme, "mutedForeground", "#8A8294")),
+      color: c(theme, "mutedForeground", c(theme, "muted", "#8A8294")),
       lineHeight: 20,
     },
     passwordWrap: {
@@ -1977,7 +1978,7 @@ const createStyles = (theme: any) =>
       borderRadius: 14,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: c(theme, "eyeButtonBackground", "#f5f3ff"),
+      backgroundColor: c(theme, "softBg", c(theme, "card", "#ffffff")),
     },
     modalActions: {
       marginTop: 16,

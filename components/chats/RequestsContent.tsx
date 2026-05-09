@@ -42,12 +42,12 @@ const INCOMING_REQUESTS_KEY = 'koibito_incoming_contact_requests';
 const OUTGOING_REQUESTS_KEY = 'koibito_outgoing_contact_requests';
 const CONTACTS_KEY = 'koibito_contacts';
 
-const getColor = (theme: any, key: string, fallback: string) => theme?.colors?.[key] || fallback;
+const getColor = (theme: any, key: string, fallback?: string) => theme?.colors?.[key] || fallback;
 
 const getAvatarGradient = (theme: any, color?: string): [string, string] => {
-  const primary = getColor(theme, 'primary', '#8B5CF6');
-  const secondary = getColor(theme, 'secondary', '#EC4899');
-  const accent = getColor(theme, 'accent', '#6366F1');
+  const primary = getColor(theme, 'primary') || getColor(theme, 'buttonPrimary');
+  const secondary = getColor(theme, 'secondary') || primary;
+  const accent = getColor(theme, 'accent') || secondary;
 
   if (color && color.startsWith('#')) {
     return [color, secondary];
@@ -148,7 +148,7 @@ export default function RequestsScreen() {
   const renderEmptyState = (icon: keyof typeof Ionicons.glyphMap, text: string) => (
     <View style={styles.emptyCard}>
       <LinearGradient colors={styles.emptyGradientColors as unknown as [string, string]} style={styles.emptyIconWrap}>
-        <Ionicons name={icon} size={30} color={getColor(theme, 'primary', '#8B5CF6')} />
+        <Ionicons name={icon} size={30} color={getColor(theme, 'primary') || getColor(theme, 'buttonPrimary')} />
       </LinearGradient>
       <Text style={styles.emptyText}>{text}</Text>
     </View>
@@ -162,14 +162,18 @@ export default function RequestsScreen() {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Friend Requests</Text>
 
           {incomingRequests.length > 0 ? (
             <>
               <View style={styles.metaRow}>
-                <Ionicons name="person-add-outline" size={16} color={getColor(theme, 'primary', '#8B5CF6')} />
+                <Ionicons name="person-add-outline" size={16} color={getColor(theme, 'primary') || getColor(theme, 'buttonPrimary')} />
                 <Text style={styles.metaText}>{incomingCountLabel}</Text>
               </View>
 
@@ -191,13 +195,13 @@ export default function RequestsScreen() {
                         <View style={styles.actionRow}>
                           <Pressable onPress={() => handleAccept(request.id)} style={styles.actionButton}>
                             <LinearGradient colors={styles.acceptGradientColors as unknown as [string, string]} style={styles.acceptButtonGradient}>
-                              <Ionicons name="checkmark" size={16} color={getColor(theme, 'white', '#FFFFFF')} />
+                              <Ionicons name="checkmark" size={16} color={getColor(theme, 'white') || getColor(theme, 'primaryForeground')} />
                               <Text style={styles.acceptButtonText}>Accept</Text>
                             </LinearGradient>
                           </Pressable>
 
                           <Pressable onPress={() => handleReject(request.id)} style={[styles.actionButton, styles.rejectButton]}>
-                            <Ionicons name="close" size={16} color={getColor(theme, 'primary', '#8B5CF6')} />
+                            <Ionicons name="close" size={16} color={getColor(theme, 'primary') || getColor(theme, 'buttonPrimary')} />
                             <Text style={styles.rejectButtonText}>Decline</Text>
                           </Pressable>
                         </View>
@@ -218,7 +222,7 @@ export default function RequestsScreen() {
           {sentRequests.length > 0 ? (
             <>
               <View style={styles.metaRow}>
-                <Ionicons name="time-outline" size={16} color={getColor(theme, 'primary', '#8B5CF6')} />
+                <Ionicons name="time-outline" size={16} color={getColor(theme, 'primary') || getColor(theme, 'buttonPrimary')} />
                 <Text style={styles.metaText}>{sentCountLabel}</Text>
               </View>
 
@@ -242,7 +246,7 @@ export default function RequestsScreen() {
 
                     <View style={styles.sentActionWrap}>
                       <Pressable onPress={() => handleCancelSent(request.id)} style={[styles.cancelButton]}>
-                        <Ionicons name="close" size={16} color={getColor(theme, 'primary', '#8B5CF6')} />
+                        <Ionicons name="close" size={16} color={getColor(theme, 'primary') || getColor(theme, 'buttonPrimary')} />
                         <Text style={styles.rejectButtonText}>Cancel</Text>
                       </Pressable>
                     </View>
@@ -260,14 +264,14 @@ export default function RequestsScreen() {
 }
 
 const createStyles = (theme: any) => {
-  const primary = getColor(theme, 'primary', '#8B5CF6');
-  const secondary = getColor(theme, 'secondary', '#EC4899');
-  const accent = getColor(theme, 'accent', '#6366F1');
-  const text = getColor(theme, 'text', '#2D1E3E');
-  const muted = getColor(theme, 'muted', '#8A8294');
-  const white = getColor(theme, 'white', '#FFFFFF');
-  const border = getColor(theme, 'border', '#E8DDF5');
-  const surface = getColor(theme, 'card', white);
+  const primary = getColor(theme, 'primary') || getColor(theme, 'buttonPrimary');
+  const secondary = getColor(theme, 'secondary') || primary;
+  const accent = getColor(theme, 'accent') || secondary;
+  const text = getColor(theme, 'foreground') || getColor(theme, 'text');
+  const muted = getColor(theme, 'mutedForeground') || getColor(theme, 'muted');
+  const white = getColor(theme, 'white') || getColor(theme, 'primaryForeground');
+  const border = getColor(theme, 'border');
+  const surface = getColor(theme, 'card') || white;
 
   const styles = StyleSheet.create({
     screen: {
@@ -289,7 +293,7 @@ const createStyles = (theme: any) => {
     headerTitle: {
       fontSize: 28,
       fontWeight: '900',
-      color: primary,
+      color: text,
       letterSpacing: -0.3,
     },
     content: {
@@ -298,7 +302,7 @@ const createStyles = (theme: any) => {
       alignSelf: 'center',
       paddingHorizontal: 16,
       paddingTop: 16,
-      paddingBottom: 120,
+      paddingBottom: 190,
     },
     section: {
       marginBottom: 32,
@@ -306,7 +310,7 @@ const createStyles = (theme: any) => {
     sectionTitle: {
       fontSize: 18,
       fontWeight: '900',
-      color: primary,
+      color: text,
       marginBottom: 12,
       paddingHorizontal: 8,
     },
@@ -330,7 +334,7 @@ const createStyles = (theme: any) => {
       padding: 16,
       borderWidth: 1,
       borderColor: border,
-      shadowColor: '#000000',
+      shadowColor: getColor(theme, 'shadowColor') || getColor(theme, 'shadow') || primary,
       shadowOpacity: 0.08,
       shadowRadius: 12,
       shadowOffset: { width: 0, height: 5 },
@@ -367,7 +371,7 @@ const createStyles = (theme: any) => {
     cardName: {
       fontSize: 15,
       fontWeight: '800',
-      color: primary,
+      color: text,
       marginBottom: 4,
     },
     cardSubtext: {
@@ -460,7 +464,7 @@ const createStyles = (theme: any) => {
       backgroundColor: surface,
       borderWidth: 1,
       borderColor: border,
-      shadowColor: '#000000',
+      shadowColor: getColor(theme, 'shadowColor') || getColor(theme, 'shadow') || primary,
       shadowOpacity: 0.05,
       shadowRadius: 10,
       shadowOffset: { width: 0, height: 4 },
@@ -485,10 +489,10 @@ const createStyles = (theme: any) => {
   styles.screenGradientColors = [
     getColor(theme, 'bg', '#F8F4FF'),
     getColor(theme, 'backgroundSolid', '#FFF2FA'),
-    '#F3F0FF',
+    getColor(theme, 'background') || getColor(theme, 'backgroundSolid'),
   ];
   styles.acceptGradientColors = [primary, secondary];
-  styles.emptyGradientColors = ['rgba(139,92,246,0.18)', 'rgba(236,72,153,0.16)'];
+  styles.emptyGradientColors = [getColor(theme, 'glowOne') || primary, getColor(theme, 'glowTwo') || secondary];
 
   return styles;
 };

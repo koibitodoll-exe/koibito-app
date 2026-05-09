@@ -4,63 +4,77 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import {
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeContext';
 
-
 export default function ForgotPasswordContent() {
   const { theme } = useTheme();
-  
   const styles = useMemo(() => createStyles(theme), [theme]);
 
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = async () => {
-  try {
-    const cleanEmail = email.trim().toLowerCase();
+    try {
+      const cleanEmail = email.trim().toLowerCase();
 
-    const res = await fetch(`${API_BASE_URL}/auth/forgot-password`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: cleanEmail }),
-    });
+      const res = await fetch(`${API_BASE_URL}/auth/forgot-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: cleanEmail }),
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    if (!res.ok) {
-      throw new Error(data?.message || 'Failed to send reset link');
+      if (!res.ok) {
+        throw new Error(data?.message || 'Failed to send reset link');
+      }
+
+      setIsSubmitted(true);
+    } catch (err: any) {
+      console.log('Reset error:', err.message);
     }
-
-    setIsSubmitted(true);
-  } catch (err: any) {
-    console.log('Reset error:', err.message);
-  }
-};
+  };
 
   return (
     <KeyboardAvoidingView
       style={styles.root}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
-        <LinearGradient colors={[theme.colors.primary, theme.colors.mutedForeground || theme.colors.muted]} style={StyleSheet.absoluteFill} />
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
+        <LinearGradient
+          colors={[
+            theme.colors.backgroundSolid || theme.colors.background,
+            theme.colors.backgroundSolid || theme.colors.background,
+          ]}
+          style={StyleSheet.absoluteFill}
+        />
 
         <View style={[styles.blob, styles.blobOne]} />
         <View style={[styles.blob, styles.blobTwo]} />
         <View style={[styles.blob, styles.blobThree]} />
 
-        <Pressable style={styles.backTop} onPress={() => router.replace('/login' as any)}>
-          <Ionicons name="arrow-back" size={17} color={theme.colors.mutedForeground || theme.colors.muted} />
+        <Pressable
+          style={styles.backTop}
+          onPress={() => router.replace('/login' as any)}
+        >
+          <Ionicons
+            name="arrow-back"
+            size={17}
+            color={theme.colors.foreground}
+          />
           <Text style={styles.backTopText}>Back to login</Text>
         </Pressable>
 
@@ -68,8 +82,15 @@ export default function ForgotPasswordContent() {
           {!isSubmitted ? (
             <>
               <View style={styles.header}>
-                <LinearGradient colors={[theme.colors.primary, theme.colors.mutedForeground || theme.colors.muted]} style={styles.iconBox}>
-                  <Ionicons name="mail-outline" size={34} color={theme.colors.mutedForeground || theme.colors.muted} />
+                <LinearGradient
+                  colors={[theme.colors.primary, theme.colors.secondary]}
+                  style={styles.iconBox}
+                >
+                  <Ionicons
+                    name="mail-outline"
+                    size={34}
+                    color={theme.colors.white || '#fff'}
+                  />
                 </LinearGradient>
 
                 <Text style={styles.title}>Forgot Password?</Text>
@@ -82,7 +103,12 @@ export default function ForgotPasswordContent() {
                 <Text style={styles.label}>Email Address</Text>
 
                 <View style={styles.inputWrap}>
-                  <Ionicons name="mail-outline" size={21} color={theme.colors.muted} style={styles.inputIcon} />
+                  <Ionicons
+                    name="mail-outline"
+                    size={21}
+                    color={theme.colors.mutedForeground || theme.colors.muted}
+                    style={styles.inputIcon}
+                  />
 
                   <TextInput
                     value={email}
@@ -105,9 +131,16 @@ export default function ForgotPasswordContent() {
                   disabled={!email.trim()}
                   onPress={handleSubmit}
                 >
-                  <LinearGradient colors={[theme.colors.secondary, theme.colors.mutedForeground || theme.colors.muted]} style={styles.buttonGradient}>
+                  <LinearGradient
+                    colors={[theme.colors.primary, theme.colors.secondary]}
+                    style={styles.buttonGradient}
+                  >
                     <Text style={styles.primaryButtonText}>Send Reset Link</Text>
-                    <Ionicons name="send-outline" size={17} color={theme.colors.mutedForeground || theme.colors.muted} />
+                    <Ionicons
+                      name="send-outline"
+                      size={17}
+                      color={theme.colors.white || '#fff'}
+                    />
                   </LinearGradient>
                 </Pressable>
               </View>
@@ -115,8 +148,15 @@ export default function ForgotPasswordContent() {
           ) : (
             <>
               <View style={styles.header}>
-                <LinearGradient colors={[theme.colors.primary, theme.colors.mutedForeground || theme.colors.muted]} style={styles.iconBox}>
-                  <Ionicons name="checkmark-circle-outline" size={36} color={theme.colors.mutedForeground || theme.colors.muted} />
+                <LinearGradient
+                  colors={[theme.colors.primary, theme.colors.secondary]}
+                  style={styles.iconBox}
+                >
+                  <Ionicons
+                    name="checkmark-circle-outline"
+                    size={36}
+                    color={theme.colors.white || '#fff'}
+                  />
                 </LinearGradient>
 
                 <Text style={styles.title}>Check Your Email</Text>
@@ -135,13 +175,26 @@ export default function ForgotPasswordContent() {
                   <Text style={styles.instructionText}>The link will expire in 24 hours.</Text>
                 </View>
 
-                <Pressable style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]} onPress={() => setIsSubmitted(false)}>
+                <Pressable
+                  style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
+                  onPress={() => setIsSubmitted(false)}
+                >
                   <Text style={styles.secondaryButtonText}>Didn't receive the email? Resend</Text>
                 </Pressable>
 
-                <Pressable style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]} onPress={() => router.replace('/login' as any)}>
-                  <LinearGradient colors={[theme.colors.primary, theme.colors.mutedForeground || theme.colors.muted]} style={styles.buttonGradient}>
-                    <Ionicons name="arrow-back" size={17} color={theme.colors.mutedForeground || theme.colors.muted} />
+                <Pressable
+                  style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
+                  onPress={() => router.replace('/login' as any)}
+                >
+                  <LinearGradient
+                    colors={[theme.colors.primary, theme.colors.secondary]}
+                    style={styles.buttonGradient}
+                  >
+                    <Ionicons
+                      name="arrow-back"
+                      size={17}
+                      color={theme.colors.white || '#fff'}
+                    />
                     <Text style={styles.primaryButtonText}>Back to Login</Text>
                   </LinearGradient>
                 </Pressable>
@@ -163,8 +216,8 @@ export default function ForgotPasswordContent() {
   );
 }
 
-
-  const createStyles = (theme: any) => StyleSheet.create({
+const createStyles = (theme: any) =>
+  StyleSheet.create({
     root: {
       flex: 1,
       backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
@@ -174,12 +227,12 @@ export default function ForgotPasswordContent() {
       alignItems: 'center',
       paddingHorizontal: 16,
       paddingTop: 80,
-      paddingBottom: 40,
-      overflow: 'hidden',
+      paddingBottom: 140,
     },
     blob: {
       position: 'absolute',
       borderRadius: 999,
+      opacity: 0.22,
     },
     blobOne: {
       top: 80,
@@ -204,7 +257,7 @@ export default function ForgotPasswordContent() {
     },
     backTop: {
       position: 'absolute',
-      top: 20,
+      top: 24,
       left: 16,
       zIndex: 10,
       flexDirection: 'row',
@@ -212,9 +265,9 @@ export default function ForgotPasswordContent() {
       gap: 8,
     },
     backTopText: {
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
       fontSize: 14,
-      fontWeight: '600',
+      fontWeight: '700',
     },
     cardWrap: {
       width: '100%',
@@ -223,7 +276,7 @@ export default function ForgotPasswordContent() {
     },
     header: {
       alignItems: 'center',
-      marginBottom: 32,
+      marginBottom: 28,
     },
     iconBox: {
       width: 64,
@@ -239,14 +292,14 @@ export default function ForgotPasswordContent() {
       elevation: 6,
     },
     title: {
-      fontSize: 36,
+      fontSize: 34,
       fontWeight: '800',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
       textAlign: 'center',
       marginBottom: 8,
     },
     subtitle: {
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground || theme.colors.muted,
       textAlign: 'center',
       fontSize: 15,
       lineHeight: 22,
@@ -264,10 +317,10 @@ export default function ForgotPasswordContent() {
       elevation: 8,
     },
     label: {
-      color: theme.colors.foreground || theme.colors.foreground,
+      color: theme.colors.foreground,
       fontSize: 14,
       marginBottom: 8,
-      fontWeight: '600',
+      fontWeight: '700',
     },
     inputWrap: {
       position: 'relative',
@@ -287,7 +340,7 @@ export default function ForgotPasswordContent() {
       borderColor: theme.colors.border,
       paddingLeft: 48,
       paddingRight: 16,
-      color: theme.colors.foreground || theme.colors.foreground,
+      color: theme.colors.foreground,
       fontSize: 15,
     },
     primaryButton: {
@@ -304,7 +357,7 @@ export default function ForgotPasswordContent() {
       gap: 8,
     },
     primaryButtonText: {
-      color: theme.colors.white,
+      color: theme.colors.white || '#fff',
       fontSize: 15,
       fontWeight: '700',
     },
@@ -336,7 +389,7 @@ export default function ForgotPasswordContent() {
       marginBottom: 24,
     },
     emailText: {
-      color: theme.colors.foreground || theme.colors.foreground,
+      color: theme.colors.foreground,
       fontWeight: '700',
       textAlign: 'center',
       fontSize: 15,
@@ -346,7 +399,7 @@ export default function ForgotPasswordContent() {
       marginBottom: 24,
     },
     instructionText: {
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground || theme.colors.muted,
       textAlign: 'center',
       fontSize: 14,
       lineHeight: 21,
@@ -356,7 +409,7 @@ export default function ForgotPasswordContent() {
       alignItems: 'center',
     },
     helpText: {
-      color: theme.colors.muted,
+      color: theme.colors.mutedForeground || theme.colors.muted,
       fontSize: 14,
       textAlign: 'center',
     },

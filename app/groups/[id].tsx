@@ -7,16 +7,16 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-    KeyboardAvoidingView,
-    Modal,
-    Platform,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 
 
@@ -93,8 +93,8 @@ export default function GroupThreadScreen() {
     if (active) {
       return (
         <TouchableOpacity onPress={onPress} activeOpacity={0.85}>
-          <LinearGradient colors={[theme.colors.accent, theme.colors.primaryForeground]} style={styles.headerIconButtonActive}>
-            <Ionicons name={name} size={18} color={theme.colors.primaryForeground} />
+          <LinearGradient colors={[theme.colors.accent, theme.colors.card || theme.colors.primaryForeground]} style={styles.headerIconButtonActive}>
+            <Ionicons name={name} size={18} color={theme.colors.card || theme.colors.card || theme.colors.primaryForeground} />
           </LinearGradient>
         </TouchableOpacity>
       );
@@ -396,11 +396,11 @@ export default function GroupThreadScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 88 : 0}
       >
-        <LinearGradient colors={[theme.colors.backgroundSolid[0], theme.colors.backgroundSolid[1]]} style={styles.page}>
+        <LinearGradient colors={[theme.colors.backgroundSolid || theme.colors.background, theme.colors.background || theme.colors.backgroundSolid]} style={styles.page}>
           <View style={styles.headerCard}>
             <View style={styles.headerRow}>
               <TouchableOpacity style={styles.headerIconButton} onPress={() => router.back()}>
-                <Ionicons name="arrow-back" size={18} color="#7C6A95" />
+                <Ionicons name="arrow-back" size={18} color={theme.colors.foreground} />
               </TouchableOpacity>
 
               <AvatarBubble emoji={group.avatar || '👥'} />
@@ -431,8 +431,8 @@ export default function GroupThreadScreen() {
           >
             {messages.length === 0 ? (
               <View style={styles.emptyStateWrap}>
-                <LinearGradient colors={[theme.colors.mutedForeground, theme.colors.mutedForeground]} style={styles.emptyStateIconWrap}>
-                  <Ionicons name="chatbubbles-outline" size={28} color="#D46AA3" />
+                <LinearGradient colors={[theme.colors.softBg || theme.colors.card, theme.colors.softBg || theme.colors.card]} style={styles.emptyStateIconWrap}>
+                  <Ionicons name="chatbubbles-outline" size={28} color={theme.colors.primary} />
                 </LinearGradient>
                 <Text style={styles.emptyStateTitle}>No messages yet</Text>
                 <Text style={styles.emptyStateText}>
@@ -466,7 +466,7 @@ export default function GroupThreadScreen() {
                       <View style={[styles.bubble, msg.isOwn ? styles.ownBubble : styles.otherBubble]}>
                         {msg.isOwn ? (
                           <LinearGradient
-                            colors={[theme.colors.primary, theme.colors.primaryForeground]}
+                            colors={[theme.colors.primary, theme.colors.card || theme.colors.primaryForeground]}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 0 }}
                             style={styles.ownBubbleGradient}
@@ -522,7 +522,7 @@ export default function GroupThreadScreen() {
                   <View key={userName} style={styles.mentionChip}>
                     <Text style={styles.mentionChipText}>@{userName}</Text>
                     <TouchableOpacity onPress={() => removeMention(userName)}>
-                      <Ionicons name="close" size={14} color="#D46AA3" />
+                      <Ionicons name="close" size={14} color={theme.colors.primary} />
                     </TouchableOpacity>
                   </View>
                 ))}
@@ -542,8 +542,8 @@ export default function GroupThreadScreen() {
                     { icon: 'location-outline', label: 'Location' },
                   ].map((item) => (
                     <TouchableOpacity key={item.label} style={styles.panelItem}>
-                      <LinearGradient colors={[theme.colors.mutedForeground, theme.colors.mutedForeground]} style={styles.panelIconWrap}>
-                        <Ionicons name={item.icon as any} size={22} color="#D46AA3" />
+                      <LinearGradient colors={[theme.colors.softBg || theme.colors.card, theme.colors.softBg || theme.colors.card]} style={styles.panelIconWrap}>
+                        <Ionicons name={item.icon as any} size={22} color={theme.colors.primary} />
                       </LinearGradient>
                       <Text style={styles.panelItemText}>{item.label}</Text>
                     </TouchableOpacity>
@@ -565,8 +565,8 @@ export default function GroupThreadScreen() {
                       style={styles.quickActionBtn}
                       onPress={() => handleAction(item.value)}
                     >
-                      <LinearGradient colors={[theme.colors.mutedForeground, theme.colors.mutedForeground]} style={styles.quickActionIcon}>
-                        <Ionicons name={item.icon as any} size={18} color="#D46AA3" />
+                      <LinearGradient colors={[theme.colors.softBg || theme.colors.card, theme.colors.softBg || theme.colors.card]} style={styles.quickActionIcon}>
+                        <Ionicons name={item.icon as any} size={18} color={theme.colors.primary} />
                       </LinearGradient>
                       <Text style={styles.quickActionText}>{item.label}</Text>
                     </TouchableOpacity>
@@ -589,7 +589,7 @@ export default function GroupThreadScreen() {
                 ref={inputRef}
                 style={styles.input}
                 placeholder="Type a message..."
-                placeholderTextColor="#AF9ABF"
+                placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
                 value={message}
                 onChangeText={handleMessageChange}
                 returnKeyType="send"
@@ -604,23 +604,23 @@ export default function GroupThreadScreen() {
                 activeOpacity={0.85}
               >
                 <LinearGradient
-                  colors={showAttachments ? [theme.colors.primary, theme.colors.primaryForeground] : [theme.colors.primary, theme.colors.primaryForeground]}
+                  colors={showAttachments ? [theme.colors.primary, theme.colors.card || theme.colors.primaryForeground] : [theme.colors.primary, theme.colors.card || theme.colors.primaryForeground]}
                   style={[styles.headerIconButton, showAttachments && styles.plusButtonActive]}
                 >
                   <Ionicons
                     name={showAttachments ? 'close' : 'add'}
                     size={18}
-                    color={showAttachments ? theme.colors.primaryForeground : theme.colors.mutedForeground}
+                    color={showAttachments ? theme.colors.card || theme.colors.primaryForeground : theme.colors.mutedForeground}
                   />
                 </LinearGradient>
               </TouchableOpacity>
 
               <TouchableOpacity onPress={handleSend} disabled={!message.trim()} activeOpacity={0.85}>
                 <LinearGradient
-                  colors={message.trim() ? [theme.colors.primary, theme.colors.primaryForeground] : [theme.colors.mutedForeground, theme.colors.mutedForeground]}
+                  colors={message.trim() ? [theme.colors.primary, theme.colors.card || theme.colors.primaryForeground] : [theme.colors.mutedForeground, theme.colors.mutedForeground]}
                   style={styles.sendButton}
                 >
-                  <Ionicons name="send" size={18} color={theme.colors.mutedForeground} />
+                  <Ionicons name="send" size={18} color={theme.colors.white || theme.colors.primaryForeground} />
                 </LinearGradient>
               </TouchableOpacity>
             </View>
@@ -635,7 +635,7 @@ export default function GroupThreadScreen() {
               <Ionicons
                 name={isMuted ? 'notifications-outline' : 'notifications-off-outline'}
                 size={18}
-                color="#D46AA3"
+                color={theme.colors.primary}
               />
               <Text style={styles.menuItemText}>{isMuted ? 'Unmute Group' : 'Mute Group'}</Text>
             </TouchableOpacity>
@@ -647,7 +647,7 @@ export default function GroupThreadScreen() {
                 setShowViewMembers(true);
               }}
             >
-              <Ionicons name="people-outline" size={18} color="#D46AA3" />
+              <Ionicons name="people-outline" size={18} color={theme.colors.primary} />
               <Text style={styles.menuItemText}>View Members</Text>
             </TouchableOpacity>
 
@@ -658,7 +658,7 @@ export default function GroupThreadScreen() {
                 setShowInviteModal(true);
               }}
             >
-              <Ionicons name="person-add-outline" size={18} color="#D46AA3" />
+              <Ionicons name="person-add-outline" size={18} color={theme.colors.primary} />
               <Text style={styles.menuItemText}>Invite to Group</Text>
             </TouchableOpacity>
 
@@ -670,7 +670,7 @@ export default function GroupThreadScreen() {
                   setShowRemoveMemberModal(true);
                 }}
               >
-                <Ionicons name="person-remove-outline" size={18} color="#D46AA3" />
+                <Ionicons name="person-remove-outline" size={18} color={theme.colors.primary} />
                 <Text style={styles.menuItemText}>Remove Member</Text>
               </TouchableOpacity>
             )}
@@ -678,7 +678,7 @@ export default function GroupThreadScreen() {
             <View style={styles.menuDivider} />
 
             <TouchableOpacity style={styles.menuItem} onPress={handleExitGroup}>
-              <Ionicons name="log-out-outline" size={18} color="#F25E6B" />
+              <Ionicons name="log-out-outline" size={18} color={theme.colors.danger} />
               <Text style={styles.menuDangerText}>Exit Group</Text>
             </TouchableOpacity>
 
@@ -690,7 +690,7 @@ export default function GroupThreadScreen() {
                   setShowDisbandConfirm(true);
                 }}
               >
-                <Ionicons name="trash-outline" size={18} color="#F25E6B" />
+                <Ionicons name="trash-outline" size={18} color={theme.colors.danger} />
                 <Text style={styles.menuDangerText}>Disband Group</Text>
               </TouchableOpacity>
             )}
@@ -709,7 +709,7 @@ export default function GroupThreadScreen() {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Group Members</Text>
               <TouchableOpacity onPress={() => setShowViewMembers(false)}>
-                <Ionicons name="close" size={20} color="#8A7898" />
+                <Ionicons name="close" size={20} color={theme.colors.mutedForeground || theme.colors.muted} />
               </TouchableOpacity>
             </View>
 
@@ -761,7 +761,7 @@ export default function GroupThreadScreen() {
                   setSelectedInvites([]);
                 }}
               >
-                <Ionicons name="close" size={20} color="#8A7898" />
+                <Ionicons name="close" size={20} color={theme.colors.mutedForeground || theme.colors.muted} />
               </TouchableOpacity>
             </View>
 
@@ -783,7 +783,7 @@ export default function GroupThreadScreen() {
                         </Text>
                       </View>
                       <View style={[styles.checkbox, selected && styles.checkboxSelected]}>
-                        {selected && <Ionicons name="checkmark" size={14} color={theme.colors.primaryForeground} />}
+                        {selected && <Ionicons name="checkmark" size={14} color={theme.colors.card || theme.colors.card || theme.colors.primaryForeground} />}
                       </View>
                     </TouchableOpacity>
                   );
@@ -803,7 +803,7 @@ export default function GroupThreadScreen() {
               disabled={!selectedInvites.length}
               onPress={handleInviteToGroup}
             >
-              <LinearGradient colors={[theme.colors.primary, theme.colors.primaryForeground]} style={styles.primaryCtaGradient}>
+              <LinearGradient colors={[theme.colors.primary, theme.colors.card || theme.colors.primaryForeground]} style={styles.primaryCtaGradient}>
                 <Text style={styles.primaryCtaText}>Invite to Group ({selectedInvites.length})</Text>
               </LinearGradient>
             </TouchableOpacity>
@@ -822,7 +822,7 @@ export default function GroupThreadScreen() {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Remove Member</Text>
               <TouchableOpacity onPress={() => setShowRemoveMemberModal(false)}>
-                <Ionicons name="close" size={20} color="#8A7898" />
+                <Ionicons name="close" size={20} color={theme.colors.mutedForeground || theme.colors.muted} />
               </TouchableOpacity>
             </View>
 
@@ -839,7 +839,7 @@ export default function GroupThreadScreen() {
                           {member.online ? 'Online' : 'Offline'}
                         </Text>
                       </View>
-                      <Ionicons name="person-remove-outline" size={18} color="#F25E6B" />
+                      <Ionicons name="person-remove-outline" size={18} color={theme.colors.danger} />
                     </View>
                   ))
               ) : (
@@ -864,7 +864,7 @@ export default function GroupThreadScreen() {
         <View style={styles.modalOverlayCenter}>
           <View style={styles.confirmCard}>
             <View style={styles.confirmIconWrap}>
-              <Ionicons name="trash-outline" size={28} color="#F25E6B" />
+              <Ionicons name="trash-outline" size={28} color={theme.colors.danger} />
             </View>
             <Text style={styles.confirmTitle}>Disband Group?</Text>
             <Text style={styles.confirmText}>
@@ -895,9 +895,9 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: 12,
-    backgroundColor: theme.colors.headerBg,
+    backgroundColor: theme.colors.card,
     borderBottomWidth: 1,
-    borderBottomColor: theme.colors.headerBorder,
+    borderBottomColor: theme.colors.border,
   },
   headerRow: {
     flexDirection: 'row',
@@ -911,18 +911,18 @@ const createStyles = (theme: any) => StyleSheet.create({
   headerTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: theme.colors.headingText,
+    color: theme.colors.foreground,
   },
   headerSubtitle: {
     marginTop: 2,
     fontSize: 12,
-    color: theme.colors.subtitleText,
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   headerIconButton: {
     width: 38,
     height: 38,
     borderRadius: 14,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -939,7 +939,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: theme.colors.avatarShadow,
+    shadowColor: theme.colors.shadowColor || theme.colors.primaryColor || theme.colors.primary,
     shadowOpacity: 0.24,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 5 },
@@ -962,7 +962,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   messagesContent: {
     paddingHorizontal: 16,
     paddingTop: 14,
-    paddingBottom: 160,
+    paddingBottom: 230,
     gap: 14,
   },
   emptyStateWrap: {
@@ -982,14 +982,14 @@ const createStyles = (theme: any) => StyleSheet.create({
   emptyStateTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: theme.colors.headingText,
+    color: theme.colors.foreground,
     marginBottom: 8,
     textAlign: 'center',
   },
   emptyStateText: {
     fontSize: 14,
     lineHeight: 21,
-    color: theme.colors.bodyMuted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     textAlign: 'center',
     maxWidth: 260,
   },
@@ -1000,14 +1000,14 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 999,
-    backgroundColor: theme.colors.actionPillBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     borderWidth: 1,
-    borderColor: theme.colors.actionPillBorder,
+    borderColor: theme.colors.border,
   },
   actionText: {
     fontSize: 12,
     fontWeight: '700',
-    color: theme.colors.pinkText,
+    color: theme.colors.foreground,
   },
   messageRow: {
     flexDirection: 'row',
@@ -1029,7 +1029,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   senderName: {
     fontSize: 12,
     fontWeight: '700',
-    color: theme.colors.pinkText,
+    color: theme.colors.foreground,
     marginBottom: 4,
     marginLeft: 6,
   },
@@ -1042,7 +1042,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   otherBubble: {
     borderBottomLeftRadius: 8,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderWidth: 1,
     borderColor: theme.colors.border,
     paddingHorizontal: 14,
@@ -1053,7 +1053,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingVertical: 11,
   },
   ownMessageText: {
-    color: theme.colors.white,
+    color: theme.colors.card || theme.colors.card || theme.colors.primaryForeground,
     fontSize: 14,
     lineHeight: 20,
   },
@@ -1064,7 +1064,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   timeText: {
     fontSize: 11,
-    color: theme.colors.timeText,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     marginTop: 5,
     marginHorizontal: 6,
   },
@@ -1072,16 +1072,16 @@ const createStyles = (theme: any) => StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    bottom: 0,
+    bottom: 86,
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: Platform.OS === 'ios' ? 26 : 14,
-    backgroundColor: theme.colors.bottomBg,
+    backgroundColor: theme.colors.card,
     borderTopWidth: 1,
-    borderTopColor: theme.colors.headerBorder,
+    borderTopColor: theme.colors.border,
   },
   mentionDropdown: {
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: theme.colors.border,
@@ -1092,7 +1092,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   dropdownLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: theme.colors.dropdownMuted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     paddingHorizontal: 6,
     paddingVertical: 6,
   },
@@ -1113,9 +1113,9 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: theme.colors.online,
+    backgroundColor: theme.colors.success,
     borderWidth: 2,
-    borderColor: theme.colors.white,
+    borderColor: theme.colors.border,
   },
   dropdownTextWrap: {
     flex: 1,
@@ -1128,7 +1128,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   dropdownSubtitle: {
     marginTop: 2,
     fontSize: 12,
-    color: theme.colors.dropdownMuted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   mentionChipRow: {
     gap: 8,
@@ -1141,17 +1141,17 @@ const createStyles = (theme: any) => StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 999,
-    backgroundColor: theme.colors.mentionBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     borderWidth: 1,
-    borderColor: theme.colors.mentionBorder,
+    borderColor: theme.colors.border,
   },
   mentionChipText: {
     fontSize: 13,
     fontWeight: '700',
-    color: theme.colors.pinkText,
+    color: theme.colors.foreground,
   },
   panelCard: {
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderRadius: 22,
     borderWidth: 1,
     borderColor: theme.colors.border,
@@ -1179,7 +1179,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   panelItemText: {
     fontSize: 12,
     fontWeight: '600',
-    color: theme.colors.panelText,
+    color: theme.colors.foreground,
   },
   actionButtonsRow: {
     flexDirection: 'row',
@@ -1202,7 +1202,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   quickActionText: {
     fontSize: 12,
     fontWeight: '600',
-    color: theme.colors.panelText,
+    color: theme.colors.foreground,
   },
   inputRow: {
     flexDirection: 'row',
@@ -1213,7 +1213,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     flex: 1,
     minHeight: 46,
     maxHeight: 110,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderWidth: 2,
     borderColor: theme.colors.border,
     borderRadius: 20,
@@ -1234,7 +1234,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: theme.colors.overlayLight,
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'flex-start',
     alignItems: 'flex-end',
     paddingTop: 90,
@@ -1242,12 +1242,12 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   dropdownMenuCard: {
     width: 230,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderRadius: 22,
     paddingVertical: 8,
     borderWidth: 1,
     borderColor: theme.colors.border,
-    shadowColor: theme.colors.shadow,
+    shadowColor: theme.colors.shadowColor || theme.colors.primary,
     shadowOpacity: 0.1,
     shadowRadius: 14,
     shadowOffset: { width: 0, height: 8 },
@@ -1272,12 +1272,12 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   menuDivider: {
     height: 1,
-    backgroundColor: '#F1EAF6',
+    backgroundColor: theme.colors.border,
     marginVertical: 6,
   },
   modalOverlayCenter: {
     flex: 1,
-    backgroundColor: theme.colors.overlayCenter,
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 18,
@@ -1286,7 +1286,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: '100%',
     maxWidth: 390,
     maxHeight: '82%',
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderRadius: 26,
     padding: 18,
   },
@@ -1299,12 +1299,12 @@ const createStyles = (theme: any) => StyleSheet.create({
   modalTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: theme.colors.headingText,
+    color: theme.colors.foreground,
   },
   modalSubtitle: {
     marginTop: 2,
     fontSize: 13,
-    color: theme.colors.dropdownMuted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
   },
   memberRow: {
     flexDirection: 'row',
@@ -1326,13 +1326,13 @@ const createStyles = (theme: any) => StyleSheet.create({
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: theme.colors.checkboxBorder,
+    borderColor: theme.colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
   checkboxSelected: {
-    backgroundColor: theme.colors.pinkText,
-    borderColor: theme.colors.pinkText,
+    backgroundColor: theme.colors.foreground,
+    borderColor: theme.colors.foreground,
   },
   primaryCta: {
     marginTop: 14,
@@ -1348,7 +1348,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     justifyContent: 'center',
   },
   primaryCtaText: {
-    color: theme.colors.white,
+    color: theme.colors.card || theme.colors.card || theme.colors.primaryForeground,
     fontSize: 15,
     fontWeight: '800',
   },
@@ -1361,7 +1361,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   confirmCard: {
     width: '100%',
     maxWidth: 360,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderRadius: 28,
     padding: 22,
     alignItems: 'center',
@@ -1370,7 +1370,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     width: 66,
     height: 66,
     borderRadius: 22,
-    backgroundColor: theme.colors.dangerSoft,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 14,
@@ -1378,13 +1378,13 @@ const createStyles = (theme: any) => StyleSheet.create({
   confirmTitle: {
     fontSize: 21,
     fontWeight: '800',
-    color: theme.colors.headingText,
+    color: theme.colors.foreground,
     marginBottom: 8,
   },
   confirmText: {
     fontSize: 14,
     lineHeight: 21,
-    color: theme.colors.bodyMuted,
+    color: theme.colors.mutedForeground || theme.colors.muted,
     textAlign: 'center',
     marginBottom: 18,
   },
@@ -1395,13 +1395,13 @@ const createStyles = (theme: any) => StyleSheet.create({
   },
   secondaryBtn: {
     flex: 1,
-    backgroundColor: theme.colors.secondaryButtonBg,
+    backgroundColor: theme.colors.softBg || theme.colors.card,
     borderRadius: 16,
     paddingVertical: 14,
     alignItems: 'center',
   },
   secondaryBtnText: {
-    color: theme.colors.secondaryButtonText,
+    color: theme.colors.foreground,
     fontWeight: '700',
     fontSize: 14,
   },
@@ -1413,7 +1413,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     alignItems: 'center',
   },
   dangerBtnText: {
-    color: theme.colors.white,
+    color: theme.colors.card || theme.colors.card || theme.colors.primaryForeground,
     fontWeight: '700',
     fontSize: 14,
   },
@@ -1421,17 +1421,17 @@ const createStyles = (theme: any) => StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.colors.bg,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
     paddingHorizontal: 24,
   },
   notFoundTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: theme.colors.headingText,
+    color: theme.colors.foreground,
     marginBottom: 10,
   },
   notFoundLink: {
-    color: theme.colors.pinkText,
+    color: theme.colors.foreground,
     fontSize: 15,
     fontWeight: '700',
   },

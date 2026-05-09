@@ -13,13 +13,14 @@ export function RequestsEmptyContent() {
   const primary = theme.colors.primary;
   const secondary = theme.colors.secondary;
   const accent = theme.colors.accent || theme.colors.secondary;
-  const inverse = theme.colors.primaryForeground || '#FFFFFF';
+  const inverse = theme.colors.primaryForeground || theme.colors.white;
 
   return (
     <ScrollView
       style={styles.screen}
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
     >
       <View style={styles.centerWrap}>
         <View style={styles.inner}>
@@ -117,13 +118,15 @@ const createStyles = (theme: any) =>
     },
     container: {
       flexGrow: 1,
-      paddingBottom: 120,
+      paddingBottom: 190,
     },
     centerWrap: {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 16,
+      paddingTop: 16,
+      paddingBottom: 24,
     },
     inner: {
       width: '100%',
@@ -162,7 +165,7 @@ const createStyles = (theme: any) =>
     title: {
       fontSize: 26,
       fontWeight: '800',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
       marginBottom: 8,
     },
     description: {
@@ -203,7 +206,7 @@ const createStyles = (theme: any) =>
     actionTitle: {
       fontSize: 14,
       fontWeight: '700',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
     },
     actionDesc: {
       fontSize: 12,
@@ -220,7 +223,7 @@ const createStyles = (theme: any) =>
     tipTitle: {
       fontSize: 14,
       fontWeight: '700',
-      color: theme.colors.primary,
+      color: theme.colors.foreground,
       marginBottom: 4,
     },
     tipDesc: {

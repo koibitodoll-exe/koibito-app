@@ -46,6 +46,7 @@ export function TermsContent() {
     <ScrollView
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
       bounces={false}
     >
       <View style={styles.bgGradient} />
@@ -61,7 +62,7 @@ export function TermsContent() {
       <View style={styles.content}>
         <View style={styles.header}>
           <View style={styles.logoWrap}>
-            <Ionicons name="document-text-outline" size={30} color={theme.colors.white} />
+            <Ionicons name="document-text-outline" size={30} color={theme.colors.white || theme.colors.primaryForeground} />
           </View>
 
           <Text style={styles.title}>Koibito Terms of Service</Text>
@@ -402,12 +403,12 @@ const createStyles = (theme: any) => StyleSheet.create({
   container: {
     paddingHorizontal: 16,
     paddingTop: 72,
-    paddingBottom: 80,
-    backgroundColor: theme.colors.bg,
+    paddingBottom: 190,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   bgGradient: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: theme.colors.bg,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   orbTopLeft: {
     position: 'absolute',
@@ -417,7 +418,8 @@ const createStyles = (theme: any) => StyleSheet.create({
     height: 220,
     borderRadius: 999,
     backgroundColor: theme.colors.primary,
-  },
+  
+    opacity: 0.08,},
   orbBottomRight: {
     position: 'absolute',
     bottom: 80,
@@ -426,7 +428,8 @@ const createStyles = (theme: any) => StyleSheet.create({
     height: 280,
     borderRadius: 999,
     backgroundColor: theme.colors.primary,
-  },
+  
+    opacity: 0.08,},
   orbCenter: {
     position: 'absolute',
     top: '45%',
@@ -435,7 +438,8 @@ const createStyles = (theme: any) => StyleSheet.create({
     height: 180,
     borderRadius: 999,
     backgroundColor: theme.colors.primary,
-  },
+  
+    opacity: 0.08,},
   backButton: {
     position: 'absolute',
     top: 16,
@@ -474,7 +478,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   title: {
     fontSize: 30,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     textAlign: 'center',
     marginBottom: 8,
   },
@@ -490,11 +494,11 @@ const createStyles = (theme: any) => StyleSheet.create({
     marginTop: 2,
   },
   card: {
-    backgroundColor: theme.colors.bg,
+    backgroundColor: theme.colors.card,
     borderRadius: 28,
     padding: 22,
     borderWidth: 1,
-    borderColor: theme.colors.foreground,
+    borderColor: theme.colors.border,
   },
   section: {
     marginBottom: 22,
@@ -502,7 +506,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   sectionTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
     marginBottom: 10,
   },
   bodyText: {
@@ -533,11 +537,11 @@ const createStyles = (theme: any) => StyleSheet.create({
     color: theme.colors.foreground,
   },
   infoBox: {
-    backgroundColor: theme.colors.bg,
+    backgroundColor: theme.colors.card,
     borderRadius: 16,
     padding: 14,
     borderWidth: 1,
-    borderColor: theme.colors.foreground,
+    borderColor: theme.colors.border,
     marginTop: 6,
   },
   infoText: {

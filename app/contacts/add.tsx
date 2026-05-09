@@ -70,7 +70,7 @@ export default function AddContactScreen() {
         avatar: '👤',
         status: 'Available',
         online: false,
-        color: theme.colors.primary,
+        color: theme.colors.foreground,
         contact_code: trimmedCode,
       };
 
@@ -92,6 +92,7 @@ export default function AddContactScreen() {
     <ScrollView
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
     >
       <View style={styles.header}>
         <Pressable onPress={() => router.back()} style={styles.backButton}>
@@ -117,7 +118,7 @@ export default function AddContactScreen() {
           <Ionicons
             name="person-add-outline"
             size={30}
-            color={theme.colors.primaryForeground || '#FFFFFF'}
+            color={theme.colors.white || theme.colors.primaryForeground}
           />
         </LinearGradient>
 
@@ -207,12 +208,10 @@ const createStyles = (theme: any) =>
     container: {
       flexGrow: 1,
       backgroundColor:
-        theme.colors.backgroundSolid ||
-        theme.colors.screenBackground ||
-        theme.colors.background,
+        theme.colors.backgroundSolid || theme.colors.background,
       paddingHorizontal: 16,
       paddingTop: 18,
-      paddingBottom: 120,
+      paddingBottom: 190,
     },
     header: {
       flexDirection: 'row',
@@ -315,7 +314,7 @@ const createStyles = (theme: any) =>
       justifyContent: 'center',
     },
     primaryButtonText: {
-      color: theme.colors.primaryForeground || '#FFFFFF',
+      color: theme.colors.white || theme.colors.primaryForeground,
       fontSize: 15,
       fontWeight: '800',
     },
@@ -356,7 +355,7 @@ const createStyles = (theme: any) =>
       borderRadius: 12,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.colors.muted || theme.colors.accent,
+      backgroundColor: theme.colors.softBg || theme.colors.card,
     },
     qrText: {
       color: theme.colors.primary,

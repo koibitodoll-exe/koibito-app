@@ -253,6 +253,7 @@ export default function ProfileContent({
       <View style={styles.page}>
         <ScrollView
           showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={styles.contentContainer}
         >
           <View style={styles.headerCard}>
@@ -295,7 +296,7 @@ export default function ProfileContent({
                     disabled={avatarBusy}
                     hitSlop={10}
                   >
-                    <Camera size={13} color={theme.colors.white} />
+                    <Camera size={13} color={theme.colors.white || theme.colors.primaryForeground} />
                   </Pressable>
                 ) : null}
               </View>
@@ -396,7 +397,7 @@ export default function ProfileContent({
                             },
                           ]}
                         >
-                          <BadgeIcon size={28} color={theme.colors.white} />
+                          <BadgeIcon size={28} color={theme.colors.white || theme.colors.primaryForeground} />
                         </View>
                         <Text style={styles.badgeName}>{badge.name}</Text>
                       </View>
@@ -413,7 +414,7 @@ export default function ProfileContent({
                 onPress={() => setShowShareModal(true)}
                 style={styles.shareButton}
               >
-                <Share2 size={18} color={theme.colors.white} />
+                <Share2 size={18} color={theme.colors.white || theme.colors.primaryForeground} />
                 <Text style={styles.shareButtonText}>Share My Profile</Text>
               </Pressable>
             </View>
@@ -441,7 +442,7 @@ export default function ProfileContent({
 
                 <View style={styles.sharePreviewInner}>
                   <View style={styles.shareBrandRow}>
-                    <Heart size={18} color={theme.colors.white} fill="#FFFFFF" />
+                    <Heart size={18} color={theme.colors.white || theme.colors.primaryForeground} fill={theme.colors.white || theme.colors.primaryForeground} />
                     <Text style={styles.shareBrandText}>Koibito</Text>
                   </View>
 
@@ -478,12 +479,12 @@ export default function ProfileContent({
                 <Pressable onPress={handleShareProfile} style={styles.shareActionButtonBlue}>
                   {copySuccess ? (
                     <>
-                      <Check size={16} color={theme.colors.white} />
+                      <Check size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                       <Text style={styles.shareActionText}>Shared!</Text>
                     </>
                   ) : (
                     <>
-                      <Share2 size={16} color={theme.colors.white} />
+                      <Share2 size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                       <Text style={styles.shareActionText}>Share</Text>
                     </>
                   )}
@@ -492,12 +493,12 @@ export default function ProfileContent({
                 <Pressable onPress={handleDownloadProfileCard} style={styles.shareActionButtonPink}>
                   {saveSuccess ? (
                     <>
-                      <Check size={16} color={theme.colors.white} />
+                      <Check size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                       <Text style={styles.shareActionText}>Saved</Text>
                     </>
                   ) : (
                     <>
-                      <Download size={16} color={theme.colors.white} />
+                      <Download size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                       <Text style={styles.shareActionText}>Save Card</Text>
                     </>
                   )}
@@ -527,28 +528,28 @@ export default function ProfileContent({
               <View style={styles.socialGrid}>
                 <Pressable style={styles.socialCardPink}>
                   <View style={styles.socialIconPink}>
-                    <Share2 size={24} color={theme.colors.white} />
+                    <Share2 size={24} color={theme.colors.white || theme.colors.primaryForeground} />
                   </View>
                   <Text style={styles.socialLabel}>Instagram</Text>
                 </Pressable>
 
                 <Pressable style={styles.socialCardBlue}>
                   <View style={styles.socialIconBlue}>
-                    <X size={24} color={theme.colors.white} />
+                    <X size={24} color={theme.colors.white || theme.colors.primaryForeground} />
                   </View>
                   <Text style={styles.socialLabel}>Twitter</Text>
                 </Pressable>
 
                 <Pressable style={styles.socialCardBlue2}>
                   <View style={styles.socialIconBlue2}>
-                    <Share2 size={24} color={theme.colors.white} />
+                    <Share2 size={24} color={theme.colors.white || theme.colors.primaryForeground} />
                   </View>
                   <Text style={styles.socialLabel}>Facebook</Text>
                 </Pressable>
 
                 <Pressable style={styles.socialCardGreen}>
                   <View style={styles.socialIconGreen}>
-                    <MessageCircle size={24} color={theme.colors.white} />
+                    <MessageCircle size={24} color={theme.colors.white || theme.colors.primaryForeground} />
                   </View>
                   <Text style={styles.socialLabel}>WhatsApp</Text>
                 </Pressable>
@@ -579,15 +580,15 @@ const createStyles = (theme: any) =>
   StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: theme.colors.background,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   page: {
     flex: 1,
-    backgroundColor: theme.colors.background,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   centeredPage: {
     flex: 1,
-    backgroundColor: theme.colors.background,
+    backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -600,7 +601,7 @@ const createStyles = (theme: any) =>
   contentContainer: {
     paddingHorizontal: 16,
     paddingTop: 16,
-    paddingBottom: 32,
+    paddingBottom: 190,
   },
   headerCard: {
     position: 'relative',
@@ -613,7 +614,7 @@ const createStyles = (theme: any) =>
   },
   headerGlow: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: theme.colors.bgActive,
+    backgroundColor: theme.colors.softBg || theme.colors.primary,
   },
   privacyToggle: {
     position: 'absolute',
@@ -623,7 +624,7 @@ const createStyles = (theme: any) =>
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
@@ -643,7 +644,7 @@ const createStyles = (theme: any) =>
     width: 96,
     height: 96,
     borderRadius: 48,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -662,7 +663,7 @@ const createStyles = (theme: any) =>
     borderRadius: 13,
     backgroundColor: theme.colors.primary,
     borderWidth: 2,
-    borderColor: theme.colors.white,
+    borderColor: theme.colors.card,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: theme.colors.foreground,
@@ -678,7 +679,7 @@ const createStyles = (theme: any) =>
   displayName: {
     fontSize: 28,
     fontWeight: '900',
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     marginBottom: 6,
     textAlign: 'center',
   },
@@ -691,7 +692,7 @@ const createStyles = (theme: any) =>
     paddingHorizontal: 22,
     paddingVertical: 12,
     borderRadius: 14,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
   },
   editProfileButtonText: {
     color: theme.colors.primary,
@@ -699,7 +700,7 @@ const createStyles = (theme: any) =>
     fontSize: 15,
   },
   sectionCard: {
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: theme.colors.border,
@@ -827,7 +828,7 @@ const createStyles = (theme: any) =>
     gap: 10,
   },
   shareButtonText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 16,
     fontWeight: '800',
   },
@@ -836,14 +837,14 @@ const createStyles = (theme: any) =>
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: theme.colors.overlay,
+    backgroundColor: 'rgba(0,0,0,0.5)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 16,
   },
   modalBackdropBottom: {
     flex: 1,
-    backgroundColor: theme.colors.overlay,
+    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'flex-end',
     padding: 16,
   },
@@ -851,7 +852,7 @@ const createStyles = (theme: any) =>
     width: '100%',
     maxWidth: 420,
     borderRadius: 24,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     padding: 20,
   },
   shareOptionsCard: {
@@ -859,7 +860,7 @@ const createStyles = (theme: any) =>
     maxWidth: 420,
     alignSelf: 'center',
     borderRadius: 24,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     padding: 20,
   },
   modalHeaderRow: {
@@ -871,7 +872,7 @@ const createStyles = (theme: any) =>
   modalTitle: {
     fontSize: 22,
     fontWeight: '900',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
   },
   closeButton: {
     width: 32,
@@ -916,7 +917,7 @@ const createStyles = (theme: any) =>
     marginBottom: 18,
   },
   shareBrandText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontWeight: '800',
     fontSize: 18,
   },
@@ -930,7 +931,7 @@ const createStyles = (theme: any) =>
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 4,
@@ -948,7 +949,7 @@ const createStyles = (theme: any) =>
   shareDisplayName: {
     fontSize: 20,
     fontWeight: '900',
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
   },
   shareIdPill: {
     alignSelf: 'flex-start',
@@ -966,7 +967,7 @@ const createStyles = (theme: any) =>
     width: 140,
     height: 140,
     borderRadius: 18,
-    backgroundColor: theme.colors.white,
+    backgroundColor: theme.colors.card,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 14,
@@ -1007,7 +1008,7 @@ const createStyles = (theme: any) =>
     gap: 8,
   },
   shareActionText: {
-    color: theme.colors.white,
+    color: theme.colors.white || theme.colors.primaryForeground,
     fontSize: 14,
     fontWeight: '800',
   },

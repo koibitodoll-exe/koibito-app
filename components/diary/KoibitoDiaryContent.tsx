@@ -575,11 +575,12 @@ export function KoibitoDiaryContent({
 
   return (
     <>
-      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <View style={styles.headerRow}>
             <Pressable onPress={() => router.push('/' as any)} style={styles.roundButton}>
-              <Ionicons name="arrow-back" size={18} color="#2D1E3E" />
+              <Ionicons name="arrow-back" size={18} color={theme.colors.foreground} />
             </Pressable>
 
             <View style={styles.headerTextWrap}>
@@ -589,7 +590,7 @@ export function KoibitoDiaryContent({
 
             <View style={styles.menuWrap}>
               <Pressable onPress={() => setShowMenu(!showMenu)} style={styles.roundButton}>
-                <Ionicons name="ellipsis-vertical" size={18} color="#2D1E3E" />
+                <Ionicons name="ellipsis-vertical" size={18} color={theme.colors.foreground} />
               </Pressable>
 
               {showMenu && (
@@ -602,7 +603,7 @@ export function KoibitoDiaryContent({
                       }}
                       style={styles.menuItem}
                     >
-                      <Ionicons name="lock-open-outline" size={16} color="#F299C1" />
+                      <Ionicons name="lock-open-outline" size={16} color={theme.colors.primary} />
                       <View>
                         <Text style={styles.menuItemTitle}>Unlock Diary</Text>
                         <Text style={styles.menuItemSub}>Remove password</Text>
@@ -616,7 +617,7 @@ export function KoibitoDiaryContent({
                       }}
                       style={styles.menuItem}
                     >
-                      <Ionicons name="lock-closed-outline" size={16} color="#F299C1" />
+                      <Ionicons name="lock-closed-outline" size={16} color={theme.colors.primary} />
                       <View>
                         <Text style={styles.menuItemTitle}>Lock Diary</Text>
                         <Text style={styles.menuItemSub}>Set password</Text>
@@ -633,7 +634,7 @@ export function KoibitoDiaryContent({
                     }}
                     style={styles.menuItem}
                   >
-                    <Ionicons name="settings-outline" size={16} color="#F299C1" />
+                    <Ionicons name="settings-outline" size={16} color={theme.colors.primary} />
                     <View>
                       <Text style={styles.menuItemTitle}>Settings</Text>
                       <Text style={styles.menuItemSub}>Customize your diary</Text>
@@ -649,7 +650,7 @@ export function KoibitoDiaryContent({
           <View style={styles.dateCard}>
             <View style={styles.dateNavRow}>
               <Pressable onPress={goToPreviousDay} style={styles.dateNavButton}>
-                <Ionicons name="chevron-back" size={18} color="#F299C1" />
+                <Ionicons name="chevron-back" size={18} color={theme.colors.primary} />
               </Pressable>
 
               <Pressable onPress={() => setShowCalendar(true)} style={styles.dateCenter}>
@@ -661,7 +662,7 @@ export function KoibitoDiaryContent({
               </Pressable>
 
               <Pressable onPress={goToNextDay} style={styles.dateNavButton}>
-                <Ionicons name="chevron-forward" size={18} color="#F299C1" />
+                <Ionicons name="chevron-forward" size={18} color={theme.colors.primary} />
               </Pressable>
             </View>
 
@@ -675,7 +676,7 @@ export function KoibitoDiaryContent({
           {isWriting && (
             <View style={styles.sectionCard}>
               <View style={styles.sectionHeaderRow}>
-                <Ionicons name="calendar-outline" size={18} color="#F299C1" />
+                <Ionicons name="calendar-outline" size={18} color={theme.colors.primary} />
                 <Text style={styles.sectionHeaderText}>
                   {getDayOfWeek(currentDate)}, {formatDate(currentDate)}
                 </Text>
@@ -688,7 +689,7 @@ export function KoibitoDiaryContent({
                 multiline
                 textAlignVertical="top"
                 style={styles.textarea}
-                placeholderTextColor="#8A8294"
+                placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
               />
 
               <View style={styles.actionRow}>
@@ -720,7 +721,7 @@ export function KoibitoDiaryContent({
             <View style={styles.sectionCard}>
               <View style={styles.entryHeader}>
                 <View style={styles.sectionHeaderRow}>
-                  <Ionicons name="book-outline" size={18} color="#F299C1" />
+                  <Ionicons name="book-outline" size={18} color={theme.colors.primary} />
                   <Text style={styles.sectionHeaderText}>
                     {currentEntry.day}, {formatDate(new Date(currentEntry.date))}
                   </Text>
@@ -728,13 +729,13 @@ export function KoibitoDiaryContent({
 
                 <View style={styles.entryActions}>
                   <Pressable onPress={startWriting} style={styles.iconActionPink}>
-                    <Ionicons name="create-outline" size={16} color="#FFFFFF" />
+                    <Ionicons name="create-outline" size={16} color={theme.colors.white || theme.colors.primaryForeground} />
                   </Pressable>
                   <Pressable
                     onPress={() => handleDeleteEntry(currentEntry.id)}
                     style={styles.iconActionDelete}
                   >
-                    <Ionicons name="trash-outline" size={16} color="#EF4444" />
+                    <Ionicons name="trash-outline" size={16} color={theme.colors.danger} />
                   </Pressable>
                 </View>
               </View>
@@ -747,7 +748,7 @@ export function KoibitoDiaryContent({
             <View style={styles.sectionCard}>
               <View style={styles.entryHeader}>
                 <View style={styles.sectionHeaderRow}>
-                  <Ionicons name="book-outline" size={18} color="#F299C1" />
+                  <Ionicons name="book-outline" size={18} color={theme.colors.primary} />
                   <Text style={styles.sectionHeaderText}>
                     {selectedEntry.day}, {formatDate(new Date(selectedEntry.date))}
                   </Text>
@@ -764,7 +765,7 @@ export function KoibitoDiaryContent({
                     onPress={() => handleDeleteEntry(selectedEntry.id)}
                     style={styles.iconActionDelete}
                   >
-                    <Ionicons name="trash-outline" size={16} color="#EF4444" />
+                    <Ionicons name="trash-outline" size={16} color={theme.colors.danger} />
                   </Pressable>
                 </View>
               </View>
@@ -775,7 +776,7 @@ export function KoibitoDiaryContent({
 
           {!isWriting && !currentEntry && !selectedEntry && (
             <View style={styles.sectionCardCenter}>
-              <Ionicons name="book-outline" size={40} color="#F299C1" />
+              <Ionicons name="book-outline" size={40} color={theme.colors.primary} />
               <Text style={styles.noEntryText}>No entry for this date</Text>
               <Pressable onPress={startWriting} style={styles.primaryButtonCompact}>
                 <Text style={styles.primaryButtonText}>Write Entry</Text>
@@ -786,7 +787,7 @@ export function KoibitoDiaryContent({
           <View style={styles.koibitoCard}>
             <View style={styles.koibitoHeader}>
               <View style={styles.koibitoAvatar}>
-                <Ionicons name="heart" size={22} color="#FFFFFF" />
+                <Ionicons name="heart" size={22} color={theme.colors.white || theme.colors.primaryForeground} />
               </View>
 
               <View>
@@ -797,7 +798,7 @@ export function KoibitoDiaryContent({
 
             <View style={styles.koibitoInnerCard}>
               <View style={styles.koibitoEntryHeader}>
-                <Ionicons name="sparkles" size={18} color="#C891D8" />
+                <Ionicons name="sparkles" size={18} color={theme.colors.secondary} />
                 <View style={styles.koibitoEntryTextWrap}>
                   <Text style={styles.koibitoEntryMeta}>Today&apos;s Observation</Text>
                   <Text style={styles.koibitoEntryText}>
@@ -814,7 +815,7 @@ export function KoibitoDiaryContent({
                   <Text style={styles.koibitoMetaText}>{formatDate(currentDate)}</Text>
                 </View>
                 <View style={styles.koibitoMetaItem}>
-                  <Ionicons name="heart" size={12} color="#F299C1" />
+                  <Ionicons name="heart" size={12} color={theme.colors.primary} />
                   <Text style={styles.koibitoMetaText}>Written with love by Koibito</Text>
                 </View>
               </View>
@@ -823,7 +824,7 @@ export function KoibitoDiaryContent({
                 onPress={() => setShowCommentInput(!showCommentInput)}
                 style={styles.commentToggle}
               >
-                <Ionicons name="chatbubble-outline" size={16} color="#C891D8" />
+                <Ionicons name="chatbubble-outline" size={16} color={theme.colors.secondary} />
               </Pressable>
 
               {showCommentInput && (
@@ -833,7 +834,7 @@ export function KoibitoDiaryContent({
                     value={commentText}
                     onChangeText={setCommentText}
                     placeholder="Write a comment to Koibito..."
-                    placeholderTextColor="#8A8294"
+                    placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
                     multiline
                     textAlignVertical="top"
                     style={styles.commentTextarea}
@@ -846,7 +847,7 @@ export function KoibitoDiaryContent({
                       !commentText.trim() && styles.disabledButton,
                     ]}
                   >
-                    <Ionicons name="send" size={14} color="#FFFFFF" />
+                    <Ionicons name="send" size={14} color={theme.colors.white || theme.colors.primaryForeground} />
                     <Text style={styles.sendButtonText}>Send</Text>
                   </Pressable>
                 </View>
@@ -883,9 +884,9 @@ export function KoibitoDiaryContent({
               onPress={() => router.push('/koibito-diary' as any)}
               style={styles.viewAllButton}
             >
-              <Ionicons name="book-outline" size={16} color="#C891D8" />
+              <Ionicons name="book-outline" size={16} color={theme.colors.secondary} />
               <Text style={styles.viewAllText}>View All Koibito Entries</Text>
-              <Ionicons name="sparkles" size={16} color="#C891D8" />
+              <Ionicons name="sparkles" size={16} color={theme.colors.secondary} />
             </Pressable>
           </View>
 
@@ -923,7 +924,7 @@ export function KoibitoDiaryContent({
               value={getDateKey(currentDate)}
               onChangeText={handleDateSelect}
               placeholder="YYYY-MM-DD"
-              placeholderTextColor="#8A8294"
+              placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
               style={styles.input}
             />
 
@@ -958,7 +959,7 @@ export function KoibitoDiaryContent({
               value={password}
               onChangeText={setPassword}
               placeholder="Create password"
-              placeholderTextColor="#8A8294"
+              placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
               secureTextEntry
               style={styles.input}
             />
@@ -993,7 +994,7 @@ export function KoibitoDiaryContent({
               value={unlockPassword}
               onChangeText={setUnlockPassword}
               placeholder="Enter password"
-              placeholderTextColor="#8A8294"
+              placeholderTextColor={theme.colors.mutedForeground || theme.colors.muted}
               secureTextEntry
               style={styles.input}
             />
@@ -1048,7 +1049,7 @@ export function KoibitoDiaryContent({
               onPress={() => handleClearEntries('my')}
               style={styles.clearButton}
             >
-              <Ionicons name="trash-outline" size={16} color="#EF4444" />
+              <Ionicons name="trash-outline" size={16} color={theme.colors.danger} />
               <Text style={styles.clearButtonText}>Clear My Entries</Text>
             </Pressable>
 
@@ -1056,7 +1057,7 @@ export function KoibitoDiaryContent({
               onPress={() => handleClearEntries('koibito')}
               style={styles.clearButton}
             >
-              <Ionicons name="trash-outline" size={16} color="#EF4444" />
+              <Ionicons name="trash-outline" size={16} color={theme.colors.danger} />
               <Text style={styles.clearButtonText}>Clear Koibito Comments</Text>
             </Pressable>
 
@@ -1081,7 +1082,7 @@ export function KoibitoDiaryContent({
 const createStyles = (theme: any) => StyleSheet.create({
   
   container: {
-    paddingBottom: 120,
+    paddingBottom: 190,
     backgroundColor: theme.colors.bg,
   },
   loadingWrap: {
@@ -1118,7 +1119,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   headerTitle: {
     fontSize: 24,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
   },
   headerSubtitle: {
     marginTop: 2,
@@ -1380,7 +1381,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   koibitoTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: theme.colors.primary,
+    color: theme.colors.foreground,
   },
   koibitoSubtitle: {
     fontSize: 12,
