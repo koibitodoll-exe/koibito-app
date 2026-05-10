@@ -293,7 +293,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   contentContainer: {
     paddingHorizontal: 16,
     paddingTop: 20,
-    paddingBottom: 190,
+    paddingBottom: 24,
     gap: 20,
   },
   card: {

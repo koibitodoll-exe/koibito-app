@@ -358,7 +358,7 @@ export default function GroupsScreen() {
 }
 
 const createStyles = (theme: any) => StyleSheet.create({
-  container: { padding: 16, paddingBottom: 190 },
+  container: { padding: 16, paddingBottom: 24 },
   header: { fontSize: 30, fontWeight: '800', marginBottom: 14 },
   modalOverlay: {
     flex: 1,

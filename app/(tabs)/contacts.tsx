@@ -76,7 +76,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: 16,
-    paddingBottom: 190,
+    paddingBottom: 24,
     backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   header: {

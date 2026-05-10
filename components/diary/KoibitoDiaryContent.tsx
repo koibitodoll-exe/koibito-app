@@ -1082,7 +1082,7 @@ export function KoibitoDiaryContent({
 const createStyles = (theme: any) => StyleSheet.create({
   
   container: {
-    paddingBottom: 190,
+    paddingBottom: 24,
     backgroundColor: theme.colors.bg,
   },
   loadingWrap: {

@@ -73,11 +73,14 @@ export function CustomTabBar() {
 
 const styles = StyleSheet.create({
   wrap: {
-    position: 'absolute',
-    left: 20,
-    right: 20,
-    bottom: 15,
-  },
+  position: 'absolute',
+  left: 20,
+  right: 20,
+  bottom: 15,
+  height: 90,
+  zIndex: 999,
+  elevation: 999,
+},
   bar: {
     height: 70,
     borderRadius: 28,

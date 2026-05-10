@@ -461,7 +461,7 @@ const createStyles = (theme: any) =>
     contentContainer: {
       paddingHorizontal: 16,
       paddingTop: 20,
-      paddingBottom: 190,
+      paddingBottom: 24,
       gap: 16,
     },
     profileCard: {

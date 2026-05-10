@@ -605,7 +605,7 @@ const createStyles = (theme: any) =>
   StyleSheet.create({
   container: {
     paddingTop: 16,
-    paddingBottom: 190,
+    paddingBottom: 24,
     backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   inner: {

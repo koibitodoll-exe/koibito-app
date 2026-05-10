@@ -501,7 +501,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     fontSize: 14,
   },
   feedWrap: {
-    paddingBottom: 190,
+    paddingBottom: 24,
     gap: 14,
   },
   emptyWrap: {

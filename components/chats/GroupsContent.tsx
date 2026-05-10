@@ -1060,7 +1060,7 @@ const createStyles = (theme: any) => {
       alignSelf: 'center',
       paddingHorizontal: 16,
       paddingTop: 16,
-      paddingBottom: 190,
+      paddingBottom: 24,
     },
 
     countRow: {

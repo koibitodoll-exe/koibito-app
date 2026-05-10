@@ -85,7 +85,7 @@ function ExpandableCard({
         <Ionicons
           name={expanded ? "chevron-up" : "chevron-down"}
           size={20}
-          color={theme.colors.muted}
+          color={theme.colors.white || theme.colors.primaryForeground}
         />
       </Pressable>
       {expanded ? <View style={styles.cardBody}>{children}</View> : null}
@@ -120,7 +120,7 @@ function ToggleRow({
           <Ionicons
             name={expanded ? "chevron-up" : "chevron-down"}
             size={18}
-            color={theme.colors.muted}
+            color={theme.colors.white || theme.colors.primaryForeground}
           />
         ) : null}
       </View>
@@ -164,7 +164,7 @@ function ActionRow({
           <Ionicons
             name="chevron-forward"
             size={18}
-            color={theme.colors.muted}
+            color={theme.colors.white || theme.colors.primaryForeground}
           />
         ) : null}
       </View>
@@ -1535,7 +1535,7 @@ const createStyles = (theme: any) =>
         c(theme, "background", "#faf5ff"),
       ),
     },
-    container: { padding: 16, paddingBottom: 190 },
+    container: { padding: 16, paddingBottom: 24 },
     headerWrap: {
       alignItems: "center",
       paddingTop: 12,

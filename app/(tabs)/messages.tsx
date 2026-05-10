@@ -92,7 +92,7 @@ export default function MessagesScreen() {
 const createStyles = (theme: any) => StyleSheet.create({
   container: {
     padding: 16,
-    paddingBottom: 190,
+    paddingBottom: 24,
   },
   header: {
     fontSize: 30,

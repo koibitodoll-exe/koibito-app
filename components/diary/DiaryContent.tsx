@@ -908,7 +908,7 @@ const createStyles = (theme: any) => StyleSheet.create({
     flex: 1,
   },
   container: {
-    paddingBottom: 190,
+    paddingBottom: 24,
     backgroundColor: 'transparent',
   },
   loadingWrap: {

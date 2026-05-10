@@ -271,7 +271,7 @@ export function MessagesContent({ messages, setMessages }: Props) {
 
 const createStyles = (theme: any) => StyleSheet.create({
   wrap: {
-    paddingBottom: 190,
+    paddingBottom: 24,
   },
   topInfoRow: {
     flexDirection: 'row',

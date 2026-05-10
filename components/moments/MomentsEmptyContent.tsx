@@ -183,7 +183,7 @@ export function MomentsEmptyContent() {
     backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   container: {
-    paddingBottom: 190,
+    paddingBottom: 24,
   },
   contentWrap: {
     paddingHorizontal: 12,

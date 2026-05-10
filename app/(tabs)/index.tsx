@@ -459,7 +459,7 @@ const createStyles = (theme: any) =>
     content: {
       paddingHorizontal: 16,
       paddingTop: 24,
-      paddingBottom: 190,
+      paddingBottom: 24,
     },
     hero: {
       alignItems: 'center',

@@ -1,4 +1,3 @@
-import { API_BASE_URL } from '@/config/api';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
@@ -13,6 +12,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { apiFetch } from '../lib/api';
 
 import { useTheme } from '@/theme/ThemeContext';
 
@@ -189,7 +189,7 @@ export default function SignupContent() {
 
   const handleSignup = async () => {
     try {
-      const res = await fetch(`${API_BASE_URL}/auth/signup`, {
+      const res = await apiFetch('/auth/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

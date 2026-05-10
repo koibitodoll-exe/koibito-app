@@ -402,7 +402,7 @@ export function GamesContent() {
 
   const createStyles = (theme: any) => StyleSheet.create({
   container: {
-    paddingBottom: 190,
+    paddingBottom: 24,
     backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   header: {

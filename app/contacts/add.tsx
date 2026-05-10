@@ -211,7 +211,7 @@ const createStyles = (theme: any) =>
         theme.colors.backgroundSolid || theme.colors.background,
       paddingHorizontal: 16,
       paddingTop: 18,
-      paddingBottom: 190,
+      paddingBottom: 24,
     },
     header: {
       flexDirection: 'row',

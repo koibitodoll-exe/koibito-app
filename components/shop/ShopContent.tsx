@@ -160,7 +160,7 @@ const createStyles = (theme: any) =>
     },
 
     contentContainer: {
-      paddingBottom: 190,
+      paddingBottom: 24,
     },
 
     header: {

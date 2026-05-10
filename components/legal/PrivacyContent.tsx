@@ -441,7 +441,7 @@ const createStyles = (theme: any) => StyleSheet.create({
   container: {
     paddingHorizontal: 16,
     paddingTop: 72,
-    paddingBottom: 190,
+    paddingBottom: 24,
     backgroundColor: theme.colors.backgroundSolid || theme.colors.background,
   },
   bgGradient: {

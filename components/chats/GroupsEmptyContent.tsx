@@ -130,7 +130,7 @@ const createStyles = (theme: any) =>
     },
     container: {
       flexGrow: 1,
-      paddingBottom: 190,
+      paddingBottom: 24,
     },
     centerWrap: {
       flex: 1,

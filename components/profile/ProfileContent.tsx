@@ -601,7 +601,7 @@ const createStyles = (theme: any) =>
   contentContainer: {
     paddingHorizontal: 16,
     paddingTop: 16,
-    paddingBottom: 190,
+    paddingBottom: 24,
   },
   headerCard: {
     position: 'relative',
