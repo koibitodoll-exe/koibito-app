@@ -90,6 +90,7 @@ const createStyles = (theme: any) =>
       alignItems: 'center',
       marginBottom: 18,
     },
+
     iconBox: {
       width: 70,
       height: 70,
@@ -110,6 +111,7 @@ const createStyles = (theme: any) =>
       color: theme.colors.foreground,
       textAlign: 'center',
     },
+
     subtitle: {
       marginTop: 6,
       fontSize: 13,
@@ -184,15 +186,24 @@ export default function SignupContent() {
   const { theme } = useTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
 
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleSignup = async () => {
     try {
-      const res = await apiFetch('/auth/signup', {
+      const username = email
+        .trim()
+        .split('@')[0]
+        .toLowerCase()
+        .replace(/[^a-z0-9_]/g, '');
+
+      const res = await apiFetch('/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          name: name.trim(),
+          username,
           email: email.trim().toLowerCase(),
           password,
         }),
@@ -257,12 +268,35 @@ export default function SignupContent() {
             </LinearGradient>
 
             <Text style={styles.title}>Create Account</Text>
+
             <Text style={styles.subtitle}>
               Start your Koibito journey ✨
             </Text>
           </View>
 
+          <Text style={styles.label}>Name</Text>
+
+          <View style={styles.inputWrap}>
+            <Ionicons
+              name="person-outline"
+              size={20}
+              color={theme.colors.mutedForeground || theme.colors.muted}
+              style={styles.inputIcon}
+            />
+
+            <TextInput
+              value={name}
+              onChangeText={setName}
+              placeholder="Liv"
+              placeholderTextColor={theme.colors.muted}
+              autoCapitalize="words"
+              autoCorrect={false}
+              style={styles.input}
+            />
+          </View>
+
           <Text style={styles.label}>Email</Text>
+
           <View style={styles.inputWrap}>
             <Ionicons
               name="mail-outline"
@@ -270,6 +304,7 @@ export default function SignupContent() {
               color={theme.colors.mutedForeground || theme.colors.muted}
               style={styles.inputIcon}
             />
+
             <TextInput
               value={email}
               onChangeText={setEmail}
@@ -283,6 +318,7 @@ export default function SignupContent() {
           </View>
 
           <Text style={styles.label}>Password</Text>
+
           <View style={styles.inputWrap}>
             <Ionicons
               name="lock-closed-outline"
@@ -290,6 +326,7 @@ export default function SignupContent() {
               color={theme.colors.mutedForeground || theme.colors.muted}
               style={styles.inputIcon}
             />
+
             <TextInput
               value={password}
               onChangeText={setPassword}
@@ -304,10 +341,10 @@ export default function SignupContent() {
             style={({ pressed }) => [
               styles.primaryButton,
               pressed && styles.pressed,
-              (!email || !password) && styles.disabled,
+              (!name || !email || !password) && styles.disabled,
             ]}
             onPress={handleSignup}
-            disabled={!email || !password}
+            disabled={!name || !email || !password}
           >
             <LinearGradient
               colors={[theme.colors.primary, theme.colors.secondary]}

@@ -110,13 +110,17 @@ export default function HomeScreen() {
       if (!raw) return;
 
       const parsed = JSON.parse(raw);
+      const emailPrefix =
+      parsed?.email?.split?.('@')?.[0] || null;
+
       const actualName =
-        parsed?.name ||
-        parsed?.username ||
-        parsed?.displayName ||
-        parsed?.full_name ||
-        parsed?.fullName ||
-        'User';
+      parsed?.name ||
+      parsed?.displayName ||
+      parsed?.full_name ||
+      parsed?.fullName ||
+      parsed?.username ||
+      emailPrefix ||
+      'User';
 
       setUsername(actualName);
     } catch (error) {
